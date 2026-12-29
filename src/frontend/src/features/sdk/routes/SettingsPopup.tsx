@@ -9,7 +9,6 @@ import { Spinner } from '@/primitives/Spinner'
 import { keys } from '@/api/queryKeys'
 import { useConfig } from '@/api/useConfig'
 import { useUser } from '@/features/auth/api/useUser'
-import { authUrl } from '@/features/auth/utils/authUrl'
 import { fetchRoom } from '@/features/rooms/api/fetchRoom'
 import { usePatchRoom } from '@/features/rooms/api/patchRoom'
 import { ApiAccessLevel } from '@/features/rooms/api/ApiRoom'
@@ -70,7 +69,7 @@ const SettingsPopup = () => {
     if (isLoggedIn === false) {
       // returnTo defaults to the current URL, so the user comes back to this
       // popup (with the slug preserved) once authentication completes.
-      window.location.href = authUrl({})
+      window.location.assign('/login')
     }
   }, [isLoggedIn])
 

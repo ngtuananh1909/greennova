@@ -1,0 +1,3218 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A1 · Đăng nhập",
+      "expand": "fill",
+      "page": "dang-nhap",
+      "is_interactive": true
+    },
+    {
+      "file": "Z1.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1960,
+      "h": 1290,
+      "title": "Z1 · Người dự họp",
+      "expand": "fill",
+      "page": "luong",
+      "is_interactive": true
+    },
+    {
+      "file": "Z2.dc.html",
+      "x": 2040,
+      "y": 0,
+      "w": 1960,
+      "h": 1180,
+      "title": "Z2 · Thư ký",
+      "expand": "fill",
+      "page": "luong",
+      "is_interactive": true
+    },
+    {
+      "file": "Z3.dc.html",
+      "x": 0,
+      "y": 1502,
+      "w": 1960,
+      "h": 980,
+      "title": "Z3 · Chủ trì và quản trị",
+      "expand": "fill",
+      "page": "luong",
+      "is_interactive": true
+    },
+    {
+      "file": "A2.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A2 · Đang gõ, bấm hiện mật khẩu",
+      "expand": "fill",
+      "page": "dang-nhap",
+      "is_interactive": true
+    },
+    {
+      "file": "A3.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A3 · Để trống ô",
+      "expand": "fill",
+      "page": "dang-nhap",
+      "is_interactive": true
+    },
+    {
+      "file": "A4.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A4 · Sai mật khẩu",
+      "expand": "fill",
+      "page": "dang-nhap",
+      "is_interactive": true
+    },
+    {
+      "file": "A5.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A5 · Đang kiểm tra",
+      "expand": "fill",
+      "page": "dang-nhap",
+      "is_interactive": true
+    },
+    {
+      "file": "A6.dc.html",
+      "x": 0,
+      "y": 1412,
+      "w": 1440,
+      "h": 900,
+      "title": "A6 · Tạm khóa sau 5 lần sai",
+      "expand": "fill",
+      "page": "dang-nhap",
+      "is_interactive": true
+    },
+    {
+      "file": "A7.dc.html",
+      "x": 1520,
+      "y": 1412,
+      "w": 1440,
+      "h": 900,
+      "title": "A7 · Quên mật khẩu",
+      "expand": "fill",
+      "page": "dang-nhap",
+      "is_interactive": true
+    },
+    {
+      "file": "A8.dc.html",
+      "x": 3040,
+      "y": 1412,
+      "w": 1440,
+      "h": 900,
+      "title": "A8 · Đổi mật khẩu lần đầu",
+      "expand": "fill",
+      "page": "dang-nhap"
+    },
+    {
+      "file": "A9.dc.html",
+      "x": 0,
+      "y": 3098,
+      "w": 390,
+      "h": 844,
+      "title": "A9 · Điện thoại",
+      "page": "dang-nhap",
+      "is_interactive": true
+    },
+    {
+      "file": "A10.dc.html",
+      "x": 470,
+      "y": 3098,
+      "w": 390,
+      "h": 844,
+      "title": "A10 · Điện thoại, sai mật khẩu",
+      "page": "dang-nhap",
+      "is_interactive": true
+    },
+    {
+      "file": "A11.dc.html",
+      "x": 940,
+      "y": 3098,
+      "w": 390,
+      "h": 844,
+      "title": "A11 · Điện thoại, đang kiểm tra",
+      "page": "dang-nhap",
+      "is_interactive": true
+    },
+    {
+      "file": "B1.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "B1 · Trang chủ người dự",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B2.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "B2 · Trang chủ, chưa có cuộc họp",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B3.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "B3 · Tài khoản",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B4.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "B4 · Chọn cỡ chữ",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B5.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "B5 · Trang chủ với cỡ chữ Lớn",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B6.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "B6 · Hỏi trước khi đăng xuất",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B7.dc.html",
+      "x": 0,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B7 · Xin đồng ý lưu giọng",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B8.dc.html",
+      "x": 470,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B8 · Đã đồng ý",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B9.dc.html",
+      "x": 940,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B9 · Trình duyệt hỏi quyền mic",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B10.dc.html",
+      "x": 1410,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B10 · Mic bị chặn",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B11.dc.html",
+      "x": 1880,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B11 · Sẵn sàng đọc",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B12.dc.html",
+      "x": 2350,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B12 · Đang thu",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B13.dc.html",
+      "x": 2820,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B13 · Đã thu, nghe lại",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B14.dc.html",
+      "x": 3290,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B14 · Tiếng quá nhỏ",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B15.dc.html",
+      "x": 3760,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B15 · Đọc thêm vài câu",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B16.dc.html",
+      "x": 4230,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B16 · Đọc xong",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B17.dc.html",
+      "x": 4700,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B17 · Trang chủ sau khi đọc xong",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B18.dc.html",
+      "x": 5170,
+      "y": 1684,
+      "w": 390,
+      "h": 844,
+      "title": "B18 · Thoát giữa chừng",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B19.dc.html",
+      "x": 0,
+      "y": 3334,
+      "w": 390,
+      "h": 844,
+      "title": "B19 · Hồ sơ giọng",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B20.dc.html",
+      "x": 470,
+      "y": 3334,
+      "w": 390,
+      "h": 844,
+      "title": "B20 · Mở một nhóm âm",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B21.dc.html",
+      "x": 940,
+      "y": 3334,
+      "w": 390,
+      "h": 844,
+      "title": "B21 · Hỏi trước khi xóa",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "B22.dc.html",
+      "x": 1410,
+      "y": 3334,
+      "w": 390,
+      "h": 844,
+      "title": "B22 · Đã xóa",
+      "page": "nguoi-du",
+      "is_interactive": true
+    },
+    {
+      "file": "C1.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "C1 · Xem cuộc họp sắp tới",
+      "page": "vao-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "C2.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "C2 · Phòng chờ, chưa đồng ý",
+      "page": "vao-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "C3.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "C3 · Đã đồng ý, thử mic",
+      "page": "vao-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "C4.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "C4 · Không đồng ý ghi âm",
+      "page": "vao-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "C5.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "C5 · Máy không nghe thấy tiếng",
+      "page": "vao-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "C6.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "C6 · Chờ thư ký bắt đầu",
+      "page": "vao-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "C7.dc.html",
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "C7 · Vào trễ khi đang họp",
+      "page": "vao-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "C8.dc.html",
+      "x": 0,
+      "y": 1684,
+      "w": 1440,
+      "h": 900,
+      "title": "C8 · Phòng chờ, chưa đồng ý",
+      "expand": "fill",
+      "page": "vao-hop"
+    },
+    {
+      "file": "C9.dc.html",
+      "x": 1520,
+      "y": 1684,
+      "w": 1440,
+      "h": 900,
+      "title": "C9 · Đã đồng ý",
+      "expand": "fill",
+      "page": "vao-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "C10.dc.html",
+      "x": 3040,
+      "y": 1684,
+      "w": 1440,
+      "h": 900,
+      "title": "C10 · Đổi mic",
+      "expand": "fill",
+      "page": "vao-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D1.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "D1 · Đang họp, xem lời nói",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D2.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "D2 · Tắt mic",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D3.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "D3 · Bấm vào từ máy đã sửa",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D4.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "D4 · Bấm vào từ chưa chắc",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D5.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "D5 · Tab Kết luận",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D6.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "D6 · Tab Người dự",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D7.dc.html",
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "D7 · Hỏi trước khi rời họp",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D8.dc.html",
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "D8 · Đã rời họp",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D9.dc.html",
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "D9 · Mất mạng",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D10.dc.html",
+      "x": 4230,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "D10 · Họp kết thúc",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D11.dc.html",
+      "x": 0,
+      "y": 1752,
+      "w": 1440,
+      "h": 900,
+      "title": "D11 · Phòng họp, mở lời nói",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D12.dc.html",
+      "x": 1520,
+      "y": 1752,
+      "w": 1440,
+      "h": 900,
+      "title": "D12 · Đóng khung lời nói",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D13.dc.html",
+      "x": 3040,
+      "y": 1752,
+      "w": 1440,
+      "h": 900,
+      "title": "D13 · Tab Kết luận",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D14.dc.html",
+      "x": 4560,
+      "y": 1752,
+      "w": 1440,
+      "h": 900,
+      "title": "D14 · Tab Người dự",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D15.dc.html",
+      "x": 6080,
+      "y": 1752,
+      "w": 1440,
+      "h": 900,
+      "title": "D15 · Tìm trong lời nói",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D16.dc.html",
+      "x": 0,
+      "y": 3256,
+      "w": 1440,
+      "h": 900,
+      "title": "D16 · Bấm vào từ đã sửa",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D17.dc.html",
+      "x": 1520,
+      "y": 3256,
+      "w": 1440,
+      "h": 900,
+      "title": "D17 · Tắt mic",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D18.dc.html",
+      "x": 3040,
+      "y": 3256,
+      "w": 1440,
+      "h": 900,
+      "title": "D18 · Chọn mic và loa",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D19.dc.html",
+      "x": 4560,
+      "y": 3256,
+      "w": 1440,
+      "h": 900,
+      "title": "D19 · Chọn thứ để chia sẻ",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D20.dc.html",
+      "x": 6080,
+      "y": 3256,
+      "w": 1440,
+      "h": 900,
+      "title": "D20 · Đang xem màn hình chia sẻ",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D21.dc.html",
+      "x": 0,
+      "y": 4622,
+      "w": 1440,
+      "h": 900,
+      "title": "D21 · Giơ tay",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D22.dc.html",
+      "x": 1520,
+      "y": 4622,
+      "w": 1440,
+      "h": 900,
+      "title": "D22 · Mở thêm",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D23.dc.html",
+      "x": 3040,
+      "y": 4622,
+      "w": 1440,
+      "h": 900,
+      "title": "D23 · Hỏi trước khi rời họp",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "D24.dc.html",
+      "x": 4560,
+      "y": 4622,
+      "w": 1440,
+      "h": 900,
+      "title": "D24 · Đã rời họp",
+      "expand": "fill",
+      "page": "trong-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "E1.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "E1 · Trang chủ thư ký",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E2.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "E2 · Mở thêm trên một dòng",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E3.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "E3 · Lọc theo trạng thái",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E4.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "E4 · Tìm không thấy",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E5.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "E5 · Chưa có cuộc họp nào",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E6.dc.html",
+      "x": 0,
+      "y": 1458,
+      "w": 1440,
+      "h": 900,
+      "title": "E6 · Hỏi trước khi hủy cuộc họp",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E7.dc.html",
+      "x": 1520,
+      "y": 1458,
+      "w": 1440,
+      "h": 900,
+      "title": "E7 · Chi tiết cuộc họp",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E8.dc.html",
+      "x": 0,
+      "y": 3098,
+      "w": 1440,
+      "h": 900,
+      "title": "E8 · Bước 1, form trống",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E9.dc.html",
+      "x": 1520,
+      "y": 3098,
+      "w": 1440,
+      "h": 900,
+      "title": "E9 · Mở lịch chọn ngày",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E10.dc.html",
+      "x": 3040,
+      "y": 3098,
+      "w": 1440,
+      "h": 900,
+      "title": "E10 · Mở danh sách giờ",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E11.dc.html",
+      "x": 4560,
+      "y": 3098,
+      "w": 1440,
+      "h": 900,
+      "title": "E11 · Bước 1, còn thiếu",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E12.dc.html",
+      "x": 6080,
+      "y": 3098,
+      "w": 1440,
+      "h": 900,
+      "title": "E12 · Bước 2, tìm người dự",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E13.dc.html",
+      "x": 0,
+      "y": 4510,
+      "w": 1440,
+      "h": 900,
+      "title": "E13 · Bước 2, đã chọn đủ",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E14.dc.html",
+      "x": 1520,
+      "y": 4510,
+      "w": 1440,
+      "h": 900,
+      "title": "E14 · Bước 3, chưa có tài liệu",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E15.dc.html",
+      "x": 3040,
+      "y": 4510,
+      "w": 1440,
+      "h": 900,
+      "title": "E15 · Bước 3, đang tải lên",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E16.dc.html",
+      "x": 4560,
+      "y": 4510,
+      "w": 1440,
+      "h": 900,
+      "title": "E16 · Bước 3, đã lấy thuật ngữ",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E17.dc.html",
+      "x": 6080,
+      "y": 4510,
+      "w": 1440,
+      "h": 900,
+      "title": "E17 · Bước 3, tệp lỗi",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E18.dc.html",
+      "x": 0,
+      "y": 5876,
+      "w": 1440,
+      "h": 900,
+      "title": "E18 · Thêm một từ",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E19.dc.html",
+      "x": 1520,
+      "y": 5876,
+      "w": 1440,
+      "h": 900,
+      "title": "E19 · Đã gửi lời mời",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E20.dc.html",
+      "x": 3040,
+      "y": 5876,
+      "w": 1440,
+      "h": 900,
+      "title": "E20 · Thoát khi đang tạo",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E21.dc.html",
+      "x": 0,
+      "y": 7516,
+      "w": 1440,
+      "h": 900,
+      "title": "E21 · Trước giờ họp",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E22.dc.html",
+      "x": 1520,
+      "y": 7516,
+      "w": 1440,
+      "h": 900,
+      "title": "E22 · Đang ghi",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E23.dc.html",
+      "x": 3040,
+      "y": 7516,
+      "w": 1440,
+      "h": 900,
+      "title": "E23 · Đánh dấu một câu là kết luận",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E24.dc.html",
+      "x": 4560,
+      "y": 7516,
+      "w": 1440,
+      "h": 900,
+      "title": "E24 · Chọn người nhận",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E25.dc.html",
+      "x": 6080,
+      "y": 7516,
+      "w": 1440,
+      "h": 900,
+      "title": "E25 · Chọn hạn",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E26.dc.html",
+      "x": 0,
+      "y": 8928,
+      "w": 1440,
+      "h": 900,
+      "title": "E26 · Chỉ xem chỗ chưa chắc",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E27.dc.html",
+      "x": 1520,
+      "y": 8928,
+      "w": 1440,
+      "h": 900,
+      "title": "E27 · Một người mất kết nối",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E28.dc.html",
+      "x": 3040,
+      "y": 8928,
+      "w": 1440,
+      "h": 900,
+      "title": "E28 · Tạm dừng ghi",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E29.dc.html",
+      "x": 4560,
+      "y": 8928,
+      "w": 1440,
+      "h": 900,
+      "title": "E29 · Hỏi trước khi kết thúc",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E30.dc.html",
+      "x": 6080,
+      "y": 8928,
+      "w": 1440,
+      "h": 900,
+      "title": "E30 · Máy đang soạn biên bản",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "E31.dc.html",
+      "x": 0,
+      "y": 10294,
+      "w": 1440,
+      "h": 900,
+      "title": "E31 · Biên bản nháp đã xong",
+      "expand": "fill",
+      "page": "thu-ky",
+      "is_interactive": true
+    },
+    {
+      "file": "F1.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "F1 · Việc của tôi",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F2.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "F2 · Câu hỏi, chưa chọn",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F3.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "F3 · Đang nghe lại",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F4.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "F4 · Đã chọn",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F5.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "F5 · Tự gõ từ khác",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F6.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "F6 · Đã trả lời hết",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F7.dc.html",
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "F7 · Không còn câu nào",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F8.dc.html",
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "F8 · Quá hạn 24 giờ",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F9.dc.html",
+      "x": 0,
+      "y": 1684,
+      "w": 1440,
+      "h": 900,
+      "title": "F9 · Danh sách biên bản",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F10.dc.html",
+      "x": 1520,
+      "y": 1684,
+      "w": 1440,
+      "h": 1010,
+      "title": "F10 · Mở biên bản, chỗ 1",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F11.dc.html",
+      "x": 3040,
+      "y": 1684,
+      "w": 1440,
+      "h": 1010,
+      "title": "F11 · Đang nghe đoạn gốc",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F12.dc.html",
+      "x": 4560,
+      "y": 1684,
+      "w": 1440,
+      "h": 1010,
+      "title": "F12 · Chỗ 3, số khác với lời nói",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F13.dc.html",
+      "x": 6080,
+      "y": 1684,
+      "w": 1440,
+      "h": 1010,
+      "title": "F13 · Tab Lời nói đầy đủ",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F14.dc.html",
+      "x": 0,
+      "y": 3344,
+      "w": 1440,
+      "h": 1070,
+      "title": "F14 · Sửa thẳng trong biên bản",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F15.dc.html",
+      "x": 1520,
+      "y": 3344,
+      "w": 1440,
+      "h": 1010,
+      "title": "F15 · Đã xem hết",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F16.dc.html",
+      "x": 3040,
+      "y": 3344,
+      "w": 1440,
+      "h": 1010,
+      "title": "F16 · Hỏi trước khi gửi ký",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F17.dc.html",
+      "x": 4560,
+      "y": 3344,
+      "w": 1440,
+      "h": 1010,
+      "title": "F17 · Đang chờ chủ trì ký",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F18.dc.html",
+      "x": 6080,
+      "y": 3344,
+      "w": 1440,
+      "h": 1010,
+      "title": "F18 · Bị trả lại để sửa",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F19.dc.html",
+      "x": 0,
+      "y": 4926,
+      "w": 1440,
+      "h": 1010,
+      "title": "F19 · Đã ký xong",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F20.dc.html",
+      "x": 1520,
+      "y": 4926,
+      "w": 1440,
+      "h": 1010,
+      "title": "F20 · Chọn định dạng tải về",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F21.dc.html",
+      "x": 3040,
+      "y": 4926,
+      "w": 1440,
+      "h": 1010,
+      "title": "F21 · Sau khi âm thanh tự xóa",
+      "expand": "fill",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F22.dc.html",
+      "x": 0,
+      "y": 6676,
+      "w": 390,
+      "h": 844,
+      "title": "F22 · Danh sách chờ ký",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F23.dc.html",
+      "x": 470,
+      "y": 6676,
+      "w": 390,
+      "h": 844,
+      "title": "F23 · Đọc 3 kết luận",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F24.dc.html",
+      "x": 940,
+      "y": 6676,
+      "w": 390,
+      "h": 844,
+      "title": "F24 · Đọc cả biên bản",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F25.dc.html",
+      "x": 1410,
+      "y": 6676,
+      "w": 390,
+      "h": 844,
+      "title": "F25 · Nghe câu gốc của một kết luận",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F26.dc.html",
+      "x": 1880,
+      "y": 6676,
+      "w": 390,
+      "h": 844,
+      "title": "F26 · Hỏi trước khi ký",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F27.dc.html",
+      "x": 2350,
+      "y": 6676,
+      "w": 390,
+      "h": 844,
+      "title": "F27 · Đã ký",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F28.dc.html",
+      "x": 2820,
+      "y": 6676,
+      "w": 390,
+      "h": 844,
+      "title": "F28 · Trả lại, ghi lý do",
+      "page": "sau-hop",
+      "is_interactive": true
+    },
+    {
+      "file": "F29.dc.html",
+      "x": 3290,
+      "y": 6676,
+      "w": 390,
+      "h": 844,
+      "title": "F29 · Đã trả lại",
+      "page": "sau-hop"
+    },
+    {
+      "file": "F30.dc.html",
+      "x": 3760,
+      "y": 6676,
+      "w": 390,
+      "h": 844,
+      "title": "F30 · Không còn gì chờ ký",
+      "page": "sau-hop"
+    },
+    {
+      "file": "G1.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "G1 · Danh sách từ",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G2.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "G2 · Tìm không thấy",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G3.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "G3 · Thêm hoặc sửa một từ",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G4.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "G4 · Từ đã có",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G5.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "G5 · Hỏi trước khi xóa",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G6.dc.html",
+      "x": 0,
+      "y": 1366,
+      "w": 1440,
+      "h": 900,
+      "title": "G6 · Đã lưu",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G7.dc.html",
+      "x": 1520,
+      "y": 1366,
+      "w": 1440,
+      "h": 900,
+      "title": "G7 · Đã xóa, hoàn tác được",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G8.dc.html",
+      "x": 0,
+      "y": 2960,
+      "w": 1440,
+      "h": 900,
+      "title": "G8 · Danh sách tài khoản",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G9.dc.html",
+      "x": 1520,
+      "y": 2960,
+      "w": 1440,
+      "h": 900,
+      "title": "G9 · Mở thêm trên một dòng",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G10.dc.html",
+      "x": 3040,
+      "y": 2960,
+      "w": 1440,
+      "h": 900,
+      "title": "G10 · Tạo tài khoản",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G11.dc.html",
+      "x": 4560,
+      "y": 2960,
+      "w": 1440,
+      "h": 900,
+      "title": "G11 · Mật khẩu tạm",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G12.dc.html",
+      "x": 6080,
+      "y": 2960,
+      "w": 1440,
+      "h": 900,
+      "title": "G12 · Hỏi trước khi khóa",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G13.dc.html",
+      "x": 0,
+      "y": 4600,
+      "w": 1440,
+      "h": 900,
+      "title": "G13 · Danh sách mẫu",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G14.dc.html",
+      "x": 1520,
+      "y": 4600,
+      "w": 1440,
+      "h": 900,
+      "title": "G14 · Kiểm tra mẫu vừa tải",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G15.dc.html",
+      "x": 3040,
+      "y": 4600,
+      "w": 1440,
+      "h": 900,
+      "title": "G15 · Hạn đang đặt",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G16.dc.html",
+      "x": 4560,
+      "y": 4600,
+      "w": 1440,
+      "h": 900,
+      "title": "G16 · Đổi hạn, hỏi lại",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "G17.dc.html",
+      "x": 6080,
+      "y": 4600,
+      "w": 1440,
+      "h": 900,
+      "title": "G17 · Đã đổi hạn",
+      "expand": "fill",
+      "page": "quan-tri",
+      "is_interactive": true
+    },
+    {
+      "file": "H1.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1010,
+      "title": "H1 · Nút",
+      "expand": "fill",
+      "page": "thanh-phan"
+    },
+    {
+      "file": "H2.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1050,
+      "title": "H2 · Ô nhập",
+      "expand": "fill",
+      "page": "thanh-phan"
+    },
+    {
+      "file": "H3.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1160,
+      "title": "H3 · Chọn từ danh sách, ngày và giờ",
+      "expand": "fill",
+      "page": "thanh-phan"
+    },
+    {
+      "file": "H4.dc.html",
+      "x": 0,
+      "y": 1372,
+      "w": 1440,
+      "h": 1050,
+      "title": "H4 · Chọn, bật tắt và chuyển tab",
+      "expand": "fill",
+      "page": "thanh-phan"
+    },
+    {
+      "file": "H5.dc.html",
+      "x": 1520,
+      "y": 1372,
+      "w": 1440,
+      "h": 1010,
+      "title": "H5 · Hộp thoại, bảng trượt và menu",
+      "expand": "fill",
+      "page": "thanh-phan"
+    },
+    {
+      "file": "H6.dc.html",
+      "x": 3040,
+      "y": 1372,
+      "w": 1440,
+      "h": 1140,
+      "title": "H6 · Thông báo, nhãn và trạng thái chờ",
+      "expand": "fill",
+      "page": "thanh-phan"
+    },
+    {
+      "file": "H7.dc.html",
+      "x": 0,
+      "y": 2724,
+      "w": 1440,
+      "h": 1150,
+      "title": "H7 · Bảng, tệp và nghe lại",
+      "expand": "fill",
+      "page": "thanh-phan"
+    },
+    {
+      "file": "H8.dc.html",
+      "x": 1520,
+      "y": 2724,
+      "w": 1440,
+      "h": 960,
+      "title": "H8 · Lời nói và các từ được đánh dấu",
+      "expand": "fill",
+      "page": "thanh-phan"
+    },
+    {
+      "file": "H9.dc.html",
+      "x": 3040,
+      "y": 2724,
+      "w": 1440,
+      "h": 1160,
+      "title": "H9 · Trong phòng họp",
+      "expand": "fill",
+      "page": "thanh-phan"
+    },
+    {
+      "file": "H10.dc.html",
+      "x": 0,
+      "y": 4096,
+      "w": 1440,
+      "h": 820,
+      "title": "H10 · Màu, chữ và khoảng cách",
+      "expand": "fill",
+      "page": "thanh-phan"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Sơ đồ luồng",
+      "kind": "title1",
+      "page": "luong"
+    },
+    {
+      "id": "n-Main",
+      "x": 0,
+      "y": 932,
+      "w": 1000,
+      "text": "Trang đầu tiên khi mở HọpRõ.\n• Bấm vào ô → viền xanh, bắt đầu gõ (A2)\n• Bấm Đăng nhập khi còn ô trống → A3\n• Quên mật khẩu → A7",
+      "size": 40,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-A2",
+      "x": 1520,
+      "y": 932,
+      "w": 1000,
+      "text": "Đang gõ ở ô Mật khẩu.\n• Bấm hình con mắt → hiện hoặc ẩn mật khẩu\n• Enter hoặc Đăng nhập → A5",
+      "size": 40,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-A3",
+      "x": 3040,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ A1, bấm Đăng nhập khi chưa nhập gì.\n• Con trỏ tự nhảy về ô lỗi đầu tiên\n• Gõ chữ đầu tiên → lỗi của ô đó mất",
+      "size": 40,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-A4",
+      "x": 4560,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ A5 khi máy chủ báo sai.\n• Giữ lại mã nhân viên, xóa ô mật khẩu\n• Sai đủ 5 lần → A6",
+      "size": 40,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-A5",
+      "x": 6080,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ A2. Khóa hai ô và nút để không bấm hai lần.\n• Đúng, người dự → B1\n• Đúng, thư ký → E1. Quản trị → G1\n• Đăng nhập lần đầu → A8\n• Sai → A4",
+      "size": 40,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-A6",
+      "x": 0,
+      "y": 2344,
+      "w": 1000,
+      "text": "Đến từ A4 sau lần sai thứ 5.\n• Hết 15 phút → tự mở khóa, về A1",
+      "size": 40,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-A7",
+      "x": 1520,
+      "y": 2344,
+      "w": 1000,
+      "text": "Đến từ A1.\n• Đã hiểu, dấu × hoặc Esc → A1",
+      "size": 40,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-A8",
+      "x": 3040,
+      "y": 2344,
+      "w": 1000,
+      "text": "Đến từ A5 khi tài khoản mới được tạo (G11).\n• Mỗi điều kiện đạt → dấu tích xanh\n• Đủ điều kiện và hai ô khớp → nút Lưu mở\n• Lưu → B1, E1 hoặc G1 theo vai trò",
+      "size": 40,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "t2",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Đăng nhập trên máy tính",
+      "kind": "title1",
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-A9",
+      "x": 0,
+      "y": 3974,
+      "w": 390,
+      "text": "Giống A1. Gõ xong một ô, phím “Tiếp” trên bàn phím chuyển xuống ô sau.",
+      "size": 24,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-A10",
+      "x": 470,
+      "y": 3974,
+      "w": 390,
+      "text": "Giống A4.",
+      "size": 24,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-A11",
+      "x": 940,
+      "y": 3974,
+      "w": 390,
+      "text": "Giống A5. Đúng → B1.",
+      "size": 24,
+      "page": "dang-nhap"
+    },
+    {
+      "id": "t3",
+      "x": 0,
+      "y": 2798,
+      "w": 240,
+      "maxW": 1330,
+      "text": "Đăng nhập trên điện thoại",
+      "kind": "title1",
+      "page": "dang-nhap"
+    },
+    {
+      "id": "n-B1",
+      "x": 0,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ A5, A11.\n• Vào họp → C2\n• Đọc 13 câu mẫu → B7\n• Việc của tôi (3) → F1\n• Tài khoản → B3",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B2",
+      "x": 470,
+      "y": 876,
+      "w": 390,
+      "text": "Hiện khi không có lời mời nào.",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B3",
+      "x": 940,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ thanh dưới cùng.\n• Giọng của tôi → B7 nếu chưa đọc, B19 nếu đã có\n• Cỡ chữ → B4\n• Đăng xuất → B6",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B4",
+      "x": 1410,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ B3.\n• Mỗi dòng viết đúng cỡ thật để xem trước\n• Dùng cỡ Lớn → cả ứng dụng đổi ngay (B5)\n• Dấu × hoặc vuốt xuống → bỏ, về B3",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B5",
+      "x": 1880,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ B4. Nút và khoảng bấm cũng to theo. Phần dưới cuộn để xem tiếp.",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B6",
+      "x": 2350,
+      "y": 876,
+      "w": 390,
+      "text": "• Đăng xuất → A9\n• Ở lại → B3",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "t4",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2740,
+      "text": "Trang chủ và tài khoản",
+      "kind": "title1",
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B7",
+      "x": 0,
+      "y": 2560,
+      "w": 390,
+      "text": "Đến từ B1 hoặc B3.\n• Không ô nào được tích sẵn\n• Chưa tích ô đầu → nút Bắt đầu đọc bị khóa\n• Để sau → B1",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B8",
+      "x": 470,
+      "y": 2560,
+      "w": 390,
+      "text": "• Tích ô đầu → viền xanh, nút mở\n• Bắt đầu đọc → B9 (lần đầu) hoặc B11",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B9",
+      "x": 940,
+      "y": 2560,
+      "w": 390,
+      "text": "Hộp thoại này do điện thoại hiện, HọpRõ không sửa được chữ.\n• Cho phép → B11\n• Chặn → B10",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B10",
+      "x": 1410,
+      "y": 2560,
+      "w": 390,
+      "text": "Đến từ B9 khi bấm Chặn.\n• Thử lại → B11 nếu đã mở, không thì ở lại trang này",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B11",
+      "x": 1880,
+      "y": 2560,
+      "w": 390,
+      "text": "• Bấm để đọc → B12\n• Mũi tên quay lại → B18",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B12",
+      "x": 2350,
+      "y": 2560,
+      "w": 390,
+      "text": "• Vạch xanh cho biết máy đang nghe thấy tiếng\n• Đọc xong → B13\n• Quá nhỏ hoặc ồn → B14\n• Im lặng 5 giây → tự dừng, về B11",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B13",
+      "x": 2820,
+      "y": 2560,
+      "w": 390,
+      "text": "• Tam giác → nghe lại giọng mình\n• Đọc lại → B11, bỏ bản vừa thu\n• Câu tiếp → B11 với câu 4\n• Sau câu 13 → B15 hoặc B16",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B14",
+      "x": 3290,
+      "y": 2560,
+      "w": 390,
+      "text": "Đến từ B12 khi tiếng nhỏ hoặc phòng ồn. Không tính là lỗi của người đọc.",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B15",
+      "x": 3760,
+      "y": 2560,
+      "w": 390,
+      "text": "Chỉ hiện khi có nhóm âm cần đo thêm, mỗi nhóm 2 câu.\n• Đọc tiếp → B11\n• Dừng ở đây → B16, vẫn lưu 13 câu",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B16",
+      "x": 4230,
+      "y": 2560,
+      "w": 390,
+      "text": "• Về trang chủ → B17\n• Xem hồ sơ giọng → B19",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B17",
+      "x": 4700,
+      "y": 2560,
+      "w": 390,
+      "text": "Khung “Đọc 13 câu mẫu” biến mất. Thông báo tự tắt sau 6 giây.",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B18",
+      "x": 5170,
+      "y": 2560,
+      "w": 390,
+      "text": "Đến từ mũi tên quay lại khi đang đọc.\n• Đọc tiếp → B11\n• Dừng → B1, khung nhắc ghi “Còn 8 câu”",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "t5",
+      "x": 0,
+      "y": 1384,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Đọc câu mẫu, làm một lần",
+      "kind": "title1",
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B19",
+      "x": 0,
+      "y": 4210,
+      "w": 390,
+      "text": "Đến từ B3 hoặc B16.\n• Bấm một dòng → mở giải thích (B20)\n• Đọc lại câu mẫu → B11\n• Xóa hồ sơ giọng → B21",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B20",
+      "x": 470,
+      "y": 4210,
+      "w": 390,
+      "text": "Đến từ B19. Bấm lại dòng đó để thu gọn. Mỗi lần chỉ mở một dòng.",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B21",
+      "x": 940,
+      "y": 4210,
+      "w": 390,
+      "text": "Đến từ B19.\n• Xóa → B22\n• Giữ lại hoặc bấm ra ngoài → B19",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-B22",
+      "x": 1410,
+      "y": 4210,
+      "w": 390,
+      "text": "Về trang Tài khoản. Dòng Giọng của tôi đổi thành “Chưa đọc câu mẫu”.",
+      "size": 24,
+      "page": "nguoi-du"
+    },
+    {
+      "id": "t6",
+      "x": 0,
+      "y": 3034,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Hồ sơ giọng",
+      "kind": "title1",
+      "page": "nguoi-du"
+    },
+    {
+      "id": "n-C1",
+      "x": 0,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ B1, mục Sắp tới.\n• Nút Vào họp mở trước giờ họp 15 phút\n• Bấm tài liệu → tải về",
+      "size": 24,
+      "page": "vao-hop"
+    },
+    {
+      "id": "n-C2",
+      "x": 470,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ B1.\n• Chưa tích đồng ý → mic đóng, nút Vào họp khóa\n• Tích ô đồng ý → C3\n• Tôi không đồng ý → C4",
+      "size": 24,
+      "page": "vao-hop"
+    },
+    {
+      "id": "n-C3",
+      "x": 940,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ C2. Trình duyệt hỏi quyền mic như B9.\n• Vạch chạy theo tiếng nói\n• Không có tiếng sau 5 giây → C5\n• Vào họp → C6, hoặc D1 nếu đã bắt đầu",
+      "size": 24,
+      "page": "vao-hop"
+    },
+    {
+      "id": "n-C4",
+      "x": 1410,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ C2.\n• Báo thư ký → B1, thư ký thấy “Không đồng ý ghi âm” ở E21\n• Quay lại → C2",
+      "size": 24,
+      "page": "vao-hop"
+    },
+    {
+      "id": "n-C5",
+      "x": 1880,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ C3 sau 5 giây im lặng.\n• Thử lại → C3\n• Vẫn vào họp → C6, thư ký thấy cảnh báo",
+      "size": 24,
+      "page": "vao-hop"
+    },
+    {
+      "id": "n-C6",
+      "x": 2350,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ C3.\n• Thư ký bấm Bắt đầu ghi (E22) → tự chuyển sang D1",
+      "size": 24,
+      "page": "vao-hop"
+    },
+    {
+      "id": "n-C7",
+      "x": 2820,
+      "y": 876,
+      "w": 390,
+      "text": "Người vào trễ vẫn phải đồng ý trước.\n• Tích đồng ý → C3, rồi vào thẳng D1",
+      "size": 24,
+      "page": "vao-hop"
+    },
+    {
+      "id": "t7",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3210,
+      "text": "Vào họp bằng điện thoại, họp cùng phòng",
+      "kind": "title1",
+      "page": "vao-hop"
+    },
+    {
+      "id": "n-C8",
+      "x": 0,
+      "y": 2616,
+      "w": 1000,
+      "text": "Mở đường dẫn cuộc họp trên máy tính.\n• Mic đóng và không bật được trước khi đồng ý\n• Hình mặc định tắt, bấm để bật\n• Tích đồng ý → C9",
+      "size": 40,
+      "page": "vao-hop"
+    },
+    {
+      "id": "n-C9",
+      "x": 1520,
+      "y": 2616,
+      "w": 1000,
+      "text": "• Mic bật, nút Vào họp mở\n• Bấm ô mic → C10\n• Vào họp → D11",
+      "size": 40,
+      "page": "vao-hop"
+    },
+    {
+      "id": "n-C10",
+      "x": 3040,
+      "y": 2616,
+      "w": 1000,
+      "text": "Đến từ C9.\n• Danh sách lấy từ máy, dòng đang dùng có dấu tích\n• Chọn dòng khác → đổi ngay, thử tiếng ở dòng Mức tiếng\n• Bấm ra ngoài → đóng",
+      "size": 40,
+      "page": "vao-hop"
+    },
+    {
+      "id": "t8",
+      "x": 0,
+      "y": 1384,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Vào họp bằng máy tính, họp từ xa",
+      "kind": "title1",
+      "page": "vao-hop"
+    },
+    {
+      "id": "n-D1",
+      "x": 0,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ C6, C7.\n• Chữ hiện khoảng 5 giây sau khi nói xong câu\n• Từ gạch chân xanh: máy đã sửa → D3\n• Từ nền vàng: máy chưa chắc → D4\n• Tắt mic → D2\n• Rời họp → D7",
+      "size": 24,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D2",
+      "x": 470,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ D1.\n• Bấm lại → bật mic, về D1\n• Thư ký thấy “Tắt mic” cạnh tên bạn",
+      "size": 24,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D3",
+      "x": 940,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ D1. Chỉ người nói và thư ký thấy hai nút này. Người khác chỉ xem.\n• Đúng rồi → nền xanh lá, về D1\n• Đổi lại → trả về từ máy nghe được",
+      "size": 24,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D4",
+      "x": 1410,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ D1. Đây là lời của người khác nên chỉ xem, không sửa.",
+      "size": 24,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D5",
+      "x": 1880,
+      "y": 876,
+      "w": 390,
+      "text": "• Bấm một dòng → về tab Lời nói, cuộn tới câu gốc\n• Chưa có kết luận nào → “Chưa có kết luận”",
+      "size": 24,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D6",
+      "x": 2350,
+      "y": 876,
+      "w": 390,
+      "text": "Ai đang nói có nhãn xanh. Không ai tắt mic của người khác được, trừ thư ký.",
+      "size": 24,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D7",
+      "x": 2820,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ D1.\n• Rời họp → D8\n• Ở lại → D1",
+      "size": 24,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D8",
+      "x": 3290,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ D7.",
+      "size": 24,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D9",
+      "x": 3760,
+      "y": 876,
+      "w": 390,
+      "text": "Tự hiện khi rớt mạng.\n• Nối lại được → thông báo tự mất\n• Quá 2 phút → thư ký thấy cảnh báo ở E27",
+      "size": 24,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D10",
+      "x": 4230,
+      "y": 876,
+      "w": 390,
+      "text": "Tự hiện khi thư ký bấm Kết thúc họp (E29).\n• Có câu cần xác nhận → F1",
+      "size": 24,
+      "page": "trong-hop"
+    },
+    {
+      "id": "t9",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Điện thoại, họp cùng phòng",
+      "kind": "title1",
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D11",
+      "x": 0,
+      "y": 2684,
+      "w": 1000,
+      "text": "Đến từ C9.\n• Người đang nói có viền xanh\n• Tab Kết luận → D13. Tab Người dự → D14\n• Tìm trong lời nói → D15. Từ gạch chân → D16\n• Tắt mic → D17. Mũi tên cạnh mic → D18\n• Chia sẻ → D19. Giơ tay → D21\n• Thêm → D22. Rời họp → D23",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D12",
+      "x": 1520,
+      "y": 2684,
+      "w": 1000,
+      "text": "Đến từ D11, bấm × hoặc nút Lời nói.\n• Ô hình to ra, xếp 3 cột\n• Máy vẫn ghi lời. Bấm Lời nói → mở lại D11",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D13",
+      "x": 3040,
+      "y": 2684,
+      "w": 1000,
+      "text": "Bấm một kết luận → về tab Lời nói, tô nền câu gốc.",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D14",
+      "x": 4560,
+      "y": 2684,
+      "w": 1000,
+      "text": "Thứ tự: đang nói, giơ tay, rồi theo tên. Người tắt mic có hình mic gạch chéo.",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D15",
+      "x": 6080,
+      "y": 2684,
+      "w": 1000,
+      "text": "Đến từ D11.\n• Gõ tới đâu lọc tới đó, tô vàng chữ khớp\n• Bấm một câu → cuộn tới chỗ đó\n• Không có kết quả → “Không có câu nào”",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D16",
+      "x": 0,
+      "y": 4188,
+      "w": 1000,
+      "text": "Đến từ D11. Khung nhỏ mở ngay cạnh từ.\n• Đúng rồi → từ thành nền xanh lá\n• Đổi lại → trả về từ máy nghe\n• Esc hoặc bấm ra ngoài → đóng",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D17",
+      "x": 1520,
+      "y": 4188,
+      "w": 1000,
+      "text": "Đến từ D11.\n• Nút đổi thành Bật mic, chữ đỏ\n• Nói khi mic tắt → hiện thanh nhắc này\n• Giữ phím cách → nói tạm, thả ra lại tắt",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D18",
+      "x": 3040,
+      "y": 4188,
+      "w": 1000,
+      "text": "Đến từ mũi tên cạnh nút mic.\n• Chọn dòng → đổi ngay, menu đóng, về D11",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D19",
+      "x": 4560,
+      "y": 4188,
+      "w": 1000,
+      "text": "Đến từ D11.\n• Chọn cửa sổ hoặc cả màn hình → Chia sẻ → D20\n• Người khác đang chia sẻ → hỏi “Thay phần chia sẻ của chị Hạnh?”",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D20",
+      "x": 6080,
+      "y": 4188,
+      "w": 1000,
+      "text": "Hiện khi có người chia sẻ.\n• Bảng chiếm chỗ lớn, ô người thu nhỏ xuống dưới\n• Người chia sẻ thấy nút Dừng chia sẻ thay cho Chia sẻ",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D21",
+      "x": 0,
+      "y": 5554,
+      "w": 1000,
+      "text": "Đến từ D11.\n• Hình bàn tay hiện trên ô của bạn, chủ trì nhận thông báo\n• Bấm Hạ tay, hoặc bắt đầu nói → tự hạ",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D22",
+      "x": 1520,
+      "y": 5554,
+      "w": 1000,
+      "text": "Đến từ D11.\n• Cỡ chữ lời nói → Vừa, Lớn, Rất lớn\n• Đổi cách xếp hình → lưới hoặc một người lớn",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D23",
+      "x": 3040,
+      "y": 5554,
+      "w": 1000,
+      "text": "Đến từ D11.\n• Ở lại, × hoặc Esc → D11\n• Rời họp → D24",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-D24",
+      "x": 4560,
+      "y": 5554,
+      "w": 1000,
+      "text": "Đến từ D23.",
+      "size": 40,
+      "page": "trong-hop"
+    },
+    {
+      "id": "t10",
+      "x": 0,
+      "y": 1452,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Máy tính, họp từ xa",
+      "kind": "title1",
+      "page": "trong-hop"
+    },
+    {
+      "id": "n-E1",
+      "x": 0,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ A5 với tài khoản thư ký hoặc chủ trì.\n• Mỗi dòng có đúng một nút việc cần làm tiếp\n• Vào bàn thư ký → E21. Chi tiết → E7\n• Duyệt biên bản → F10. Xem → F17, F19\n• Dấu ba chấm → E2. Ô trạng thái → E3\n• Tạo cuộc họp → E8",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E2",
+      "x": 1520,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ E1.\n• Sao chép → thông báo “Đã chép đường dẫn”\n• Hủy cuộc họp → E6\n• Cuộc họp đã họp thì không có Sửa và Hủy",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E3",
+      "x": 3040,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ E1.\n• Chọn một dòng → bảng lọc ngay, menu đóng\n• Con số vàng: việc đang chờ thư ký",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E4",
+      "x": 4560,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ E1. Gõ xong 0,3 giây là lọc, không cần Enter.",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E5",
+      "x": 6080,
+      "y": 932,
+      "w": 1000,
+      "text": "Lần đầu dùng.",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E6",
+      "x": 0,
+      "y": 2390,
+      "w": 1000,
+      "text": "Đến từ E2.\n• Hủy → E1, dòng này biến mất, có thông báo\n• Giữ lại, × hoặc Esc → E1",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E7",
+      "x": 1520,
+      "y": 2390,
+      "w": 1000,
+      "text": "Đến từ E1.\n• Nhắc → gửi thông báo, nút đổi thành “Đã nhắc lúc 8:20”\n• Chưa đọc câu mẫu vẫn họp được",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "t11",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Danh sách cuộc họp",
+      "kind": "title1",
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E8",
+      "x": 0,
+      "y": 4030,
+      "w": 1000,
+      "text": "Đến từ E1.\n• Ngày → E9. Giờ → E10\n• “Mỗi người một nơi” → ẩn ô Nơi họp\n• Tiếp khi còn thiếu → E11, đủ → E12\n• × hoặc Hủy khi đã nhập → E20",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E9",
+      "x": 1520,
+      "y": 4030,
+      "w": 1000,
+      "text": "Đến từ E8.\n• Ngày đã qua bị mờ, không bấm được\n• Ngày hôm nay có viền xanh\n• Bấm một ngày → điền vào ô, lịch tự đóng\n• Phím mũi tên di chuyển, Enter chọn",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E10",
+      "x": 3040,
+      "y": 4030,
+      "w": 1000,
+      "text": "Đến từ E8.\n• Danh sách cách nhau 30 phút, cuộn được\n• Gõ thẳng “9:15” cũng nhận",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E11",
+      "x": 4560,
+      "y": 4030,
+      "w": 1000,
+      "text": "Đến từ E8 khi bấm Tiếp mà thiếu.\n• Lỗi hiện ngay dưới ô, trang cuộn tới ô lỗi đầu tiên\n• Điền xong ô nào, lỗi ô đó mất",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E12",
+      "x": 6080,
+      "y": 4030,
+      "w": 1000,
+      "text": "Đến từ E8.\n• Gõ tên hoặc đơn vị, không cần dấu\n• Bấm một dòng → thêm xuống danh sách, ô tìm trống lại\n• Không thấy → “Không có ai tên …”",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E13",
+      "x": 0,
+      "y": 5442,
+      "w": 1000,
+      "text": "• × → bỏ người đó, có Hoàn tác\n• Bấm nhãn Chủ trì → chuyển cho người khác\n• Tiếp → E14",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E14",
+      "x": 1520,
+      "y": 5442,
+      "w": 1000,
+      "text": "Đến từ E13.\n• Chọn tệp hoặc kéo thả → E15\n• Kéo tệp vào khung → viền xanh\n• Bỏ qua được, bấm Gửi lời mời → E19",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E15",
+      "x": 3040,
+      "y": 5442,
+      "w": 1000,
+      "text": "Đến từ E14.\n• × → hủy tải, về E14\n• Xong → E16. Lỗi → E17\n• Nút Gửi khóa tới khi tải xong",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E16",
+      "x": 4560,
+      "y": 5442,
+      "w": 1000,
+      "text": "Đến từ E15.\n• × trên từ → bỏ từ đó\n• Thêm từ → E18\n• Gửi lời mời → E19",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E17",
+      "x": 6080,
+      "y": 5442,
+      "w": 1000,
+      "text": "Đến từ E15. Cũng hiện khi tệp quá 20 MB hoặc có mật khẩu, mỗi lỗi một câu riêng.",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E18",
+      "x": 0,
+      "y": 6808,
+      "w": 1000,
+      "text": "Đến từ E16. Nút Thêm từ đổi thành ô gõ tại chỗ.\n• Enter hoặc Thêm → thành nhãn xanh\n• Từ đã có → “LPG đã có trong danh sách”",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E19",
+      "x": 1520,
+      "y": 6808,
+      "w": 1000,
+      "text": "Đến từ E16.\n• Sao chép → nút đổi thành “Đã chép” trong 2 giây\n• Người dự thấy cuộc họp ở B1",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E20",
+      "x": 3040,
+      "y": 6808,
+      "w": 1000,
+      "text": "Đến từ × hoặc Hủy khi đã nhập. Form còn trống thì đóng luôn, không hỏi.",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "t12",
+      "x": 0,
+      "y": 2798,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Tạo cuộc họp, 3 bước",
+      "kind": "title1",
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E21",
+      "x": 0,
+      "y": 8448,
+      "w": 1000,
+      "text": "Đến từ E1.\n• Cột trái tự cập nhật khi có người vào\n• Ai không đồng ý ghi âm hiện “Không đồng ý ghi âm”, chữ đỏ\n• Bắt đầu ghi → E22, mọi điện thoại sang D1",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E22",
+      "x": 1520,
+      "y": 8448,
+      "w": 1000,
+      "text": "Đến từ E21.\n• Bấm Kết luận cạnh một câu → E23\n• Bấm lại nút xanh → bỏ kết luận, có Hoàn tác\n• Chưa chắc → E26. Tạm dừng → E28\n• Mất kết nối → E27. Kết thúc họp → E29",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E23",
+      "x": 3040,
+      "y": 8448,
+      "w": 1000,
+      "text": "Đến từ E22.\n• Câu tô nền xanh, thẻ mới hiện đầu cột phải\n• Máy rút gọn tên việc, bấm vào chữ để sửa\n• Người nhận → E24. Hạn → E25\n• Để trống cũng được, điền khi duyệt",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E24",
+      "x": 4560,
+      "y": 8448,
+      "w": 1000,
+      "text": "Đến từ E23.\n• Người vừa nói câu đó đứng đầu danh sách\n• Chọn → điền vào ô, menu đóng",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E25",
+      "x": 6080,
+      "y": 8448,
+      "w": 1000,
+      "text": "Đến từ E23.\n• Câu có ngày thì máy chọn sẵn ngày đó, ở đây là 9/1\n• Chọn ngày khác → điền vào ô, lịch đóng",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E26",
+      "x": 0,
+      "y": 9860,
+      "w": 1000,
+      "text": "Đến từ E22.\n• Không cần sửa ngay. Họp xong máy xét lại rồi hỏi người nói\n• Bấm Tất cả → E22",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E27",
+      "x": 1520,
+      "y": 9860,
+      "w": 1000,
+      "text": "Tự hiện khi mất kết nối quá 30 giây.\n• Nối lại → thông báo tự mất\n• Điện thoại khóa màn hình → “Nhắc anh Tâm mở điện thoại”",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E28",
+      "x": 3040,
+      "y": 9860,
+      "w": 1000,
+      "text": "Đến từ E22, dùng khi giải lao.\n• Ghi tiếp → E22\n• Điện thoại người dự hiện “Tạm dừng ghi”",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E29",
+      "x": 4560,
+      "y": 9860,
+      "w": 1000,
+      "text": "Đến từ E22.\n• Kết thúc → E30, người dự sang D10\n• Họp tiếp, × hoặc Esc → E22",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E30",
+      "x": 6080,
+      "y": 9860,
+      "w": 1000,
+      "text": "Đến từ E29.\n• Xong → E31\n• Lỗi → “Chưa soạn được”, có nút Thử lại",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-E31",
+      "x": 0,
+      "y": 11226,
+      "w": 1000,
+      "text": "Thông báo hiện ở bất kỳ trang nào thư ký đang mở.\n• Mở → F10",
+      "size": 40,
+      "page": "thu-ky"
+    },
+    {
+      "id": "t13",
+      "x": 0,
+      "y": 7216,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Bàn thư ký trong cuộc họp",
+      "kind": "title1",
+      "page": "thu-ky"
+    },
+    {
+      "id": "n-F1",
+      "x": 0,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ B1.\n• Trả lời → F2\n• Bấm một việc → đọc câu gốc trong biên bản\n• Tối đa 10 câu cho mỗi cuộc họp",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F2",
+      "x": 470,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ F1.\n• Tam giác → F3\n• Chọn một từ → F4\n• Bỏ qua → câu sau, câu này hỏi lại ở cuối",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F3",
+      "x": 940,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ F2.\n• Phát từ trước chỗ nghi 2 giây\n• Bấm lại → dừng. Kéo chấm tròn → tua\n• Đang tải thì nút hiện vòng xoay",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F4",
+      "x": 1410,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ F2.\n• Từ điền ngay vào câu để đọc lại\n• Chọn từ kia → đổi ngay\n• Câu tiếp → câu 2. Hết câu 3 → F6",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F5",
+      "x": 1880,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ F2. Bàn phím tự mở, trang cuộn để ô gõ không bị che.\n• Ô trống → nút Câu tiếp khóa",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F6",
+      "x": 2350,
+      "y": 876,
+      "w": 390,
+      "text": "Đến từ F4.\n• Xong → F7\n• Câu trả lời cập nhật luôn hồ sơ giọng (B19)",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F7",
+      "x": 2820,
+      "y": 876,
+      "w": 390,
+      "text": "Con số đỏ ở thanh dưới biến mất.",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F8",
+      "x": 3290,
+      "y": 876,
+      "w": 390,
+      "text": "Mở lời nhắc cũ sau 24 giờ. Thư ký xử lý tiếp ở F10.",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "t14",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Người nói xác nhận câu của mình",
+      "kind": "title1",
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F9",
+      "x": 0,
+      "y": 2616,
+      "w": 1000,
+      "text": "Đến từ menu trái.\n• Duyệt → F10. Xem → F17, F19",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F10",
+      "x": 1520,
+      "y": 2726,
+      "w": 1000,
+      "text": "Đến từ E1, E31, F9.\n• Cột phải mở sẵn chỗ đầu tiên, chữ tương ứng trong biên bản có viền đen\n• Tam giác → F11. Chọn “nghĩ” → F12\n• Bấm chữ có màu trong biên bản → cột phải nhảy tới chỗ đó\n• Bấm vào đoạn văn → F14. Tab Lời nói đầy đủ → F13\n• Còn chỗ chưa xem → nút Duyệt khóa",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F11",
+      "x": 3040,
+      "y": 2726,
+      "w": 1000,
+      "text": "Đến từ F10.\n• Phát từ trước chỗ nghi 2 giây\n• Phím cách → dừng. Mũi tên trái, phải → tua 2 giây",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F12",
+      "x": 4560,
+      "y": 2726,
+      "w": 1000,
+      "text": "Đến từ F10 sau khi xử lý hai chỗ đầu.\n• Chỗ đã xong thu gọn, nền xanh, có nút Sửa\n• Sửa thành 15/3 → F15",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F13",
+      "x": 6080,
+      "y": 2726,
+      "w": 1000,
+      "text": "Đến từ F10.\n• Tam giác ở cuối dòng → nghe đúng câu đó\n• Âm thanh đã xóa → nút nghe biến mất, chữ vẫn còn",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F14",
+      "x": 0,
+      "y": 4446,
+      "w": 1000,
+      "text": "Đến từ F10, bấm vào một đoạn.\n• Đoạn đang sửa có viền xanh, thanh định dạng hiện phía trên\n• Tự lưu sau 1 giây, góc phải ghi giờ lưu\n• Bản gốc của máy luôn được giữ",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F15",
+      "x": 1520,
+      "y": 4386,
+      "w": 1000,
+      "text": "Đến từ F12.\n• Nút Duyệt và gửi ký mở → F16",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F16",
+      "x": 3040,
+      "y": 4386,
+      "w": 1000,
+      "text": "Đến từ F15.\n• Gửi → F17, chủ trì thấy F22",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F17",
+      "x": 4560,
+      "y": 4386,
+      "w": 1000,
+      "text": "Đến từ F16.\n• Nhắc → nút khóa, ghi “Đã nhắc lúc 9:00”\n• Thu hồi → F15, chị Hạnh không ký được nữa\n• Chị Hạnh trả lại → F18. Ký → F19",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F18",
+      "x": 6080,
+      "y": 4386,
+      "w": 1000,
+      "text": "Đến từ F17 khi chủ trì trả lại (F28).\n• Sửa → F14\n• Gửi ký lại → F16",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F19",
+      "x": 0,
+      "y": 5968,
+      "w": 1000,
+      "text": "Đến từ F17 khi chủ trì ký (F27).\n• Nhãn “chưa kiểm tra” biến mất, chữ không còn tô màu\n• Tải về → F20",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F20",
+      "x": 1520,
+      "y": 5968,
+      "w": 1000,
+      "text": "Đến từ F19.\n• Chọn → tải ngay, thông báo “Đã tải Biên bản 22-12.docx”",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F21",
+      "x": 3040,
+      "y": 5968,
+      "w": 1000,
+      "text": "Tự xóa đúng hạn, kể cả khi biên bản chưa ký. Mọi nút nghe lại biến mất.",
+      "size": 40,
+      "page": "sau-hop"
+    },
+    {
+      "id": "t15",
+      "x": 0,
+      "y": 1384,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Thư ký duyệt biên bản",
+      "kind": "title1",
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F22",
+      "x": 0,
+      "y": 7552,
+      "w": 390,
+      "text": "Đến từ thông báo sau F16.\n• Đọc và ký → F23",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F23",
+      "x": 470,
+      "y": 7552,
+      "w": 390,
+      "text": "Đến từ F22.\n• Cả biên bản → F24. Tam giác → F25\n• Ký → F26. Trả lại → F28",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F24",
+      "x": 940,
+      "y": 7552,
+      "w": 390,
+      "text": "Đến từ F23. Vuốt để cuộn, chụm hai ngón để phóng to.",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F25",
+      "x": 1410,
+      "y": 7552,
+      "w": 390,
+      "text": "Đến từ F23. Hiện cả chữ của câu gốc để đọc kèm. Bấm lại để dừng.",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F26",
+      "x": 1880,
+      "y": 7552,
+      "w": 390,
+      "text": "Đến từ F23.\n• Ký → F27\n• Xem lại → F23",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F27",
+      "x": 2350,
+      "y": 7552,
+      "w": 390,
+      "text": "Đến từ F26. Thư ký thấy F19.\n• Xong → F30",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F28",
+      "x": 2820,
+      "y": 7552,
+      "w": 390,
+      "text": "Đến từ F23.\n• Ô trống → nút Trả lại khóa\n• Có thể bấm mic trên bàn phím để nói thay gõ\n• Trả lại → F29, thư ký thấy F18",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F29",
+      "x": 3290,
+      "y": 7552,
+      "w": 390,
+      "text": "Đến từ F28. Khi thư ký gửi lại, biên bản hiện lại ở F22.",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-F30",
+      "x": 3760,
+      "y": 7552,
+      "w": 390,
+      "text": "Đến từ F27.",
+      "size": 24,
+      "page": "sau-hop"
+    },
+    {
+      "id": "t16",
+      "x": 0,
+      "y": 6376,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Chủ trì ký trên điện thoại",
+      "kind": "title1",
+      "page": "sau-hop"
+    },
+    {
+      "id": "n-G1",
+      "x": 0,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ A5 với tài khoản quản trị.\n• Bút chì → G3 có sẵn nội dung. Thùng rác → G5\n• Thêm từ → G3. Bấm tên cột → sắp xếp\n• Nhập từ Excel → chọn tệp, xem trước rồi mới thêm",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G2",
+      "x": 1520,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ G1.\n• Thêm “HDPE” → G3, ô đầu điền sẵn",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G3",
+      "x": 3040,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ G1.\n• Tam giác → máy đọc thử\n• Thêm cách đọc → thêm một ô\n• Lưu → G6. Trùng → G4",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G4",
+      "x": 4560,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ G3, báo ngay khi gõ xong.",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G5",
+      "x": 6080,
+      "y": 932,
+      "w": 1000,
+      "text": "Đến từ G1.",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G6",
+      "x": 0,
+      "y": 2298,
+      "w": 1000,
+      "text": "Đến từ G3. Thông báo tự tắt sau 6 giây.",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G7",
+      "x": 1520,
+      "y": 2298,
+      "w": 1000,
+      "text": "Đến từ G5.\n• Hoàn tác trong 10 giây → từ trở lại đúng chỗ cũ",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "t17",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Bảng thuật ngữ",
+      "kind": "title1",
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G8",
+      "x": 0,
+      "y": 3892,
+      "w": 1000,
+      "text": "Đến từ menu trái.\n• Tạo tài khoản → G10. Dấu ba chấm → G9",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G9",
+      "x": 1520,
+      "y": 3892,
+      "w": 1000,
+      "text": "Đến từ G8.\n• Cấp lại mật khẩu → G11\n• Khóa → G12. Tài khoản đã khóa thì dòng này là Mở khóa",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G10",
+      "x": 3040,
+      "y": 3892,
+      "w": 1000,
+      "text": "Đến từ G8. Khung trượt từ bên phải.\n• Mã đã có → báo lỗi dưới ô\n• Tạo → G11",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G11",
+      "x": 4560,
+      "y": 3892,
+      "w": 1000,
+      "text": "Đến từ G10 hoặc G9.\n• Người dùng đổi mật khẩu ở lần đăng nhập đầu (A8)",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G12",
+      "x": 6080,
+      "y": 3892,
+      "w": 1000,
+      "text": "Đến từ G9.\n• Khóa → G8, nhãn đổi thành “Đã khóa”",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "t18",
+      "x": 0,
+      "y": 2660,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Tài khoản",
+      "kind": "title1",
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G13",
+      "x": 0,
+      "y": 5532,
+      "w": 1000,
+      "text": "Đến từ menu trái.\n• Đặt mặc định → nhãn chuyển sang mẫu đó ngay\n• Tải mẫu lên → G14",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G14",
+      "x": 1520,
+      "y": 5532,
+      "w": 1000,
+      "text": "Đến từ G13.\n• Máy dò các chỗ cần điền trong mẫu\n• Thiếu bảng kết luận → không cho dùng",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G15",
+      "x": 3040,
+      "y": 5532,
+      "w": 1000,
+      "text": "Đến từ menu trái. Chưa đổi gì thì nút Lưu khóa.",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G16",
+      "x": 4560,
+      "y": 5532,
+      "w": 1000,
+      "text": "Đến từ G15.\n• Đổi → G17",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "n-G17",
+      "x": 6080,
+      "y": 5532,
+      "w": 1000,
+      "text": "Đến từ G16.",
+      "size": 40,
+      "page": "quan-tri"
+    },
+    {
+      "id": "t19",
+      "x": 0,
+      "y": 4300,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Mẫu biên bản và hạn xóa âm thanh",
+      "kind": "title1",
+      "page": "quan-tri"
+    },
+    {
+      "id": "t20",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3400,
+      "text": "Bộ thành phần",
+      "kind": "title1",
+      "page": "thanh-phan"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "luong"
+  },
+  "pages": [
+    {
+      "id": "luong",
+      "name": "Sơ đồ luồng"
+    },
+    {
+      "id": "dang-nhap",
+      "name": "A. Đăng nhập"
+    },
+    {
+      "id": "nguoi-du",
+      "name": "B. Trang chủ và giọng"
+    },
+    {
+      "id": "vao-hop",
+      "name": "C. Vào họp"
+    },
+    {
+      "id": "trong-hop",
+      "name": "D. Trong cuộc họp"
+    },
+    {
+      "id": "thu-ky",
+      "name": "E. Thư ký"
+    },
+    {
+      "id": "sau-hop",
+      "name": "F. Sau cuộc họp"
+    },
+    {
+      "id": "quan-tri",
+      "name": "G. Quản trị"
+    },
+    {
+      "id": "thanh-phan",
+      "name": "H. Bộ thành phần"
+    }
+  ]
+}

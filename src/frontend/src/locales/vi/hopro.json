@@ -1,0 +1,54 @@
+{
+  "brand": "HopRo · BSR",
+  "nav": {
+    "home": "Trang chủ",
+    "pendingWords": "Việc của tôi",
+    "meetings": "Cuộc họp",
+    "minutes": "Biên bản",
+    "signing": "Ký duyệt",
+    "voiceProfile": "Hồ sơ giọng",
+    "account": "Tài khoản",
+    "adminTerms": "Từ điển thuật ngữ",
+    "adminAccounts": "Tài khoản hệ thống",
+    "adminTemplates": "Mẫu biên bản",
+    "adminRetention": "Chính sách ghi âm",
+    "designSystem": "Hệ thống thiết kế",
+    "docsFlows": "Sơ đồ luồng"
+  },
+  "auth": {
+    "title": "Đăng nhập HopRo",
+    "subtitle": "Hệ thống họp thông minh & biên bản tự động BSR",
+    "employeeId": "Mã nhân viên",
+    "employeeIdPlaceholder": "VD: BSR0142",
+    "password": "Mật khẩu",
+    "signIn": "Đăng nhập",
+    "sso": "Đăng nhập bằng SSO (OIDC)",
+    "forgotPassword": "Quên mật khẩu?",
+    "forgotPasswordDesc": "Vui lòng liên hệ Quản trị viên CNTT BSR để đặt lại mật khẩu tạm thời.",
+    "lockout": "Tài khoản tạm khóa do nhập sai 5 lần. Thử lại sau {{time}}."
+  },
+  "words": {
+    "doi": "Đã đổi",
+    "nghi": "Còn nghi",
+    "llm": "LLM đoán",
+    "lech": "Lệch lời nói",
+    "ok": "Đã xác nhận",
+    "llmBadge": "LLM đoán — Chờ thư ký duyệt"
+  },
+  "minutes": {
+    "watermark": "bản gỡ tự động, chưa kiểm tra",
+    "approveLlm": "Duyệt từ LLM đoán",
+    "rejectLlm": "Giữ nguyên gốc",
+    "sendToChair": "Gửi chủ trì ký duyệt",
+    "sign": "Ký duyệt biên bản",
+    "return": "Trả lại thư ký",
+    "exportDocx": "Xuất Word (.docx)",
+    "exportPdf": "Xuất PDF (.pdf)"
+  },
+  "fontScale": {
+    "label": "Cỡ chữ hiển thị",
+    "1.0": "Vừa (1.0×)",
+    "1.2": "Lớn (1.2×)",
+    "1.35": "Rất lớn (1.35×)"
+  }
+}

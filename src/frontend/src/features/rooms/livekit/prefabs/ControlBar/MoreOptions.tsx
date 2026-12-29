@@ -4,6 +4,7 @@ import { ParticipantsToggle } from '../../components/controls/ParticipantsToggle
 import { ToolsToggle } from '../../components/controls/ToolsToggle'
 import { InfoToggle } from '../../components/controls/InfoToggle'
 import { AdminToggle } from '../../components/AdminToggle'
+import { HoproRoomToggle } from '@/features/hopro/components/HoproRoomToggle'
 import { useSize } from '../../hooks/useResizeObserver'
 import { useState, RefObject, useEffect } from 'react'
 import { Dialog, DialogTrigger, Popover } from 'react-aria-components'
@@ -24,6 +25,7 @@ const NavigationControls = ({
     <ChatToggle onPress={onPress} tooltipType={tooltipType} />
     <ParticipantsToggle onPress={onPress} tooltipType={tooltipType} />
     <ToolsToggle onPress={onPress} tooltipType={tooltipType} />
+    <HoproRoomToggle onPress={onPress} tooltipType={tooltipType} />
     <AdminToggle onPress={onPress} tooltipType={tooltipType} />
   </>
 )

@@ -13,6 +13,7 @@ import { queryClient } from '@/api/queryClient'
 import type { ApiError } from '@/api/ApiError'
 import { useLoginHint } from '@/hooks/useLoginHint'
 import { useUser } from '@/features/auth/api/useUser'
+import { hoproStore } from '@/features/hopro/stores/hoproStore'
 import { useConfig } from '@/api/useConfig'
 import { saveUsername, userStore } from '@/stores/user'
 import { joinRoom, type JoinRoomParams } from '../api/joinRoom'
@@ -54,10 +55,11 @@ export const Lobby = ({
   const { t } = useTranslation('rooms', { keyPrefix: 'join' })
   const { data: configData } = useConfig()
   const { isLoggedIn, user } = useUser()
+  const { currentUser: hoproUser } = useSnapshot(hoproStore)
   const { username } = useSnapshot(userStore)
   const { openLoginHint } = useLoginHint()
 
-  const displayName = username || user?.full_name
+  const displayName = user?.full_name || hoproUser?.full_name || username
 
   // Join strategy:
   // 1. Submitting the form asks to join the room, which checks access

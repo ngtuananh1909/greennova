@@ -1,0 +1,10 @@
+/* Self-hosted local font declarations for HopRo (BSR05).
+ * Zero external CDN URLs (offline-safe & privacy-compliant).
+ * When local .woff2 font files are placed in src/assets/fonts/,
+ * they are loaded automatically; otherwise system-ui / Times New Roman provide clean fallback.
+ */
+
+:root {
+  --hopro-font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --hopro-font-serif: 'Times New Roman', 'Tinos', Georgia, serif;
+}

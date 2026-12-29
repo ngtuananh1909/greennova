@@ -92,3 +92,9 @@ docker/livekit/rootCA.pem
 # Zensical build document site
 /site/
 .pre-commit-config.yaml
+
+# Local uncommitted AI member identity
+.agent/member.local.yaml
+
+# Local MemIR session scratch state
+.memir/

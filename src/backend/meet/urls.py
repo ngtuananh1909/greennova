@@ -25,6 +25,7 @@ def without_csp(view):
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("core.urls")),
+    path("", include("hopro.urls")),
     path("", include("lasuite.oidc_resource_server.urls")),
 ]
 

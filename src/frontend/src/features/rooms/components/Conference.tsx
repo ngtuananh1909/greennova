@@ -225,6 +225,14 @@ export const Conference = ({
   const serverUrl = useMemo(() => {
     const livekit_url = apiConfig?.livekit.url
     if (!livekit_url) return
+    if (
+      window.location.protocol === 'https:' &&
+      /^https?:\/\/(127\.0\.0\.1|localhost)(\.nip\.io)?(:7880)?(\/|$)/i.test(
+        livekit_url
+      )
+    ) {
+      return `wss://${window.location.host}/livekit`
+    }
     if (apiConfig?.livekit.force_wss_protocol) {
       return livekit_url.replace('https://', 'wss://')
     }
@@ -280,11 +288,11 @@ export const Conference = ({
   }, [isLobbyRequired, onLobbyRequired])
 
   useEffect(() => {
-    if (!apiConfig || isConnectionWarmedUp) return
-    warmUpConnection(room, apiConfig.livekit).then(() =>
+    if (!apiConfig || isConnectionWarmedUp || !serverUrl) return
+    warmUpConnection(room, { ...apiConfig.livekit, url: serverUrl }).then(() =>
       setIsConnectionWarmedUp(true)
     )
-  }, [room, apiConfig, isConnectionWarmedUp])
+  }, [room, apiConfig, serverUrl, isConnectionWarmedUp])
 
   if (fetchError?.statusCode == 410) {
     return (

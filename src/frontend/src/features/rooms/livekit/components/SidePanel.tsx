@@ -13,6 +13,7 @@ import { Effects } from './effects/Effects'
 import { Admin } from './Admin'
 import { Tools } from './Tools'
 import { Info } from './Info'
+import { HoproSidePanel } from '@/features/hopro/components/HoproSidePanel'
 import { HStack } from '@/styled-system/jsx'
 import { useReactionsToolbar } from '@/features/reactions/hooks/useReactionsToolbar'
 import { useRestoreFocus } from '@/hooks/useRestoreFocus'
@@ -175,11 +176,15 @@ export const SidePanel = () => {
     isToolsOpen,
     isAdminOpen,
     isInfoOpen,
+    isHoproOpen,
     isSubPanelOpen,
     activeSubPanelId,
   } = useSidePanel()
   const { t } = useTranslation('rooms', { keyPrefix: 'sidePanel' })
-  const title = t(`heading.${activeSubPanelId || activePanelId}`)
+  const title =
+    activePanelId === PanelId.HOPRO && !activeSubPanelId
+      ? 'HopRo'
+      : t(`heading.${activeSubPanelId || activePanelId}`)
 
   const { isOpen: isReactionToolbarOpen } = useReactionsToolbar()
 
@@ -211,7 +216,10 @@ export const SidePanel = () => {
       ariaLabel={t('ariaLabel', { title })}
       onClose={closeSidePanel}
       closeButtonTooltip={t('closeButton', {
-        content: t(`content.${activeSubPanelId || activePanelId}`),
+        content:
+          activePanelId === PanelId.HOPRO && !activeSubPanelId
+            ? 'HopRo'
+            : t(`content.${activeSubPanelId || activePanelId}`),
       })}
       escapeHint={t('escapeHint')}
       isClosed={!isSidePanelOpen}
@@ -237,6 +245,9 @@ export const SidePanel = () => {
       </Panel>
       <Panel isOpen={isInfoOpen}>
         <Info />
+      </Panel>
+      <Panel isOpen={isHoproOpen}>
+        <HoproSidePanel />
       </Panel>
     </StyledSidePanel>
   )

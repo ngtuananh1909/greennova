@@ -1,0 +1,21 @@
+{
+  "createMeeting": "Tạo cuộc họp",
+  "heading": "Họp trực tuyến & Gỡ băng thông minh HopRo",
+  "intro": "Nhận dạng giọng nói tiếng Việt đa vùng miền, chuẩn hóa thuật ngữ BSR và tạo biên bản cuộc họp tự động.",
+  "joinInputError": "Nhập đường dẫn hoặc mã cuộc họp. Ví dụ:",
+  "joinInputExample": "URL hoặc mã 10 ký tự",
+  "joinInputLabel": "Đường dẫn cuộc họp",
+  "joinInputSubmit": "Tham gia họp",
+  "joinMeeting": "Tham gia cuộc họp",
+  "joinMeetingTipContent": "Bạn có thể dán toàn bộ đường dẫn cuộc họp vào thanh địa chỉ trình duyệt.",
+  "joinMeetingTipHeading": "Mẹo nhanh",
+  "loginToCreateMeeting": "Đăng nhập để tạo cuộc họp",
+  "moreLinkLabel": "Tìm hiểu thêm về {{appTitle}} - mở tab mới",
+  "moreLink": "Tìm hiểu thêm",
+  "moreAbout": "về {{appTitle}}",
+  "connectionTestLink": "Kiểm tra kết nối & thiết bị",
+  "createMenu": {
+    "laterOption": "Lên lịch cuộc họp mới",
+    "instantOption": "Bắt đầu cuộc họp ngay"
+  }
+}

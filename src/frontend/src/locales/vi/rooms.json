@@ -1,0 +1,45 @@
+{
+  "join": {
+    "heading": "Chuẩn bị vào phòng họp",
+    "joinLabel": "Vào phòng họp",
+    "usernameLabel": "Tên hiển thị",
+    "cameraNotFound": "Không tìm thấy camera. Vui lòng kiểm tra thiết bị đã kết nối.",
+    "cameraNotGranted": "Chưa cấp quyền truy cập camera.",
+    "cameraAndMicNotGranted": "Chưa cấp quyền truy cập camera và micro.",
+    "cameraInUse": "Camera đang được ứng dụng khác sử dụng.",
+    "cameraDisabled": "Camera đang tắt",
+    "cameraStarting": "Đang khởi động camera…",
+    "videoPreview": {
+      "enabled": "Đang bật xem trước camera",
+      "disabled": "Đang tắt xem trước camera"
+    },
+    "waiting": {
+      "title": "Đang chờ vào phòng họp",
+      "body": "Vui lòng chờ chủ trì/thư ký duyệt cho bạn vào phòng…"
+    },
+    "denied": {
+      "title": "Không thể vào phòng",
+      "body": "Yêu cầu tham gia phòng họp của bạn đã bị từ chối."
+    },
+    "deleted": {
+      "title": "Phòng họp đã đóng",
+      "body": "Phòng họp này không còn tồn tại."
+    },
+    "errors": {
+      "usernameEmpty": "Vui lòng nhập tên hiển thị",
+      "joinFailed": "Không thể vào phòng họp. Vui lòng thử lại."
+    },
+    "lateJoin": "Cuộc họp đang diễn ra và đang được ghi âm"
+  },
+  "controls": {
+    "microphone": "Micro",
+    "camera": "Camera",
+    "screenShare": "Chia sẻ màn hình",
+    "raiseHand": "Giơ tay",
+    "leave": "Rời phòng",
+    "end": "Kết thúc họp",
+    "participants": "Người dự",
+    "transcript": "Lời nói",
+    "conclusions": "Kết luận"
+  }
+}

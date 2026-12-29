@@ -1,4 +1,5 @@
-import { Link } from 'wouter'
+import { Link, useLocation } from 'wouter'
+import { useSnapshot } from 'valtio'
 import { css } from '@/styled-system/css'
 import { HStack, Stack } from '@/styled-system/jsx'
 import { useTranslation } from 'react-i18next'
@@ -12,20 +13,52 @@ import { Menu } from '@/primitives/Menu'
 import { MenuList } from '@/primitives/MenuList'
 import { LoginButton } from '@/components/LoginButton'
 import { VisualOnlyTooltip } from '@/primitives/VisualOnlyTooltip'
-
+import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react'
 import { useLoginHint } from '@/hooks/useLoginHint'
 import { logout } from '@/features/auth/utils/logout'
-import { useMemo } from 'react'
+import { hoproStore } from '@/features/hopro/stores/hoproStore'
+import { HoproAvatar } from '@/features/hopro/components/HoproAvatar'
+import { AvatarCropModal } from '@/features/hopro/components/AvatarCropModal'
+import { getRoleLabel } from '@/features/hopro/utils/labels'
+import {
+  stepHistoryBack,
+  stepHistoryForward,
+  useNavigationStack,
+} from '@/features/hopro/stores/navigationStack'
+import { useMemo, useState } from 'react'
 
 const Logo = () => (
-  <img
-    src="/assets/logo.svg"
-    alt={`${import.meta.env.VITE_APP_TITLE}`}
+  <span
     className={`Header-logo ${css({
-      maxHeight: { base: '30px', sm: '40px' },
-      marginTop: { base: '10px', sm: '5px' },
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '0.625rem',
+      color: '#1a1d24',
+      fontWeight: 700,
+      fontSize: '1.05rem',
+      lineHeight: 1,
     })}`}
-  />
+  >
+    <span
+      aria-hidden="true"
+      className={css({
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: '32px',
+        height: '32px',
+        borderRadius: '8px',
+        backgroundColor: '#1f7a3f',
+        color: '#ffffff',
+        fontWeight: 700,
+        fontSize: '1rem',
+        flexShrink: 0,
+      })}
+    >
+      H
+    </span>
+    <span>HopRo · BSR</span>
+  </span>
 )
 
 const LoginHint = () => {
@@ -89,6 +122,11 @@ const isLoginButtonHidden = () => {
 
 export const Header = () => {
   const { t } = useTranslation()
+  const [, navigate] = useLocation()
+  const { currentUser: hoproUser } = useSnapshot(hoproStore)
+  const { canGoBack, canGoForward } = useNavigationStack()
+  const [avatarModalOpen, setAvatarModalOpen] = useState(false)
+
   const isHome = useMatchesRoute('home')
   const isLegalTerms = useMatchesRoute('legalTerms')
   const isAccessibility = useMatchesRoute('accessibility')
@@ -150,6 +188,56 @@ export const Header = () => {
                   <Logo />
                 </HStack>
               </Link>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                }}
+              >
+                <button
+                  type="button"
+                  aria-label="Quay lại trang trước"
+                  title="Quay lại trang trước"
+                  disabled={!canGoBack}
+                  onClick={() => stepHistoryBack(navigate)}
+                  style={{
+                    width: '32px',
+                    height: '32px',
+                    borderRadius: '8px',
+                    border: '1px solid #e1e4ea',
+                    background: canGoBack ? '#fff' : '#f6f7f9',
+                    color: canGoBack ? '#1a1d24' : '#b4bac6',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: canGoBack ? 'pointer' : 'not-allowed',
+                  }}
+                >
+                  <RiArrowLeftSLine size={18} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Đi tới trang sau"
+                  title="Đi tới trang sau"
+                  disabled={!canGoForward}
+                  onClick={() => stepHistoryForward(navigate)}
+                  style={{
+                    width: '32px',
+                    height: '32px',
+                    borderRadius: '8px',
+                    border: '1px solid #e1e4ea',
+                    background: canGoForward ? '#fff' : '#f6f7f9',
+                    color: canGoForward ? '#1a1d24' : '#b4bac6',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: canGoForward ? 'pointer' : 'not-allowed',
+                  }}
+                >
+                  <RiArrowRightSLine size={18} />
+                </button>
+              </div>
             </Stack>
           </header>
           <div>
@@ -183,22 +271,59 @@ export const Header = () => {
                     >
                       <span
                         className={css({
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap',
-                          maxWidth: '350px',
-                          display: { base: 'none', xsm: 'block' },
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.5rem',
                         })}
                       >
-                        {user?.full_name || user?.email}
+                        <HoproAvatar
+                          name={user?.full_name || user?.email}
+                          avatarUrl={hoproUser?.avatar_url}
+                          size={28}
+                        />
+                        <span
+                          className={css({
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                            maxWidth: '350px',
+                            display: { base: 'none', xsm: 'block' },
+                          })}
+                        >
+                          {user?.full_name || user?.email}
+                        </span>
+                        {hoproUser?.role && (
+                          <span
+                            className={css({
+                              display: { base: 'none', sm: 'inline-flex' },
+                              alignItems: 'center',
+                              padding: '2px 8px',
+                              borderRadius: '9999px',
+                              backgroundColor: '#eaf4ed',
+                              color: '#1f7a3f',
+                              border: '1px solid #a8d1b6',
+                              fontSize: '0.75rem',
+                              fontWeight: 600,
+                              lineHeight: 1.2,
+                              whiteSpace: 'nowrap',
+                            })}
+                          >
+                            {getRoleLabel(hoproUser.role)}
+                          </span>
+                        )}
                       </span>
                     </VisualOnlyTooltip>
                   </Button>
                   <MenuList
                     variant={'light'}
-                    items={[{ value: 'logout', label: t('logout') }]}
+                    items={[
+                      { value: 'change-avatar', label: 'Đổi ảnh đại diện' },
+                      { value: 'logout', label: t('logout') },
+                    ]}
                     onAction={(value) => {
-                      if (value === 'logout') {
+                      if (value === 'change-avatar') {
+                        setAvatarModalOpen(true)
+                      } else if (value === 'logout') {
                         logout()
                       }
                     }}
@@ -210,6 +335,11 @@ export const Header = () => {
           </div>
         </HStack>
       </div>
+      <AvatarCropModal
+        isOpen={avatarModalOpen}
+        onClose={() => setAvatarModalOpen(false)}
+        currentAvatarUrl={hoproUser?.avatar_url}
+      />
     </>
   )
 }

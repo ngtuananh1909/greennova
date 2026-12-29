@@ -1,35 +1,5 @@
-import { authUrl } from './authUrl'
+// Silent OIDC login against Keycloak is disabled in HopRo so unauthenticated
+// visitors on localhost, ngrok, or external hosts never redirect to port 8083.
+export const canAttemptSilentLogin = () => false
 
-const SILENT_LOGIN_RETRY_KEY = 'silent-login-retry'
-
-const isRetryAllowed = () => {
-  const lastRetryDate = localStorage.getItem(SILENT_LOGIN_RETRY_KEY)
-  if (!lastRetryDate) {
-    return true
-  }
-  const now = new Date()
-  return now.getTime() > Number(lastRetryDate)
-}
-
-const setNextRetryTime = (retryIntervalInSeconds: number) => {
-  const now = new Date()
-  const nextRetryTime = now.getTime() + retryIntervalInSeconds * 1000
-  localStorage.setItem(SILENT_LOGIN_RETRY_KEY, String(nextRetryTime))
-}
-
-const initiateSilentLogin = () => {
-  window.location.href = authUrl({ silent: true })
-}
-
-export const canAttemptSilentLogin = () => {
-  return isRetryAllowed()
-}
-
-export const attemptSilentLogin = (retryIntervalInSeconds: number) => {
-  if (!isRetryAllowed()) {
-    return false
-  }
-  setNextRetryTime(retryIntervalInSeconds)
-  initiateSilentLogin()
-  return true
-}
+export const attemptSilentLogin = (_retryIntervalInSeconds: number) => false

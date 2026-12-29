@@ -121,6 +121,7 @@ bootstrap: \
 	create-env-files \
 	build \
 	migrate \
+	seed-hopro-admin \
 	demo \
 	back-i18n-compile \
 	mails-install \
@@ -183,9 +184,9 @@ run-agent-metadata-collector: ## start the LiveKit agents (metadata collector)
 .PHONY: run-agent-metadata-collector
 
 run:
-run: ## start the wsgi (production) and development server
+run: ## start backend, auto-migrate/seed HopRo Admin, and start frontend (summary/AI deferred)
 	@$(MAKE) run-backend
-	@$(MAKE) run-summary
+	@$(MAKE) db-init
 	@$(COMPOSE) up --force-recreate -d frontend
 .PHONY: run
 
@@ -295,6 +296,15 @@ migrate:  ## run django migrations for the Meet project.
 	@$(WAIT_DB)
 	@$(MANAGE) migrate
 .PHONY: migrate
+
+seed-hopro-admin: ## Seed the initial HopRo Admin account (idempotent)
+	@echo "$(BOLD)Seeding initial HopRo Admin account$(RESET)"
+	@$(MANAGE) seed_hopro_admin
+.PHONY: seed-hopro-admin
+
+db-init: ## Run migrations and auto-seed the initial HopRo Admin account
+db-init: migrate seed-hopro-admin
+.PHONY: db-init
 
 superuser: ## Create an admin superuser with password "admin"
 	@echo "$(BOLD)Creating a Django superuser$(RESET)"

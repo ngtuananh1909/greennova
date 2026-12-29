@@ -1,4 +1,3 @@
-import { authUrl } from '@/features/auth/utils/authUrl'
 import { PopupMessageType, CallbackCreationRoomData } from './types'
 import { reportError } from '@/features/analytics/telemetry'
 
@@ -51,6 +50,6 @@ export class PopupWindow {
   }
 
   public navigateToAuthentication() {
-    window.location.href = authUrl({})
+    window.location.assign('/login')
   }
 }

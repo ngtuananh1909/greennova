@@ -1,0 +1,9 @@
+# Copy this file to `.agent/member.local.yaml` and fill in your personal identity.
+# NEVER commit `.agent/member.local.yaml` to Git.
+
+project_name: "HopRo - BSR05"
+project_slug: "hopro-bsr05"
+member_id: "billy"       # Choose one from .agent/team.yaml: huy | billy | fyxh | hoang
+display_name: "Billy"    # Your display name from .agent/team.yaml
+role: "Fullstack"        # Tech Lead | Fullstack | AI Engineer
+ai_agent: "antigravity"  # antigravity | codex

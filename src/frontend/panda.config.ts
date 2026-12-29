@@ -368,13 +368,13 @@ const config: Config = {
           subtle: { value: '{colors.gray.400}' },
         },
         primary: {
-          DEFAULT: { value: '{colors.hopro.primary.DEFAULT}' },
+          DEFAULT: { value: '{colors.hopro.primary}' },
           hover: { value: '{colors.hopro.primary.hover}' },
           active: { value: '{colors.hopro.primary.active}' },
           text: { value: '{colors.white}' },
           warm: { value: '{colors.hopro.primary.border}' },
           subtle: { value: '{colors.hopro.primary.subtle}' },
-          'subtle-text': { value: '{colors.hopro.primary.DEFAULT}' },
+          'subtle-text': { value: '{colors.hopro.primary}' },
         },
         danger: {
           DEFAULT: { value: '{colors.red.600}' },

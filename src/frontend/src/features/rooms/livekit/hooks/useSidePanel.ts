@@ -8,6 +8,7 @@ export enum PanelId {
   TOOLS = 'tools',
   ADMIN = 'admin',
   INFO = 'info',
+  HOPRO = 'hopro',
 }
 
 export enum SubPanelId {
@@ -26,6 +27,7 @@ export const useSidePanel = () => {
   const isToolsOpen = activePanelId == PanelId.TOOLS
   const isAdminOpen = activePanelId == PanelId.ADMIN
   const isInfoOpen = activePanelId == PanelId.INFO
+  const isHoproOpen = activePanelId == PanelId.HOPRO
   const isTranscriptOpen = activeSubPanelId == SubPanelId.TRANSCRIPT
   const isScreenRecordingOpen = activeSubPanelId == SubPanelId.SCREEN_RECORDING
   const isSidePanelOpen = !!activePanelId
@@ -45,6 +47,7 @@ export const useSidePanel = () => {
   const toggleEffects = () => togglePanel(PanelId.EFFECTS)
   const toggleTools = () => togglePanel(PanelId.TOOLS)
   const toggleInfo = () => togglePanel(PanelId.INFO)
+  const toggleHopro = () => togglePanel(PanelId.HOPRO)
 
   const openTranscript = () => {
     layoutStore.activeSubPanelId = SubPanelId.TRANSCRIPT
@@ -65,6 +68,7 @@ export const useSidePanel = () => {
     toggleTools,
     toggleAdmin,
     toggleInfo,
+    toggleHopro,
     openTranscript,
     openScreenRecording,
     isSubPanelOpen,
@@ -75,6 +79,7 @@ export const useSidePanel = () => {
     isToolsOpen,
     isAdminOpen,
     isInfoOpen,
+    isHoproOpen,
     isTranscriptOpen,
     isScreenRecordingOpen,
   }

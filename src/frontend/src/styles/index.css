@@ -1,3 +1,5 @@
+@import './fonts.css';
+@import './hopro.css';
 @import './livekit.css';
 @layer reset, base, tokens, recipes, utilities;
 html,

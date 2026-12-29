@@ -1,0 +1,45 @@
+{
+  "backToHome": "Quay lại trang chủ",
+  "cancel": "Hủy",
+  "closeDialog": "Đóng hộp thoại",
+  "error": {
+    "heading": "Đã xảy ra lỗi khi tải trang"
+  },
+  "feedback": {
+    "context": "Góp ý của bạn giúp cải thiện sản phẩm!",
+    "cta": "Gửi góp ý - mở tab mới"
+  },
+  "forbidden": {
+    "heading": "Bạn không có quyền truy cập trang này"
+  },
+  "loading": "Đang tải…",
+  "loggedInUserTooltip": "Đang đăng nhập với tài khoản ",
+  "login": {
+    "buttonLabel": "Đăng nhập",
+    "proconnectButtonLabel": "Đăng nhập bằng SSO (OIDC)",
+    "proconnectLinkLabel": "Tìm hiểu về SSO - mở tab mới",
+    "proconnectLink": "SSO là gì?"
+  },
+  "logout": "Đăng xuất",
+  "notFound": {
+    "heading": "Kiểm tra lại mã cuộc họp",
+    "body": "Vui lòng kiểm tra mã cuộc họp trong đường dẫn. Ví dụ:"
+  },
+  "selected": "đã chọn",
+  "settingsButtonLabel": "Cài đặt",
+  "submit": "Đồng ý",
+  "support": {
+    "buttonLabel": "Liên hệ hỗ trợ",
+    "openError": "Không thể mở biểu mẫu hỗ trợ. Vui lòng thử lại sau.",
+    "sent": {
+      "title": "Đã gửi yêu cầu",
+      "body": "Đội ngũ hỗ trợ đã nhận được tin nhắn của bạn.",
+      "close": "Đóng"
+    }
+  },
+  "skipLink": "Chuyển đến nội dung chính",
+  "clipboardContent": {
+    "url": "Để tham gia cuộc họp trực tuyến, nhấn vào liên kết: {{roomUrl}}",
+    "numberAndPin": "Để tham gia qua điện thoại, gọi {{phoneNumber}} và nhập mã: {{pinCode}}"
+  }
+}

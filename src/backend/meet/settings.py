@@ -165,6 +165,7 @@ class Base(Configuration):
     # Application definition
     ROOT_URLCONF = "meet.urls"
     WSGI_APPLICATION = "meet.wsgi.application"
+    ASGI_APPLICATION = "meet.asgi.application"
 
     # Database
     DATABASES = {
@@ -374,6 +375,7 @@ class Base(Configuration):
         "django.middleware.csrf.CsrfViewMiddleware",
         "django.contrib.auth.middleware.AuthenticationMiddleware",
         "django.contrib.messages.middleware.MessageMiddleware",
+        "hopro.middleware.ForcePasswordChangeMiddleware",
     ]
 
     AUTHENTICATION_BACKENDS = [
@@ -387,9 +389,11 @@ class Base(Configuration):
         "core",
         "core.audit.apps.AuditConfig",
         "demo",
+        "hopro",
         "drf_spectacular",
         "core.audit.apps.AuditedAdminConfig",
         # Third party apps
+        "channels",
         "corsheaders",
         "dockerflow.django",
         "rest_framework",
@@ -616,6 +620,52 @@ class Base(Configuration):
     CELERY_TASK_DEFAULT_QUEUE = values.Value("meet-backend", environ_prefix=None)
     CELERY_BROKER_URL = values.Value("redis://redis:6379/0", environ_prefix=None)
     CELERY_BROKER_TRANSPORT_OPTIONS = values.DictValue({}, environ_prefix=None)
+    CELERY_BEAT_SCHEDULE = {
+        "hopro-purge-expired-audio-hourly": {
+            "task": "hopro.tasks.retention.purge_expired_audio",
+            "schedule": 3600.0,
+        },
+        "hopro-escalate-expired-pending-words": {
+            "task": "hopro.tasks.post_meeting.escalate_expired_pending_words",
+            "schedule": 900.0,
+        },
+    }
+
+    # Channels (HopRo WebSockets)
+    CHANNEL_LAYERS = {
+        "default": {
+            "BACKEND": "channels_redis.core.RedisChannelLayer",
+            "CONFIG": {
+                "hosts": [
+                    values.Value(
+                        "redis://redis:6379/2",
+                        environ_name="HOPRO_CHANNELS_REDIS_URL",
+                        environ_prefix=None,
+                    )
+                ],
+            },
+        },
+    }
+
+    # HopRo AI / Service Configuration
+    HOPRO_AI_MODE = values.Value(
+        "mock", environ_name="HOPRO_AI_MODE", environ_prefix=None
+    )
+    HOPRO_INTERNAL_API_TOKEN = SecretFileValue(
+        None,
+        environ_name="HOPRO_INTERNAL_API_TOKEN",
+        environ_prefix=None,
+    )
+    HOPRO_TEST_MODE = False
+    HOPRO_ENROLLMENT_ENDPOINT = values.Value(
+        None, environ_name="HOPRO_ENROLLMENT_ENDPOINT", environ_prefix=None
+    )
+    HOPRO_LLM_ENDPOINT = values.Value(
+        None, environ_name="HOPRO_LLM_ENDPOINT", environ_prefix=None
+    )
+    HOPRO_ASR_ENDPOINT = values.Value(
+        None, environ_name="HOPRO_ASR_ENDPOINT", environ_prefix=None
+    )
 
     # Session
     SESSION_ENGINE = values.Value(
@@ -1512,6 +1562,15 @@ class Base(Configuration):
                 ),
                 "propagate": False,
             },
+            "hopro": {
+                "handlers": ["console"],
+                "level": values.Value(
+                    "INFO",
+                    environ_name="LOGGING_LEVEL_LOGGERS_APP",
+                    environ_prefix=None,
+                ),
+                "propagate": False,
+            },
             "audit": {
                 "handlers": ["audit_console"],
                 "level": AUDIT_LOG_LEVEL,
@@ -1825,12 +1884,23 @@ class Development(Base):
 
     ALLOWED_HOSTS = ["*"]
     CORS_ALLOW_ALL_ORIGINS = True
-    CSRF_TRUSTED_ORIGINS = ["http://localhost:8072", "http://localhost:3000"]
+    CSRF_TRUSTED_ORIGINS = [
+        "http://localhost:8072",
+        "http://localhost:3000",
+        "https://*.trycloudflare.com",
+        "https://*.ngrok-free.dev",
+        "https://*.ngrok-free.app",
+    ]
     DEBUG = True
 
     SESSION_COOKIE_NAME = "meet_sessionid"
 
     USE_SWAGGER = True
+    HOPRO_INTERNAL_API_TOKEN = SecretFileValue(
+        "hopro-internal-dev-token",
+        environ_name="HOPRO_INTERNAL_API_TOKEN",
+        environ_prefix=None,
+    )
 
     def __init__(self):
         # pylint: disable=invalid-name
@@ -1915,6 +1985,18 @@ class Test(Base):
     USER_ACCESS_TOKEN_AUDIENCE = "Test inc."  # noqa:S105
 
     CONNECTION_TEST_ENABLED = True
+    CHANNEL_LAYERS = {
+        "default": {
+            "BACKEND": "channels.layers.InMemoryChannelLayer",
+        },
+    }
+    HOPRO_AI_MODE = "mock"
+    HOPRO_TEST_MODE = True
+    HOPRO_INTERNAL_API_TOKEN = SecretFileValue(
+        "hopro-internal-test-token",
+        environ_name="HOPRO_INTERNAL_API_TOKEN",
+        environ_prefix=None,
+    )
 
     def __init__(self):
         # pylint: disable=invalid-name

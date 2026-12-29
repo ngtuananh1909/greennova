@@ -1,0 +1,67 @@
+project_name: "HopRo - BSR05"
+project_slug: "hopro-bsr05"
+docs_root: "docs/ba"
+kb_root: ""
+topology: "monorepo"
+gate_a_policy: "peer-equal" # Any team member (huy | billy | fyxh | hoang) can review and approve Gate A SPECs
+repositories:
+  - name: "backend"
+    path: "src/backend"
+    role: "backend"
+    gates:
+      - "make test-back"
+      - "uv run ruff check ."
+  - name: "frontend"
+    path: "src/frontend"
+    role: "frontend"
+    gates:
+      - "npm run lint"
+      - "npm run build"
+      - "npm test"
+  - name: "agents"
+    path: "src/agents"
+    role: "ai"
+    gates:
+      - "uv run pytest"
+      - "uv run ruff check ."
+  - name: "summary"
+    path: "src/summary"
+    role: "ai"
+    gates:
+      - "uv run pytest"
+      - "uv run ruff check ."
+  - name: "docs"
+    path: "docs/ba"
+    role: "docs"
+    gates:
+      - "python3 /home/tuananh/.gemini/config/skills/ba-forge/scripts/validate_ba_pack.py --ba-dir docs/ba --team-file .agent/team.yaml --require-design"
+
+members:
+  - member_id: "huy"
+    display_name: "Huy"
+    role: "Tech Lead"
+    project_role: "Tech Lead"
+    ai_agents: ["antigravity", "codex"]
+    owned_repos: ["docs", "backend", "frontend", "agents", "summary"]
+    primary_responsibilities: "Architecture, Gate A SPEC approvals, integration, Gate C verification"
+  - member_id: "billy"
+    display_name: "Billy"
+    role: "Fullstack"
+    project_role: "Fullstack Developer"
+    ai_agents: ["antigravity", "codex"]
+    owned_repos: ["backend", "frontend", "agents", "summary"]
+    primary_responsibilities: "Django additive hopro app, REST/WS APIs, Celery orchestration, data models"
+  - member_id: "fyxh"
+    display_name: "Fyxh"
+    role: "Fullstack"
+    project_role: "Fullstack Developer"
+    ai_agents: ["antigravity", "codex"]
+    owned_repos: ["frontend", "backend", "agents", "summary"]
+    primary_responsibilities: "Panda CSS HopRo design system, React responsive UI (30 pages), LiveKit client UI"
+  - member_id: "hoang"
+    display_name: "Hoang"
+    role: "AI Engineer"
+    project_role: "AI Engineer"
+    ai_agents: ["antigravity", "codex"]
+    owned_repos: ["agents", "summary", "backend"]
+    primary_responsibilities: "Pluggable AI/LLM adapters (mock and live), ASR/VAD, phonetic scorer, 5 detectors, constrained LLM review & minutes drafting"

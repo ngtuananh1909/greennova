@@ -67,6 +67,11 @@ dependencies = [
     "phonenumbers==9.0.41",
     "cryptography==50.0.2", # CVE-2026-69247
     "pillow==13.0.0", # CVE-2026-112403
+    "channels>=4.2.0",
+    "channels-redis>=4.2.1",
+    "python-docx>=1.1.2",
+    "openpyxl>=3.1.5",
+    "pypdf>=5.1.0",
 ]
 
 [project.urls]
@@ -100,6 +105,7 @@ dev = [
 module-name = [
     "core",
     "demo",
+    "hopro",
     "meet"
 ]
 module-root = ""

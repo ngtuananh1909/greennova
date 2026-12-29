@@ -1,11 +1,10 @@
-import { apiUrl } from '@/api/apiUrl'
 import { terminateAnalyticsSession } from '@/features/analytics/hooks/useAnalytics'
+import { logoutSession } from '@/features/hopro/stores/hoproStore'
 
-const logoutUrl = () => {
-  return apiUrl('/logout')
-}
-
+// Log out via HopRo session endpoint and stay on the current origin (/login)
+// instead of redirecting through legacy Keycloak LOGOUT_REDIRECT_URL.
 export const logout = async () => {
   await terminateAnalyticsSession()
-  window.location.href = logoutUrl()
+  await logoutSession()
+  window.location.assign('/login')
 }

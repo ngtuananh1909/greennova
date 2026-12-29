@@ -1,5 +1,4 @@
 import { Link as RALink } from 'react-aria-components'
-import { authUrl } from '@/features/auth/utils/authUrl'
 import { cva } from '@/styled-system/css'
 import { useTranslation } from 'react-i18next'
 import { VStack } from '@/styled-system/jsx'
@@ -34,7 +33,7 @@ export const ProConnectButton = ({ hint = true }: ProConnectButtonProps) => {
       <RALink
         className={proConnectButtonRecipe()}
         aria-label={t('proconnectButtonLabel')}
-        href={authUrl()}
+        href="/login"
         data-attr="login"
       >
         {/* The label must sit between <a> and </a> (RGAA 6.2.1): the

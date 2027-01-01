@@ -1,6 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { apiUrl } from '@/api/apiUrl'
+import { useConfig } from '@/api/useConfig'
 import { getAuthHeaders } from '../api/client'
+import { isHoproAiEnabled } from '../utils/featureFlags'
 
 const IS_MOCK_API = import.meta.env.VITE_HOPRO_MOCK_API === 'true'
 
@@ -71,6 +73,8 @@ export function AskAiDrawer({
   onClose,
   onJumpToTimestamp,
 }: AskAiDrawerProps) {
+  const { data: configData } = useConfig()
+  const aiEnabled = isHoproAiEnabled(configData)
   const [question, setQuestion] = useState('')
   const [answer, setAnswer] = useState('')
   const [isStreaming, setIsStreaming] = useState(false)
@@ -257,13 +261,18 @@ export function AskAiDrawer({
         </header>
 
         <div className="hp-drawer-body">
+          {!aiEnabled && (
+            <div role="note" className="hp-alert" style={{ background: '#f3f4f6', border: '1px solid #d5d9e2', color: '#474d5b' }}>
+              Trợ lý Hỏi AI hiện đang tắt theo cấu hình máy chủ.
+            </div>
+          )}
           <div className="hp-chip-group" aria-label="Gợi ý câu hỏi nhanh">
             {QUICK_PROMPTS.map((chip) => (
               <button
                 key={chip}
                 type="button"
                 className="hp-chip"
-                disabled={isStreaming}
+                disabled={isStreaming || !aiEnabled}
                 onClick={() => void submitQuestion(chip)}
               >
                 {chip}
@@ -275,6 +284,7 @@ export function AskAiDrawer({
             className="hp-ask-form"
             onSubmit={(e) => {
               e.preventDefault()
+              if (!aiEnabled) return
               void submitQuestion(question)
             }}
           >
@@ -284,6 +294,7 @@ export function AskAiDrawer({
                 ref={inputRef}
                 className="hp-textarea"
                 rows={3}
+                disabled={!aiEnabled}
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="VD: Ai chịu trách nhiệm hiệu chỉnh van PV-104 và hạn chót là khi nào?"
@@ -293,7 +304,7 @@ export function AskAiDrawer({
               <button
                 type="submit"
                 className="hp-btn hp-btn-primary"
-                disabled={isStreaming || !question.trim()}
+                disabled={isStreaming || !aiEnabled || !question.trim()}
               >
                 {isStreaming ? (
                   <>

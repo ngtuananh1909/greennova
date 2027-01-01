@@ -21,32 +21,35 @@ export interface GridLayoutProps
 }
 
 /**
- * The `GridLayout` component displays the nested participants in a grid where every participants has the same size.
- * It also supports pagination if there are more participants than the grid can display.
- * @remarks
- * To ensure visual stability when tiles are reordered due to track updates,
- * the component uses the `useVisualStableUpdate` hook.
- * @example
- * ```tsx
- * <LiveKitRoom>
- *   <GridLayout tracks={tracks}>
- *     <ParticipantTile />
- *   </GridLayout>
- * <LiveKitRoom>
- * ```
+ * Displays participants in an adaptive rectangular grid where every tile shares
+ * equal dimensions and incomplete final rows are horizontally centered.
+ *
  * @public
  */
 export function GridLayout({ tracks, ...props }: GridLayoutProps) {
-  const gridEl = React.createRef<HTMLDivElement>()
+  const gridEl = React.useRef<HTMLDivElement>(null)
 
   const elementProps = React.useMemo(
     () => mergeProps(props, { className: 'lk-grid-layout' }),
     [props]
   )
 
-  const { layout } = useGridLayout(gridEl, tracks.length)
+  const { layout, adaptive } = useGridLayout(gridEl, tracks.length)
   const pagination = usePagination(layout.maxTiles, tracks)
   useSpeakerPromotionTrigger(pagination.tracks, tracks)
+
+  const visibleCount = pagination.tracks.length
+
+  React.useLayoutEffect(() => {
+    const container = gridEl.current
+    if (!container) return
+    const tiles = container.querySelectorAll<HTMLElement>(
+      ':scope > .lk-participant-tile'
+    )
+    tiles.forEach((tile, index) => {
+      tile.style.gridColumn = adaptive.getTileGridColumn(index, visibleCount)
+    })
+  }, [adaptive, visibleCount, pagination.tracks])
 
   useSwipe(gridEl, {
     onLeftSwipe: pagination.nextPage,
@@ -56,6 +59,7 @@ export function GridLayout({ tracks, ...props }: GridLayoutProps) {
   return (
     <div
       ref={gridEl}
+      data-hp-adaptive-grid="true"
       data-lk-pagination={pagination.totalPageCount > 1}
       {...elementProps}
     >

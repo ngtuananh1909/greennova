@@ -1,24 +1,28 @@
 {
   "error": {
-    "title": "Không thể tải bản ghi âm",
-    "body": "Bản ghi âm không khả dụng hoặc đã bị xóa theo chính sách lưu trữ."
+    "title": "Bản ghi không khả dụng",
+    "body": "Bản ghi không tồn tại hoặc đã bị xóa. Chỉ chủ phòng mới có quyền truy cập. Vui lòng liên hệ chủ phòng nếu cần."
   },
   "expired": {
-    "title": "Bản ghi âm đã hết hạn",
-    "body": "Bản ghi âm này đã bị xóa vào ngày {{date}}."
+    "title": "Bản ghi đã hết hạn",
+    "body": "Bản ghi này đã bị xóa vào ngày {{date}}."
   },
   "authentication": {
     "title": "Yêu cầu đăng nhập",
-    "body": "Vui lòng đăng nhập để truy cập bản ghi âm này."
+    "body": "Vui lòng đăng nhập để truy cập bản ghi này."
   },
   "unsaved": {
     "title": "Chưa thể tải xuống",
-    "body": "Bản ghi âm đang được xử lý. Vui lòng thử lại sau."
+    "body": "Bản ghi này chưa sẵn sàng để tải xuống. Vui lòng thử lại sau."
   },
   "success": {
-    "title": "Bản ghi âm đã sẵn sàng!",
-    "body": "Bản ghi âm cuộc họp {{room}} ngày {{created_at}}.",
-    "expiration": "Lưu ý: bản ghi âm sẽ tự động xóa sau {{expiration_days}} ngày.",
-    "button": "Tải xuống"
+    "title": "Bản ghi của bạn đã sẵn sàng!",
+    "body": "Bản ghi cuộc họp {{room}} vào lúc {{created_at}}.",
+    "expiration": "Lưu ý: bản ghi này sẽ tự động hết hạn sau {{expiration_days}} ngày.",
+    "button": "Tải xuống",
+    "warning": {
+      "title": "Chia sẻ liên kết đang tắt",
+      "body": "Tính năng chia sẻ bản ghi qua liên kết chưa khả dụng. Chỉ chủ phòng có thể tải xuống."
+    }
   }
 }

@@ -73,7 +73,9 @@ const StyledSidePanel = React.forwardRef<HTMLElement, StyledSidePanelProps>(
         gap: 0,
         right: 0,
         top: 0,
+        zIndex: 20,
         width: 'var(--sizes-room-side-panel)',
+        maxWidth: 'calc(100vw - 16px)',
         transition: '.5s cubic-bezier(.4,0,.2,1) 5ms',
         '&:focus': {
           outline: 'none',

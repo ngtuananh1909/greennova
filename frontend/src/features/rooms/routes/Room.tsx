@@ -2,6 +2,7 @@ import '@livekit/components-styles'
 import { ReactNode, useEffect, useState } from 'react'
 import { useLocation, useParams } from 'wouter'
 import { ErrorScreen } from '@/components/ErrorScreen'
+import { HoproErrorState } from '@/features/hopro/components/HoproErrorState'
 import { UserAware } from '@/features/auth/components/UserAware'
 import { useUser } from '@/features/auth/api/useUser'
 import { Conference } from '../components/Conference'
@@ -37,7 +38,7 @@ const Room = () => {
   const [isLobbyRequired, setIsLobbyRequired] = useState(false)
 
   const { roomId } = useParams()
-  const [location, setLocation] = useLocation()
+  const [, setLocation] = useLocation()
   const mode = isLoggedIn && history.state?.create ? 'create' : 'join'
   const skipJoinScreen = isLoggedIn && mode === 'create'
 
@@ -67,14 +68,27 @@ const Room = () => {
     }
   }, [])
 
+  const normalizedRoomId = roomId ? normalizeRoomId(roomId) : ''
+  const isValidRoom = Boolean(roomId && isRoomValid(roomId))
+  const canNormalizeToValid = Boolean(
+    roomId &&
+      !isValidRoom &&
+      normalizedRoomId !== roomId &&
+      isRoomValid(normalizedRoomId)
+  )
+
   useEffect(() => {
-    if (roomId && !isRoomValid(roomId)) {
-      setLocation(normalizeRoomId(roomId))
+    if (canNormalizeToValid) {
+      setLocation(`/${normalizedRoomId}`, { replace: true })
     }
-  }, [roomId, setLocation, location])
+  }, [canNormalizeToValid, normalizedRoomId, setLocation])
 
   if (!roomId) {
     return <ErrorScreen />
+  }
+
+  if (!isValidRoom && !canNormalizeToValid) {
+    return <HoproErrorState variant="room_not_found" roomCode={roomId} />
   }
 
   if (isLobbyRequired || (!hasSubmittedEntry && !skipJoinScreen)) {

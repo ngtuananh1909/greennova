@@ -1,0 +1,73 @@
+{
+  "title": "Kiểm tra kết nối & thiết bị",
+  "runTest": "Chạy kiểm tra",
+  "runAgain": "Kiểm tra lại",
+  "cancel": "Hủy",
+  "detailsFor": "Chi tiết cho {{step}}",
+  "downloadReport": "Tải báo cáo",
+  "homeLink": "Kiểm tra kết nối & thiết bị",
+  "progress": "{{done}}/{{total}}",
+  "progressLabel": "Tiến độ kiểm tra kết nối",
+  "groups": {
+    "local": "Trình duyệt và thiết bị",
+    "network": "Kết nối máy chủ"
+  },
+  "steps": {
+    "browser": "Trình duyệt",
+    "microphone": "Micro",
+    "camera": "Camera",
+    "devices": "Thiết bị đa phương tiện",
+    "websocket": "WebSocket",
+    "webrtc": "WebRTC",
+    "turn": "TURN",
+    "reconnect": "Kết nối lại",
+    "selectedCandidate": "Tuyến kết nối đã chọn",
+    "publishAudio": "Phát âm thanh",
+    "publishVideo": "Phát hình ảnh"
+  },
+  "status": {
+    "pending": "Chờ kiểm tra",
+    "running": "Đang kiểm tra…",
+    "success": "Đạt",
+    "warning": "Chưa tối ưu",
+    "failed": "Thất bại",
+    "skipped": "Đã bỏ qua"
+  },
+  "counts": {
+    "passed": "đạt",
+    "warnings": "chưa tối ưu",
+    "failed": "thất bại",
+    "skipped": "bỏ qua"
+  },
+  "summary": {
+    "idle": "Sẵn sàng kiểm tra",
+    "idleHint": "Quá trình kiểm tra mất khoảng 1 phút. Camera và micro chỉ được dùng trong lúc kiểm tra.",
+    "running": "Đang kiểm tra…",
+    "runningHint": "Giữ trang này mở cho đến khi tất cả bước kiểm tra hoàn tất.",
+    "passed": "Mọi thứ đều sẵn sàng",
+    "passedHint": "Trình duyệt, thiết bị và kết nối mạng của bạn đã sẵn sàng cho cuộc họp.",
+    "partial": "Kiểm tra một phần",
+    "partialHint": "Một số bước đã bị bỏ qua. Hãy cấp quyền camera và micro để kiểm tra đầy đủ.",
+    "warning": "Kết nối chưa tối ưu",
+    "warningHint": "Bạn vẫn có thể tham gia cuộc họp, nhưng chất lượng hình ảnh và âm thanh có thể bị hạn chế do cấu hình mạng.",
+    "warningDocLink": "Yêu cầu mạng cho bộ phận CNTT",
+    "warningDocLinkAriaLabel": "Mở tài liệu yêu cầu mạng cho bộ phận CNTT - mở trong cửa sổ mới",
+    "failed_one": "{{count}} mục kiểm tra thất bại",
+    "failed_other": "{{count}} mục kiểm tra thất bại",
+    "failedHint": "Mở các mục thất bại bên dưới để xem chi tiết, sau đó gửi báo cáo cho bộ phận CNTT."
+  },
+  "results": {
+    "complete": "Kiểm tra hoàn tất: {{results}}.",
+    "passed_one": "{{count}} đạt",
+    "passed_other": "{{count}} đạt",
+    "warnings_one": "{{count}} chưa tối ưu",
+    "warnings_other": "{{count}} chưa tối ưu",
+    "skipped_one": "{{count}} bỏ qua",
+    "skipped_other": "{{count}} bỏ qua",
+    "failed_one": "{{count}} thất bại ({{steps}})",
+    "failed_other": "{{count}} thất bại ({{steps}})"
+  },
+  "help": {
+    "firewall": "Nếu kiểm tra mạng thất bại, hãy kiểm tra quyền trình duyệt và quy tắc tường lửa (WebRTC, WebSocket, TURN) với bộ phận CNTT."
+  }
+}

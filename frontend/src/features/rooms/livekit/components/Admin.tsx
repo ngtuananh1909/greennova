@@ -8,7 +8,7 @@ import { useParams } from 'wouter'
 import { usePublishSourcesManager } from '../hooks/usePublishSourcesManager'
 import { usePermissionsManager } from '../hooks/usePermissionsManager'
 import { useRoomData } from '../hooks/useRoomData'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { closeSidePanel } from '@/stores/layout'
 import { useIsAdminOrOwner } from '../hooks/useIsAdminOrOwner'
 import { reportError } from '@/features/analytics/telemetry'
@@ -23,6 +23,7 @@ export const Admin = () => {
   }
 
   const { mutateAsync: patchRoom } = usePatchRoom()
+  const [syncWarning, setSyncWarning] = useState<string | null>(null)
 
   const isAdminOrOwner = useIsAdminOrOwner()
 
@@ -198,12 +199,26 @@ export const Admin = () => {
             }),
           }}
           value={readOnlyData?.access_level}
-          onChange={(value) =>
+          onChange={(value) => {
+            setSyncWarning(null)
             patchRoom({
               roomId,
               room: { access_level: value as ApiAccessLevel },
-            }).catch((e) => reportError('generic_failure', e))
-          }
+            })
+              .then((res) => {
+                if (res?.realtime_sync === 'failed') {
+                  setSyncWarning(
+                    'Đã lưu cài đặt vào hệ thống nhưng chưa đồng bộ tức thời tới tất cả người tham dự.'
+                  )
+                }
+              })
+              .catch((e) => {
+                reportError('generic_failure', e)
+                setSyncWarning(
+                  'Không thể cập nhật quyền truy cập phòng họp. Vui lòng thử lại.'
+                )
+              })
+          }}
           items={[
             {
               value: ApiAccessLevel.PUBLIC,
@@ -222,6 +237,22 @@ export const Admin = () => {
             },
           ]}
         />
+        {syncWarning && (
+          <div
+            role="alert"
+            style={{
+              marginTop: '10px',
+              padding: '8px 10px',
+              borderRadius: '8px',
+              background: '#fff5df',
+              border: '1px solid #e8bd5e',
+              color: '#734400',
+              fontSize: '0.82rem',
+            }}
+          >
+            {syncWarning}
+          </div>
+        )}
       </div>
     </Div>
   )

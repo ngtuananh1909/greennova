@@ -135,6 +135,7 @@ class Settings(BaseSettings):
     LIVEKIT_API_KEY: str = "devkey"
     LIVEKIT_API_SECRET: str = "devsecret"  # noqa: S105
     LIVEKIT_API_URL: str = "ws://localhost:7880"
+    LIVEKIT_INTERNAL_URL: str = ""
     LIVEKIT_VERIFY_SSL: bool = True
     LIVEKIT_API_TIMEOUT_SECONDS: int = 10
     LIVEKIT_FORCE_WSS_PROTOCOL: bool = False

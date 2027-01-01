@@ -69,6 +69,10 @@ export interface ApiConfig {
   resource?: {
     default_access_level?: ApiAccessLevel
   }
+  hopro?: {
+    ai_enabled?: boolean
+    recording_enabled?: boolean
+  }
   manifest_link?: string
   livekit: {
     url: string

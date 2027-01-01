@@ -32,6 +32,7 @@ export type ApiRoom = {
   slug: string
   pin_code?: string
   access_level: ApiAccessLevel
+  realtime_sync?: 'synced' | 'inactive' | 'failed'
   livekit?: ApiLiveKit
   configuration?: RoomConfiguration
   /**

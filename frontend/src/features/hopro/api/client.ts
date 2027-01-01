@@ -600,6 +600,8 @@ export const hoproApi = {
     scheduled_at: string
     mode: MeetingMode
     retention_days: 3 | 7 | 14
+    chair_id?: string
+    secretary_id?: string
     participant_ids: string[]
     terms: string[]
   }) =>

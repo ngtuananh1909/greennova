@@ -6,7 +6,7 @@ import {
   useRemoteParticipants,
 } from '@livekit/components-react'
 import { isLocal } from '@/utils/livekit'
-import { useMemo } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useRaiseHand } from '@/features/rooms/api/updateRaiseHand'
 import { reportError } from '@/features/analytics/telemetry'
 
@@ -72,30 +72,47 @@ export function useRaisedHand({ participant }: useRaisedHandProps) {
     participant,
   })
   const { raiseHand } = useRaiseHand()
+  const pendingRef = useRef(false)
+  const [isPending, setIsPending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const isHandRaised = !!handRaisedAtAttribute
 
   const toggleRaisedHand = async () => {
-    if (!isLocal(participant)) return
+    if (!isLocal(participant) || pendingRef.current) return
+    pendingRef.current = true
+    setIsPending(true)
+    setError(null)
     try {
       await raiseHand(!isHandRaised)
     } catch (e) {
       reportError('generic_failure', e, {
         context: 'toggle_raised_hand',
       })
+      setError('Không thể cập nhật trạng thái giơ tay. Vui lòng thử lại.')
+    } finally {
+      pendingRef.current = false
+      setIsPending(false)
     }
   }
 
   const lowerHand = async () => {
-    if (!isLocal(participant)) return
+    if (!isLocal(participant) || pendingRef.current) return
+    pendingRef.current = true
+    setIsPending(true)
+    setError(null)
     try {
       await raiseHand(false)
     } catch (e) {
       reportError('generic_failure', e, {
         context: 'lower_raised_hand',
       })
+      setError('Không thể hạ tay lúc này. Vui lòng thử lại.')
+    } finally {
+      pendingRef.current = false
+      setIsPending(false)
     }
   }
 
-  return { isHandRaised, toggleRaisedHand, lowerHand }
+  return { isHandRaised, isPending, error, toggleRaisedHand, lowerHand }
 }

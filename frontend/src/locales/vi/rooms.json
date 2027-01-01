@@ -1,45 +1,889 @@
 {
+  "feedback": {
+    "heading": {
+      "normal": "Bạn đã rời khỏi cuộc họp",
+      "duplicateIdentity": "Bạn đã tham gia cuộc họp từ một thiết bị khác",
+      "participantRemoved": "Bạn đã được chủ phòng mời ra khỏi cuộc họp",
+      "roomDeleted": "Cuộc họp này đã bị đóng",
+      "connectionLost": "Đã mất kết nối tới cuộc họp",
+      "connectionFailed": "Không thể tham gia cuộc họp"
+    },
+    "home": "Quay lại trang chủ",
+    "back": "Tham gia lại cuộc họp"
+  },
+  "selectDevice": {
+    "loading": "Đang tải…",
+    "select": "Chọn thiết bị",
+    "permissionsNeeded": "Cần cấp quyền",
+    "deviceNotFound": {
+      "videoinput": "Không tìm thấy camera. Hãy kiểm tra kết nối thiết bị.",
+      "audioinput": "Không tìm thấy micro. Hãy kiểm tra kết nối thiết bị."
+    },
+    "deviceInUse": {
+      "videoinput": "Camera không khả dụng: có thể đang được ứng dụng hoặc tab trình duyệt khác sử dụng.",
+      "audioinput": "Micro không khả dụng: có thể đang được ứng dụng hoặc tab trình duyệt khác sử dụng."
+    },
+    "settings": {
+      "audio": "Cài đặt âm thanh",
+      "video": "Cài đặt video"
+    },
+    "effects": "Phông nền và Hiệu ứng",
+    "videoinput": {
+      "choose": "Chọn camera",
+      "permissionsNeeded": "Chọn camera - cần cấp quyền",
+      "disable": "Tắt camera",
+      "enable": "Bật camera",
+      "turnedOff": "Camera đã tắt",
+      "turnedOn": "Camera đã bật",
+      "label": "Camera",
+      "placeholder": "Bật camera để xem trước"
+    },
+    "audioinput": {
+      "choose": "Chọn micro",
+      "level": "Mức tín hiệu micro",
+      "muteTest": "Bật micro để kiểm tra âm lượng",
+      "permissionsNeeded": "Chọn micro - cần cấp quyền",
+      "disable": "Tắt micro",
+      "enable": "Bật micro",
+      "turnedOff": "Micro đã tắt",
+      "turnedOn": "Micro đã bật",
+      "label": "Micro"
+    },
+    "audiooutput": {
+      "choose": "Chọn loa",
+      "permissionsNeeded": "Chọn loa - cần cấp quyền",
+      "test": "Kiểm tra loa",
+      "testing": "Đang phát âm thanh thử…"
+    }
+  },
   "join": {
-    "heading": "Chuẩn bị vào phòng họp",
+    "effects": {
+      "description": "Áp dụng phông nền và hiệu ứng",
+      "title": "Hiệu ứng",
+      "subTitle": "Tùy chỉnh hiệu ứng camera của bạn."
+    },
+    "heading": "Tham gia cuộc họp?",
     "joinLabel": "Vào phòng họp",
+    "joinMeeting": "Tham gia cuộc họp",
+    "toggleOff": "Nhấn để tắt",
+    "toggleOn": "Nhấn để bật",
+    "usernameHint": "Hiển thị với những người tham dự khác",
     "usernameLabel": "Tên hiển thị",
-    "cameraNotFound": "Không tìm thấy camera. Vui lòng kiểm tra thiết bị đã kết nối.",
-    "cameraNotGranted": "Chưa cấp quyền truy cập camera.",
-    "cameraAndMicNotGranted": "Chưa cấp quyền truy cập camera và micro.",
-    "cameraInUse": "Camera đang được ứng dụng khác sử dụng.",
-    "cameraDisabled": "Camera đang tắt",
+    "errors": {
+      "joinFailed": "Không thể tham gia cuộc họp. Vui lòng thử lại.",
+      "usernameEmpty": "Vui lòng nhập tên hiển thị"
+    },
+    "cameraDisabled": "Camera đang tắt.",
+    "cameraNotFound": "Không tìm thấy camera. Hãy kiểm tra kết nối thiết bị.",
+    "cameraInUse": "Camera đang được ứng dụng hoặc tab trình duyệt khác sử dụng.",
     "cameraStarting": "Đang khởi động camera…",
+    "cameraNotGranted": "Bạn có muốn người khác nhìn thấy mình trong cuộc họp không?",
+    "cameraAndMicNotGranted": "Bạn có muốn người khác nhìn thấy và nghe thấy mình trong cuộc họp không?",
+    "permissionsButton": {
+      "cameraAndMicNotGranted": "Cho phép truy cập camera và micro",
+      "cameraNotGranted": "Cho phép truy cập camera"
+    },
     "videoPreview": {
       "enabled": "Đang bật xem trước camera",
       "disabled": "Đang tắt xem trước camera"
     },
     "waiting": {
-      "title": "Đang chờ vào phòng họp",
-      "body": "Vui lòng chờ chủ trì/thư ký duyệt cho bạn vào phòng…"
+      "title": "Đang yêu cầu vào phòng họp…",
+      "body": "Bạn sẽ vào được cuộc họp ngay khi chủ phòng phê duyệt"
     },
     "denied": {
-      "title": "Không thể vào phòng",
-      "body": "Yêu cầu tham gia phòng họp của bạn đã bị từ chối."
+      "title": "Không thể tham gia cuộc họp",
+      "body": "Yêu cầu tham gia cuộc họp của bạn đã bị từ chối."
+    },
+    "timeoutInvite": {
+      "title": "Không thể tham gia cuộc họp",
+      "body": "Không có phản hồi cho yêu cầu tham gia của bạn"
     },
     "deleted": {
-      "title": "Phòng họp đã đóng",
-      "body": "Phòng họp này không còn tồn tại."
-    },
-    "errors": {
-      "usernameEmpty": "Vui lòng nhập tên hiển thị",
-      "joinFailed": "Không thể vào phòng họp. Vui lòng thử lại."
+      "title": "Không thể tham gia cuộc họp",
+      "body": "Cuộc họp này đã bị đóng."
     },
     "lateJoin": "Cuộc họp đang diễn ra và đang được ghi âm"
   },
+  "leaveRoomPrompt": "Thao tác này sẽ đưa bạn rời khỏi cuộc họp.",
+  "shareDialog": {
+    "copy": "Sao chép thông tin",
+    "copyUrl": "Sao chép liên kết",
+    "copied": "Đã sao chép thông tin vào bộ nhớ tạm",
+    "heading": "Phòng họp đã sẵn sàng",
+    "description": "Chia sẻ liên kết này cho những người bạn muốn mời vào cuộc họp.",
+    "permissions": "Người có liên kết này không cần phê duyệt để tham gia cuộc họp.",
+    "closeDialog": "Đóng hộp thoại",
+    "phone": {
+      "call": "Gọi số:",
+      "pinCode": "Mã PIN:"
+    }
+  },
+  "pagination": {
+    "label": "Trang người tham dự",
+    "count": "{{currentPage}} / {{totalPageCount}}",
+    "next": "trang tiếp theo",
+    "previous": "trang trước"
+  },
+  "mediaErrorDialog": {
+    "DeviceInUse": {
+      "title": {
+        "audioinput": "Không thể bật micro",
+        "videoinput": "Không thể bật camera"
+      },
+      "body": {
+        "audioinput": "Micro đang được tab hoặc ứng dụng khác sử dụng nên không thể bật trong cuộc họp này. Hãy đóng ứng dụng đó rồi thử lại.",
+        "videoinput": "Camera đang được tab hoặc ứng dụng khác sử dụng nên không thể bật trong cuộc họp này. Hãy đóng ứng dụng đó rồi thử lại."
+      }
+    },
+    "NotFound": {
+      "title": {
+        "audioinput": "Không tìm thấy micro",
+        "videoinput": "Không tìm thấy camera"
+      },
+      "body": {
+        "audioinput": "Không phát hiện micro trên thiết bị. Hãy kiểm tra kết nối và công tắc tắt tiếng, sau đó thử lại.",
+        "videoinput": "Không phát hiện camera trên thiết bị. Hãy kiểm tra kết nối và nắp che/công tắc camera, sau đó thử lại."
+      }
+    },
+    "close": "Đồng ý"
+  },
+  "permissionErrorDialog": {
+    "heading": {
+      "camera": "{{appTitle}} chưa được cấp quyền sử dụng camera",
+      "microphone": "{{appTitle}} chưa được cấp quyền sử dụng micro",
+      "cameraAndMicrophone": "{{appTitle}} chưa được cấp quyền sử dụng micro và camera",
+      "default": "{{appTitle}} chưa được cấp đủ quyền truy cập"
+    },
+    "body": {
+      "openMenu": {
+        "others": "Nhấn vào biểu tượng cài đặt ICON_PLACEHOLDER trên thanh địa chỉ trình duyệt",
+        "safari": "Mở trình đơn 'Safari' và chọn 'Cài đặt cho {{appDomain}}'."
+      },
+      "details": {
+        "camera": "Cho phép truy cập camera",
+        "microphone": "Cho phép truy cập micro",
+        "cameraAndMicrophone": "Cho phép truy cập camera và micro",
+        "default": "Bật các quyền truy cập cần thiết."
+      }
+    }
+  },
+  "systemPermissionDialog": {
+    "heading": {
+      "camera": "Cho phép trình duyệt sử dụng camera",
+      "microphone": "Cho phép trình duyệt sử dụng micro",
+      "cameraAndMicrophone": "Cho phép trình duyệt sử dụng camera và micro"
+    },
+    "device": {
+      "camera": "camera",
+      "microphone": "micro",
+      "cameraAndMicrophone": "camera và micro"
+    },
+    "intro": "Trình duyệt đã có quyền nhưng cài đặt quyền riêng tư của hệ điều hành đang chặn quyền truy cập {{device}}.",
+    "steps": {
+      "macos": {
+        "1": "Trong Cài đặt hệ thống (System Settings), mở “Quyền riêng tư & Bảo mật”.",
+        "2": "Cho phép trình duyệt truy cập {{device}}."
+      },
+      "windows": {
+        "1": "Trong Cài đặt Windows, mở “Quyền riêng tư & bảo mật” (Privacy & security).",
+        "2": "Bật quyền truy cập {{device}} và cho phép ứng dụng máy tính sử dụng."
+      },
+      "android": {
+        "1": "Trong Cài đặt Android, mở “Ứng dụng” và chọn trình duyệt của bạn.",
+        "2": "Trong “Quyền”, cho phép truy cập {{device}} rồi tải lại trang."
+      },
+      "other": {
+        "1": "Trong cài đặt quyền riêng tư hệ thống, cho phép trình duyệt truy cập {{device}}.",
+        "2": "Sau đó thử lại."
+      }
+    },
+    "openSettings": "Mở cài đặt hệ thống"
+  },
+  "silentMic": {
+    "tooltip": "Micro đang bật nhưng chưa thu được âm thanh. Nhấn để xem chi tiết.",
+    "dialog": {
+      "title": "Không phát hiện âm thanh",
+      "intro": "Micro của bạn đang bật nhưng hệ thống chưa thu được tín hiệu âm thanh. Hãy kiểm tra:",
+      "causes": {
+        "system": "Cài đặt quyền riêng tư hệ thống có thể đang chặn micro.",
+        "hardware": "Nút tắt tiếng trên tai nghe/micro có thể đang bật hoặc thiết bị bị lỏng.",
+        "wrongDevice": "Có thể bạn đang chọn nhầm nguồn micro. Hãy thử chọn thiết bị khác trong trình đơn micro."
+      },
+      "hint": "Hãy thử nói lại sau khi kiểm tra. Cảnh báo sẽ tự ẩn ngay khi thu được âm thanh.",
+      "close": "Đã hiểu",
+      "discard": "Tắt cảnh báo micro không có tiếng"
+    }
+  },
+  "permissionsButton": {
+    "tooltip": "Xem thêm thông tin",
+    "ariaLabel": "Sự cố quyền truy cập. Xem thêm thông tin"
+  },
+  "error": {
+    "createRoom": {
+      "heading": "Yêu cầu đăng nhập",
+      "body": "Phòng họp này chưa được tạo. Vui lòng đăng nhập để tạo phòng hoặc chờ người dùng đã đăng nhập mở phòng."
+    },
+    "deletedRoom": {
+      "heading": "Cuộc họp đã bị đóng",
+      "body": "Cuộc họp này đã bị đóng và không thể tham gia nữa."
+    },
+    "screenShare": {
+      "title": "Không thể chia sẻ màn hình",
+      "ariaLabel": "Không thể chia sẻ màn hình",
+      "message": "Trình duyệt có thể chưa được cấp quyền ghi màn hình trên máy tính của bạn.",
+      "settingsInstructions": "Vui lòng mở",
+      "settingsLabel": {
+        "macos": "Cài đặt hệ thống (macOS)",
+        "windows": "Cài đặt quyền riêng tư Windows"
+      },
+      "helpLinkText": "Để biết thêm chi tiết, xem",
+      "helpLinkLabel": "Hướng dẫn khắc phục chia sẻ màn hình",
+      "closeButton": "Đóng",
+      "newTab": "Cửa sổ mới"
+    }
+  },
+  "isIdleDisconnectModal": {
+    "title": "Bạn vẫn còn trong cuộc họp chứ?",
+    "body": "Bạn hiện là người duy nhất trong phòng. Cuộc họp sẽ tự động kết thúc sau {{duration}}. Bạn có muốn tiếp tục không?",
+    "settingsPrefix": "Để không hiện lại thông báo này, vào",
+    "settingsLink": "Cài đặt > Chung",
+    "settingsSuffix": ".",
+    "stayButton": "Tiếp tục cuộc họp",
+    "leaveButton": "Rời ngay",
+    "countdownAnnouncement": "Cuộc họp kết thúc sau {{duration}}."
+  },
   "controls": {
+    "region": "Thanh điều khiển cuộc họp",
     "microphone": "Micro",
     "camera": "Camera",
-    "screenShare": "Chia sẻ màn hình",
-    "raiseHand": "Giơ tay",
-    "leave": "Rời phòng",
-    "end": "Kết thúc họp",
-    "participants": "Người dự",
-    "transcript": "Lời nói",
-    "conclusions": "Kết luận"
+    "chat": {
+      "open": "Đóng trò chuyện",
+      "closed": "Mở trò chuyện",
+      "input": {
+        "textArea": {
+          "label": "Nhập tin nhắn",
+          "placeholder": "Nhập tin nhắn…"
+        },
+        "button": {
+          "label": "Gửi tin nhắn"
+        }
+      }
+    },
+    "info": {
+      "open": "Ẩn thông tin cuộc họp",
+      "closed": "Xem thông tin cuộc họp"
+    },
+    "hand": {
+      "raise": "Giơ tay",
+      "lower": "Hạ tay"
+    },
+    "subtitles": {
+      "closed": "Bật phụ đề",
+      "open": "Tắt phụ đề"
+    },
+    "screenShare": {
+      "start": "Chia sẻ màn hình",
+      "stop": "Dừng chia sẻ màn hình"
+    },
+    "leave": "Rời cuộc họp",
+    "participants": {
+      "open": "Ẩn danh sách người tham dự",
+      "closed": "Xem người tham dự",
+      "count_one": "{{count}} người tham dự",
+      "count_other": "{{count}} người tham dự"
+    },
+    "tools": {
+      "open": "Ẩn công cụ bổ sung",
+      "closed": "Mở công cụ bổ sung"
+    },
+    "admin": {
+      "open": "Ẩn cài đặt chủ phòng",
+      "closed": "Cài đặt chủ phòng"
+    },
+    "moreOptions": "Tùy chọn khác",
+    "reactions": {
+      "button": "Gửi biểu cảm",
+      "toolbar": "Gửi biểu cảm",
+      "announce": "{{name}} : {{emoji}}",
+      "you": "bạn",
+      "emojis": {
+        "thumbs-up": "thích",
+        "thumbs-down": "không thích",
+        "clapping-hands": "vỗ tay",
+        "red-heart": "trái tim",
+        "face-with-tears-of-joy": "cười vui",
+        "face-with-open-mouth": "ngạc nhiên",
+        "party-popper": "chúc mừng",
+        "folded-hands": "cảm ơn"
+      }
+    }
+  },
+  "pictureInPicture": {
+    "placeholder": {
+      "title": "Cuộc họp đang mở trong cửa sổ thu nhỏ.",
+      "description": "Chế độ Hình trong hình (PiP) giúp bạn giữ kết nối cuộc họp khi làm việc trên cửa sổ khác.",
+      "bringBack": "Đưa cuộc họp về lại đây",
+      "disableAuto": "Không tự động mở hình trong hình"
+    },
+    "stage": "Người tham dự",
+    "controlBar": "Điều khiển cuộc họp",
+    "title": "Cuộc họp thu nhỏ"
+  },
+  "options": {
+    "buttonLabel": "Tùy chọn khác",
+    "items": {
+      "feedback": "Gửi góp ý",
+      "settings": "Cài đặt",
+      "screenRecording": "Ghi hình màn hình",
+      "transcript": "Bản chép lời",
+      "username": "Đổi tên hiển thị",
+      "effects": "Phông nền và Hiệu ứng",
+      "switchCamera": "Chuyển camera",
+      "pictureInPicture": {
+        "enter": "Hình trong hình (PiP)",
+        "exit": "Đóng hình trong hình"
+      },
+      "fullscreen": {
+        "enter": "Toàn màn hình",
+        "exit": "Thoát toàn màn hình"
+      },
+      "support": "Liên hệ hỗ trợ",
+      "documentation": "Tài liệu hướng dẫn"
+    }
+  },
+  "effects": {
+    "activateCamera": "Camera đang tắt. Chọn một tùy chọn để bật camera.",
+    "cameraDisabled": "Camera của bạn đang tắt.",
+    "notAvailable": "Hiệu ứng video hiện chưa khả dụng trên trình duyệt hoặc thiết bị này. Bạn có thể dùng Chrome/Edge có bật tăng tốc phần cứng để đạt hiệu năng tốt nhất.",
+    "heading": "Làm mờ nền",
+    "clear": "Tắt hiệu ứng",
+    "blur": {
+      "title": "Làm mờ phông nền",
+      "status": {
+        "none": "Không làm mờ nền.",
+        "light": "Đang làm mờ nhẹ phông nền.",
+        "strong": "Đang làm mờ mạnh phông nền."
+      },
+      "light": {
+        "apply": "Làm mờ nhẹ phông nền",
+        "clear": "Tắt làm mờ nền"
+      },
+      "normal": {
+        "apply": "Làm mờ phông nền",
+        "clear": "Tắt làm mờ nền"
+      }
+    },
+    "virtual": {
+      "title": "Phông nền ảo",
+      "selectedLabel": "Phông nền đang dùng:",
+      "apply": "Thay đổi phông nền:",
+      "personal": {
+        "title": "Phông nền của tôi",
+        "selectedLabel": "Bỏ chọn phông nền (đang áp dụng).",
+        "apply": "Dùng làm phông nền.",
+        "selectFileTooltip": "Chọn tệp ảnh để làm phông nền cá nhân",
+        "notLoggedInWarning": "Bạn chưa đăng nhập nên phông nền cá nhân sẽ không được lưu cho cuộc họp sau.",
+        "warningUploadDisabled": "Phông nền cá nhân hiện không được lưu giữa các cuộc họp.",
+        "uploadLimitReached": "Bạn đã đạt giới hạn số lượng phông nền cá nhân.",
+        "uploadInProgress": "Đang tải ảnh lên…",
+        "deleteLabel": "Xóa phông nền.",
+        "errors": {
+          "close": "Đóng",
+          "file_too_large": {
+            "title": "Tệp quá lớn",
+            "description": "Tệp vượt quá dung lượng cho phép. Vui lòng chọn tệp nhỏ hơn {{maxSize, number}} MB."
+          },
+          "invalid_file_type": {
+            "title": "Định dạng tệp không hợp lệ",
+            "description": "Định dạng tệp không được hỗ trợ. Vui lòng chọn tệp {{allowedExtension, list(type: 'disjunction')}}."
+          }
+        }
+      },
+      "presets": {
+        "title": "Gợi ý phông nền",
+        "descriptions": {
+          "0": "Nội thất gỗ ốp rãnh",
+          "1": "Phòng họp",
+          "2": "Văn phòng vách kính đen",
+          "3": "Phòng ăn hiện đại",
+          "4": "Kệ gỗ",
+          "5": "Cầu thang gỗ",
+          "6": "Thư viện tông xám",
+          "7": "Quầy cà phê"
+        }
+      }
+    },
+    "faceLandmarks": {
+      "title": "Hiệu ứng khuôn mặt",
+      "glasses": {
+        "apply": "Thêm kính",
+        "clear": "Bỏ kính"
+      },
+      "french": {
+        "apply": "Thêm hiệu ứng vui",
+        "clear": "Bỏ hiệu ứng vui"
+      }
+    }
+  },
+  "sidePanel": {
+    "ariaLabel": "Bảng bên - {{title}}",
+    "backToTools": "Quay lại công cụ cuộc họp",
+    "heading": {
+      "participants": "Người tham dự",
+      "effects": "Phông nền và Hiệu ứng",
+      "chat": "Tin nhắn trò chuyện",
+      "transcript": "Bản chép lời",
+      "screenRecording": "Ghi hình",
+      "admin": "Cài đặt chủ phòng",
+      "tools": "Công cụ bổ sung",
+      "info": "Thông tin cuộc họp"
+    },
+    "content": {
+      "participants": "người tham dự",
+      "effects": "phông nền và hiệu ứng",
+      "chat": "trò chuyện",
+      "transcript": "bản chép lời",
+      "screenRecording": "ghi hình",
+      "admin": "cài đặt chủ phòng",
+      "tools": "công cụ bổ sung",
+      "info": "thông tin cuộc họp"
+    },
+    "closeButton": "Ẩn {{content}} (Escape)",
+    "escapeHint": "Nhấn Escape để đóng"
+  },
+  "chat": {
+    "disclaimer": "Tin nhắn chỉ hiển thị với người tham dự tại thời điểm gửi và sẽ bị xóa khi kết thúc cuộc họp.",
+    "messagesLog": "Nội dung trò chuyện"
+  },
+  "moreTools": {
+    "body": "Truy cập các công cụ bổ sung hỗ trợ cuộc họp.",
+    "linkAriaLabel": "Mở tài liệu hướng dẫn công cụ - mở trong cửa sổ mới",
+    "moreLink": "Xem tài liệu",
+    "tools": {
+      "transcript": {
+        "title": "Bản chép lời",
+        "body": "Chuyển nội dung cuộc họp thành văn bản."
+      },
+      "screenRecording": {
+        "title": "Ghi hình",
+        "body": "Lưu lại cuộc họp dưới dạng video."
+      }
+    }
+  },
+  "info": {
+    "roomInformation": {
+      "title": "Thông tin kết nối",
+      "button": {
+        "ariaLabel": "Sao chép thông tin cuộc họp",
+        "copy": "Sao chép thông tin",
+        "copied": "Đã sao chép thông tin"
+      },
+      "phone": {
+        "call": "Gọi số:",
+        "pinCode": "Mã PIN:"
+      }
+    }
+  },
+  "transcript": {
+    "heading": "Tạo bản chép lời cuộc họp bằng Trợ lý AI",
+    "body": "Ghi bản chép lời tối đa {{max_duration}}, bao gồm ghi âm cuộc họp.",
+    "bodyWithoutMaxDuration": "Ghi bản chép lời cuộc họp không giới hạn thời gian, bao gồm ghi âm.",
+    "details": {
+      "receiver": "Bản chép lời sẽ được gửi cho chủ phòng và đồng chủ phòng.",
+      "destination": "Một tài liệu mới sẽ được tạo trên",
+      "destinationUnknown": "Một tài liệu mới sẽ được tạo",
+      "language": "Ngôn ngữ cuộc họp:",
+      "languageAriaLabel": "{{language}}, thay đổi ngôn ngữ cuộc họp",
+      "recording": "Đồng thời bắt đầu ghi hình video"
+    },
+    "button": {
+      "start": "Bắt đầu ghi bản chép lời",
+      "stop": "Dừng ghi bản chép lời",
+      "saving": "Đang lưu…",
+      "starting": "Đang khởi động…",
+      "anotherModeStarted": "Đang ghi hình màn hình. Hãy chuyển bảng và dừng ghi hình trước."
+    },
+    "linkMore": "Xem tài liệu hướng dẫn",
+    "linkAriaLabel": "Xem tài liệu về bản chép lời - mở trong cửa sổ mới",
+    "notAdminOrOwner": {
+      "heading": "Giới hạn quyền truy cập",
+      "body": "Vì lý do bảo mật, chỉ chủ phòng hoặc quản trị viên mới có thể bắt đầu ghi bản chép lời.",
+      "linkMore": "Xem tài liệu",
+      "linkAriaLabel": "Xem tài liệu về quyền bản chép lời - mở trong cửa sổ mới",
+      "dividerLabel": "HOẶC",
+      "login": {
+        "heading": "Yêu cầu đăng nhập",
+        "body": "Chỉ chủ phòng hoặc quản trị viên mới có thể bắt đầu ghi bản chép lời. Hãy đăng nhập để xác minh quyền."
+      },
+      "request": {
+        "heading": "Yêu cầu ghi bản chép lời",
+        "body": "Chủ phòng sẽ nhận được thông báo và có thể bật tính năng cho bạn.",
+        "buttonLabel": "Gửi yêu cầu"
+      }
+    },
+    "notLoggedIn": {
+      "heading": "Đăng nhập để ghi bản chép lời",
+      "body": "Trong cuộc họp này, mọi người tham dự đã đăng nhập đều có thể bắt đầu ghi bản chép lời.",
+      "linkMore": "Xem tài liệu",
+      "linkAriaLabel": "Xem tài liệu về quyền bản chép lời - mở trong cửa sổ mới",
+      "dividerLabel": "HOẶC",
+      "login": {
+        "heading": "Yêu cầu đăng nhập",
+        "body": "Hãy đăng nhập rồi quay lại bảng này để bắt đầu ghi bản chép lời."
+      },
+      "request": {
+        "heading": "Yêu cầu ghi bản chép lời",
+        "body": "Chủ phòng sẽ nhận được thông báo và có thể bật tính năng cho bạn.",
+        "buttonLabel": "Gửi yêu cầu"
+      }
+    },
+    "premium": {
+      "heading": "Tính năng nâng cao",
+      "body": "Tính năng này chưa khả dụng cho tài khoản của bạn. Vui lòng liên hệ hỗ trợ để biết thêm chi tiết.",
+      "linkMore": "Xem tài liệu",
+      "linkAriaLabel": "Xem tài liệu về tính năng nâng cao - mở trong cửa sổ mới",
+      "dividerLabel": "HOẶC",
+      "login": {
+        "heading": "Bạn chưa đăng nhập!",
+        "body": "Bạn cần đăng nhập để sử dụng tính năng này. Vui lòng đăng nhập và thử lại."
+      },
+      "request": {
+        "heading": "Yêu cầu ghi bản chép lời",
+        "body": "Chủ phòng sẽ nhận được thông báo và có thể bật tính năng cho bạn.",
+        "buttonLabel": "Gửi yêu cầu"
+      }
+    }
+  },
+  "screenRecording": {
+    "heading": "Ghi hình cuộc họp để xem lại",
+    "body": "Ghi hình cuộc họp tối đa {{max_duration}}.",
+    "bodyWithoutMaxDuration": "Ghi hình cuộc họp không giới hạn thời lượng.",
+    "linkMore": "Xem tài liệu",
+    "linkAriaLabel": "Xem tài liệu về ghi hình - mở trong cửa sổ mới",
+    "details": {
+      "receiver": "Bản ghi hình sẽ được gửi cho chủ phòng và đồng chủ phòng.",
+      "destination": "Bản ghi hình được lưu trữ tạm thời trên máy chủ nội bộ",
+      "loading": "Đang bắt đầu ghi hình",
+      "linkMore": "Tìm hiểu thêm",
+      "transcription": "Tạo bản chép lời cho bản ghi này",
+      "quality": "Có thể điều chỉnh chất lượng video.",
+      "qualityEdit": "Thay đổi"
+    },
+    "button": {
+      "start": "Bắt đầu ghi hình cuộc họp",
+      "stop": "Dừng ghi hình cuộc họp",
+      "saving": "Đang lưu…",
+      "starting": "Đang khởi động…",
+      "anotherModeStarted": "Đang ghi bản chép lời. <br/> Hãy chuyển bảng và dừng trước."
+    },
+    "notAdminOrOwner": {
+      "heading": "Giới hạn quyền truy cập",
+      "body": "Vì lý do bảo mật, chỉ chủ phòng hoặc quản trị viên mới có thể bắt đầu ghi hình.",
+      "linkMore": "Xem tài liệu",
+      "linkAriaLabel": "Xem tài liệu về quyền ghi hình - mở trong cửa sổ mới",
+      "dividerLabel": "HOẶC",
+      "login": {
+        "heading": "Yêu cầu đăng nhập",
+        "body": "Chỉ chủ phòng hoặc quản trị viên mới có thể bắt đầu ghi hình. Hãy đăng nhập để xác minh quyền."
+      },
+      "request": {
+        "heading": "Yêu cầu ghi hình",
+        "body": "Chủ phòng sẽ nhận được thông báo và có thể bật tính năng cho bạn.",
+        "buttonLabel": "Gửi yêu cầu"
+      }
+    },
+    "notLoggedIn": {
+      "heading": "Đăng nhập để ghi hình",
+      "body": "Trong cuộc họp này, mọi người tham dự đã đăng nhập đều có thể bắt đầu ghi hình.",
+      "linkMore": "Xem tài liệu",
+      "linkAriaLabel": "Xem tài liệu về quyền ghi hình - mở trong cửa sổ mới",
+      "dividerLabel": "HOẶC",
+      "login": {
+        "heading": "Yêu cầu đăng nhập",
+        "body": "Hãy đăng nhập rồi quay lại bảng này để bắt đầu ghi hình."
+      },
+      "request": {
+        "heading": "Yêu cầu ghi hình",
+        "body": "Chủ phòng sẽ nhận được thông báo và có thể bật tính năng cho bạn.",
+        "buttonLabel": "Gửi yêu cầu"
+      }
+    },
+    "premium": {
+      "heading": "Tính năng nâng cao",
+      "body": "Tính năng này chưa khả dụng cho tài khoản của bạn. Vui lòng liên hệ hỗ trợ để biết thêm chi tiết.",
+      "linkMore": "Xem tài liệu",
+      "linkAriaLabel": "Xem tài liệu về tính năng nâng cao - mở trong cửa sổ mới",
+      "dividerLabel": "HOẶC",
+      "login": {
+        "heading": "Bạn chưa đăng nhập!",
+        "body": "Bạn cần đăng nhập để sử dụng tính năng này. Vui lòng đăng nhập và thử lại."
+      },
+      "request": {
+        "heading": "Yêu cầu ghi hình",
+        "body": "Chủ phòng sẽ nhận được thông báo và có thể bật tính năng cho bạn.",
+        "buttonLabel": "Gửi yêu cầu"
+      }
+    },
+    "durationMessage": "(tối đa {{max_duration}}) "
+  },
+  "errorRecordingAlertDialog": {
+    "title": "Ghi hình thất bại",
+    "body": {
+      "stop": "Không thể dừng ghi hình lúc này. Vui lòng thử lại sau giây lát.",
+      "start": "Không thể bắt đầu ghi hình lúc này. Vui lòng thử lại sau giây lát."
+    },
+    "button": "Đồng ý"
+  },
+  "admin": {
+    "description": "Cài đặt chủ phòng giúp bạn kiểm soát cuộc họp. Chỉ chủ phòng và đồng chủ phòng mới truy cập được mục này.",
+    "access": {
+      "title": "Quyền truy cập phòng họp",
+      "description": "Cài đặt này sẽ được áp dụng cho cả các lần mở lại phòng họp sau này.",
+      "type": "Chế độ truy cập phòng họp",
+      "levels": {
+        "public": {
+          "label": "Công khai",
+          "description": "Bất kỳ ai có liên kết đều có thể vào phòng họp mà không cần duyệt."
+        },
+        "trusted": {
+          "label": "Mở cho người đã đăng nhập",
+          "description": "Người dùng đã đăng nhập tài khoản nội bộ không cần yêu cầu phê duyệt."
+        },
+        "restricted": {
+          "label": "Hạn chế",
+          "description": "Người chưa có trong danh sách mời phải gửi yêu cầu và chờ chủ phòng duyệt."
+        }
+      }
+    },
+    "moderation": {
+      "title": "Quyền của người tham gia",
+      "description": "Các tùy chọn này giới hạn thao tác mà người tham dự có thể thực hiện trong cuộc họp.",
+      "microphone": {
+        "label": "Cho phép bật micro",
+        "description": ""
+      },
+      "camera": {
+        "label": "Cho phép bật camera",
+        "description": ""
+      },
+      "screenshare": {
+        "label": "Cho phép chia sẻ màn hình",
+        "description": "Khi tắt, người tham dự không thể chia sẻ màn hình và mọi phiên chia sẻ đang diễn ra sẽ dừng ngay lập tức."
+      },
+      "mute": {
+        "label": "Cho phép tắt micro người khác",
+        "description": "Khi tắt, người tham dự sẽ không thể tắt micro của người khác."
+      }
+    }
+  },
+  "rating": {
+    "submit": "Gửi đánh giá",
+    "question": "Bạn đánh giá thế nào về chất lượng cuộc họp?",
+    "option": "Đánh giá {{value}} trên {{max}}",
+    "levels": {
+      "min": "rất kém",
+      "max": "xuất sắc"
+    }
+  },
+  "openFeedback": {
+    "question": "Chúng tôi có thể cải thiện điều gì?",
+    "placeholder": "Mô tả lỗi gặp phải hoặc chia sẻ góp ý của bạn…",
+    "optional": "Không bắt buộc. Bạn có thể bỏ qua bước này.",
+    "submit": "Gửi",
+    "skip": "Bỏ qua"
+  },
+  "confirmationMessage": {
+    "heading": "Cảm ơn phản hồi của bạn",
+    "body": "Đội ngũ sản phẩm sẽ xem xét kỹ góp ý của bạn và phản hồi sớm nhất có thể."
+  },
+  "authenticationMessage": {
+    "heading": "Chúng tôi có thể liên hệ bạn qua đâu?",
+    "placeholder": "Email của bạn",
+    "submit": "Gửi",
+    "ignore": "Bỏ qua"
+  },
+  "participants": {
+    "subheading": "Trong phòng",
+    "you": "Bạn",
+    "unknown": "Người tham dự ẩn danh",
+    "host": "Chủ phòng",
+    "cohost": "Đồng chủ phòng",
+    "member": "Người tham dự",
+    "speaker": "Người phát biểu",
+    "contributors": "Người tham dự",
+    "collapsable": {
+      "open": "Mở danh sách {{name}}",
+      "close": "Thu gọn danh sách {{name}}"
+    },
+    "unauthenticated": {
+      "badge": "Người dùng chưa đăng nhập"
+    },
+    "muteYourself": "Tắt micro của bạn",
+    "muteParticipant": "Tắt micro của {{name}}",
+    "muteParticipantAlert": {
+      "heading": "Tắt micro của {{name}}",
+      "description": "Tắt micro của {{name}} với mọi người? Chỉ {{name}} mới có thể tự bật lại micro.",
+      "confirm": "Tắt micro",
+      "cancel": "Hủy"
+    },
+    "raisedHands": "Đang giơ tay",
+    "lowerParticipantHand": "Hạ tay của {{name}}",
+    "lowerParticipantsHand": "Hạ tất cả tay",
+    "muteParticipants": "Tắt micro tất cả",
+    "waiting": {
+      "title": "Phòng chờ",
+      "accept": {
+        "button": "Chấp nhận",
+        "label": "Chấp nhận {{name}} vào cuộc họp",
+        "all": "Chấp nhận tất cả"
+      },
+      "deny": {
+        "button": "Từ chối",
+        "label": "Từ chối {{name}} vào cuộc họp",
+        "all": "Từ chối tất cả"
+      }
+    },
+    "moreOptions": "Tùy chọn khác"
+  },
+  "participantMenu": {
+    "remove": {
+      "label": "Mời ra khỏi cuộc họp",
+      "ariaLabel": "Mời {{name}} ra khỏi cuộc họp"
+    },
+    "unpin": {
+      "label": "Bỏ ghim",
+      "ariaLabel": "Bỏ ghim {{name}}"
+    },
+    "pin": {
+      "label": "Ghim",
+      "ariaLabel": "Ghim {{name}}"
+    },
+    "promote": {
+      "label": "Cấp quyền đồng chủ phòng",
+      "ariaLabel": "Cấp quyền đồng chủ phòng cho {{name}}"
+    },
+    "demote": {
+      "label": "Gỡ quyền đồng chủ phòng",
+      "ariaLabel": "Gỡ quyền đồng chủ phòng của {{name}}"
+    },
+    "makeSpeaker": {
+      "label": "Cấp quyền phát biểu",
+      "ariaLabel": "Cấp quyền phát biểu cho {{name}}"
+    },
+    "removeSpeaker": {
+      "label": "Gỡ quyền phát biểu",
+      "ariaLabel": "Gỡ quyền phát biểu của {{name}}"
+    }
+  },
+  "pinAnnouncements": {
+    "pin": "Đã ghim video của {{name}}.",
+    "unpin": "Đã bỏ ghim video của {{name}}.",
+    "self": {
+      "pin": "Đã ghim video của bạn.",
+      "unpin": "Đã bỏ ghim video của bạn."
+    }
+  },
+  "recordingStateToast": {
+    "transcript": {
+      "started": "Đang ghi bản chép lời",
+      "starting": "Đang khởi động bản chép lời",
+      "stopping": "Đang dừng bản chép lời"
+    },
+    "screen_recording": {
+      "started": "Đang ghi hình",
+      "starting": "Đang khởi động ghi hình",
+      "stopping": "Đang dừng ghi hình"
+    },
+    "any": {
+      "started": "Đang ghi hình"
+    },
+    "limitReachedAlert": {
+      "title": "Đã đạt giới hạn thời lượng ghi",
+      "description": "Phiên ghi đã vượt quá thời lượng tối đa cho phép{{duration_message}} và sẽ được tự động lưu lại.",
+      "durationMessage": " ({{duration}})",
+      "button": "Đồng ý"
+    }
+  },
+  "participantTileFocus": {
+    "containerLabel": "Tùy chọn cho {{name}}",
+    "toolbarHint": "{{shortcut}}: truy cập nhanh phím tắt.",
+    "pin": {
+      "enable": "Ghim",
+      "disable": "Bỏ ghim"
+    },
+    "effects": "Áp dụng phông nền và hiệu ứng",
+    "muteParticipant": "Tắt micro của {{name}}",
+    "fullScreen": "Toàn màn hình"
+  },
+  "screenShareZoom": {
+    "toolbarLabel": "Điều khiển thu phóng màn hình chia sẻ",
+    "zoomIn": "Phóng to",
+    "zoomInWithShortcut": "Phóng to ({{shortcut}})",
+    "zoomOut": "Thu nhỏ",
+    "zoomOutWithShortcut": "Thu nhỏ ({{shortcut}})",
+    "wheelShortcut": "Ctrl + cuộn chuột",
+    "wheelShortcutMac": "⌘ + cuộn chuột",
+    "wheelShortcutHint": "Phím tắt: Ctrl + cuộn chuột để phóng to hoặc thu nhỏ.",
+    "wheelShortcutHintMac": "Phím tắt: Command + cuộn chuột để phóng to hoặc thu nhỏ.",
+    "fitToWindow": "Vừa khung cửa sổ",
+    "fullScreen": "Toàn màn hình",
+    "exitFullScreen": "Thoát toàn màn hình",
+    "currentZoomLevel": "Thu phóng {{level}} %",
+    "panHint": "Thu phóng {{level}} %. Kéo chuột hoặc dùng các phím mũi tên để di chuyển vùng xem.",
+    "fullScreenEntered": "Đã bật chế độ toàn màn hình",
+    "fullScreenExited": "Đã thoát chế độ toàn màn hình"
+  },
+  "shortcutsPanel": {
+    "title": "Phím tắt",
+    "categories": {
+      "navigation": "Điều hướng",
+      "media": "Âm thanh & Hình ảnh",
+      "interaction": "Tương tác"
+    },
+    "actions": {
+      "open-shortcuts": "Mở bảng hướng dẫn phím tắt",
+      "focus-toolbar": "Chuyển tiêu điểm tới thanh điều khiển dưới",
+      "focus-pagination": "Chuyển tiêu điểm tới phân trang người tham dự",
+      "toggle-microphone": "Bật/tắt micro",
+      "toggle-camera": "Bật/tắt camera",
+      "push-to-talk": "Nhấn giữ để nói (bật micro tạm thời)",
+      "reaction": "Mở bảng biểu cảm",
+      "fullscreen": "Bật/tắt toàn màn hình",
+      "recording": "Mở/đóng bảng ghi hình",
+      "raise-hand": "Giơ tay hoặc hạ tay",
+      "toggle-chat": "Mở/đóng trò chuyện",
+      "toggle-participants": "Mở/đóng danh sách người tham dự",
+      "open-shortcuts-settings": "Mở cài đặt phím tắt",
+      "zoom-in": "Phóng to màn hình đang chia sẻ",
+      "zoom-out": "Thu nhỏ màn hình đang chia sẻ",
+      "zoom-reset": "Đặt lại mức thu phóng màn hình chia sẻ",
+      "zoom-pan": "Di chuyển trên màn hình chia sẻ đang phóng to"
+    },
+    "sr": {
+      "control": "Control",
+      "command": "Command",
+      "alt": "Alt",
+      "option": "Option",
+      "shift": "Shift",
+      "plus": "cộng",
+      "hold": "Giữ phím {{key}}",
+      "arrows": "Các phím mũi tên",
+      "plusKey": "Phím cộng",
+      "minusKey": "Phím trừ",
+      "noShortcut": "Chưa gán phím tắt"
+    },
+    "visual": {
+      "hold": "Giữ {{key}}",
+      "arrows": "↑ ↓ ← →"
+    }
+  },
+  "fullScreenWarning": {
+    "message": "Để tránh hiệu ứng lặp vô tận, không nên chia sẻ toàn bộ màn hình chứa cuộc họp. Hãy chọn chia sẻ một tab hoặc cửa sổ khác.",
+    "stop": "Dừng trình chiếu",
+    "ignore": "Bỏ qua"
+  },
+  "participantTile": {
+    "screenShare": "Màn hình của {{name}}"
   }
 }

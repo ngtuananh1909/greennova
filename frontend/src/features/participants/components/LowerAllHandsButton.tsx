@@ -13,26 +13,38 @@ type LowerAllHandsButtonProps = {
 const LowerAllHandsButtonInner = ({
   participants,
 }: LowerAllHandsButtonProps) => {
-  const { lowerHandParticipants } = useLowerHandParticipants()
+  const { lowerHandParticipants, isPending, error } = useLowerHandParticipants()
   const { t } = useTranslation('rooms')
 
   if (!participants.length) return null
 
   return (
-    <Button
-      aria-label={t('participants.lowerParticipantsHand')}
-      size="sm"
-      fullWidth
-      variant="tertiary"
-      onPress={() => lowerHandParticipants(participants)}
-      data-attr="participants-lower-hands"
-      className={css({
-        marginBottom: '0.5rem',
-      })}
-    >
-      <RiHand size={16} />
-      {t('participants.lowerParticipantsHand')}
-    </Button>
+    <div className={css({ marginBottom: '0.5rem' })}>
+      <Button
+        aria-label={t('participants.lowerParticipantsHand')}
+        size="sm"
+        fullWidth
+        variant="tertiary"
+        isDisabled={isPending}
+        onPress={() => void lowerHandParticipants()}
+        data-attr="participants-lower-hands"
+      >
+        <RiHand size={16} />
+        {isPending ? 'Đang hạ tay…' : t('participants.lowerParticipantsHand')}
+      </Button>
+      {error && (
+        <div
+          role="alert"
+          style={{
+            marginTop: '6px',
+            fontSize: '0.8rem',
+            color: '#c4273a',
+          }}
+        >
+          {error}
+        </div>
+      )}
+    </div>
   )
 }
 

@@ -1,28 +1,31 @@
-import { CenteredContent } from '@/layout/CenteredContent'
-import { Screen } from '@/layout/Screen'
-import { useTranslation } from 'react-i18next'
-import { Center } from '@/styled-system/jsx'
-import { Text } from '@/primitives'
+import {
+  HoproErrorState,
+  type HoproErrorVariant,
+} from '@/features/hopro/components/HoproErrorState'
 
 export const ErrorScreen = ({
   title,
   body,
+  variant,
+  onRetry,
 }: {
   title?: string
   body?: string
+  variant?: HoproErrorVariant
+  onRetry?: () => void
 }) => {
-  const { t } = useTranslation()
+  const effectiveVariant: HoproErrorVariant =
+    variant ??
+    (typeof navigator !== 'undefined' && navigator.onLine === false
+      ? 'offline'
+      : 'service_unavailable')
+  const detail = [title, body].filter(Boolean).join(' — ') || undefined
+
   return (
-    <Screen layout="centered">
-      <CenteredContent title={title ?? t('error.heading')} withBackButton>
-        {!!body && (
-          <Center>
-            <Text as="p" variant="h3" centered>
-              {body}
-            </Text>
-          </Center>
-        )}
-      </CenteredContent>
-    </Screen>
+    <HoproErrorState
+      variant={effectiveVariant}
+      detailMessage={detail}
+      onRetry={onRetry}
+    />
   )
 }

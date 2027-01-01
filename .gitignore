@@ -105,3 +105,6 @@ infra/docker/livekit/rootCA.pem
 
 # Local MemIR session scratch state
 .memir/
+
+# Local ML benchmark & fine-tune workspace
+ml/

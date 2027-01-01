@@ -28,7 +28,9 @@ i18n
     ns: getStartupNamespaces(),
     defaultNS: i18nDefaultNamespace,
     detection: {
-      order: ['localStorage', 'navigator'],
+      // Default to Vietnamese for new HopRo users while preserving explicit user selection.
+      order: ['localStorage'],
+      caches: ['localStorage'],
     },
     interpolation: {
       escapeValue: false,

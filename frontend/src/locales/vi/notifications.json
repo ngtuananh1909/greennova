@@ -1,0 +1,78 @@
+{
+  "defaultName": "Một người tham dự",
+  "joined": {
+    "description": "{{name}} đã tham gia phòng họp"
+  },
+  "raised": {
+    "description": "{{name}} đã giơ tay.",
+    "cta": "Mở danh sách chờ"
+  },
+  "muted": "{{name}} đã tắt micro của bạn. Không ai có thể nghe thấy bạn.",
+  "openChat": "Mở trò chuyện",
+  "chatMessageReceived": "{{name}} nhắn: {{message}}",
+  "lowerHand": {
+    "auto": "Có vẻ bạn đã bắt đầu phát biểu, tay giơ của bạn sẽ được hạ xuống.",
+    "dismiss": "Giữ tay giơ"
+  },
+  "autoMuteLargeRoom": {
+    "auto": "Bạn vừa tham gia cuộc họp đông người. Micro của bạn đã được tự động tắt.",
+    "dismiss": "Bật micro"
+  },
+  "reaction": {
+    "description": "{{name}} đã thả biểu cảm {{emoji}}"
+  },
+  "permissionsRemoved": {
+    "camera": "Chủ phòng đã tắt camera đối với tất cả người tham dự.",
+    "microphone": "Chủ phòng đã tắt micro đối với tất cả người tham dự.",
+    "screen_share": "Chủ phòng đã tắt tính năng chia sẻ màn hình đối với tất cả người tham dự."
+  },
+  "waitingParticipants": {
+    "one": "Có một người đang yêu cầu tham gia cuộc họp.",
+    "several": "Có nhiều người đang yêu cầu tham gia cuộc họp.",
+    "open": "Mở",
+    "accept": "Chấp nhận"
+  },
+  "transcript": {
+    "waitingForTracks": "Bản chép lời đang chờ tín hiệu micro. Hãy bật micro để bắt đầu ghi lời nói.",
+    "started": "{{name}} đã bắt đầu ghi bản chép lời cuộc họp.",
+    "stopped": "{{name}} đã dừng ghi bản chép lời cuộc họp.",
+    "limitReached": "Bản chép lời đã vượt quá thời lượng tối đa cho phép và sẽ tự động lưu lại.",
+    "interrupted": "Bản chép lời bị dừng đột ngột, phần đã ghi sẽ được lưu lại.",
+    "failed": "Bản chép lời bị dừng đột ngột và không thể lưu lại.",
+    "aborted": "Không thể bắt đầu ghi bản chép lời.",
+    "requested": "{{name}} muốn bắt đầu ghi bản chép lời cuộc họp."
+  },
+  "screenRecording": {
+    "waitingForTracks": "Ghi hình đang chờ tín hiệu âm thanh hoặc video. Hãy bật micro, camera hoặc chia sẻ màn hình để bắt đầu.",
+    "started": "{{name}} đã bắt đầu ghi hình cuộc họp.",
+    "stopped": "{{name}} đã dừng ghi hình cuộc họp.",
+    "limitReached": "Bản ghi hình đã vượt quá thời lượng tối đa cho phép và sẽ tự động lưu lại.",
+    "interrupted": "Bản ghi hình bị dừng đột ngột, phần đã ghi sẽ được lưu lại.",
+    "failed": "Bản ghi hình bị dừng đột ngột và không thể lưu lại.",
+    "aborted": "Không thể bắt đầu ghi hình cuộc họp.",
+    "requested": "{{name}} muốn bắt đầu ghi hình cuộc họp."
+  },
+  "recordingSave": {
+    "transcript": {
+      "message": "Bản chép lời đang được lưu! Chúng tôi sẽ gửi tới <strong>{{email}}</strong> ngay khi sẵn sàng.",
+      "default": "Bản chép lời đang được lưu! Chúng tôi sẽ gửi qua email của bạn ngay khi sẵn sàng."
+    },
+    "screenRecording": {
+      "message": "Bản ghi hình đang được lưu! Chúng tôi sẽ gửi thông báo tới <strong>{{email}}</strong> ngay khi sẵn sàng.",
+      "default": "Bản ghi hình đang được lưu! Chúng tôi sẽ gửi thông báo qua email của bạn ngay khi sẵn sàng."
+    }
+  },
+  "roleChanged": {
+    "body": "Vai trò của bạn đã thay đổi. Bạn hiện là {{role}}.",
+    "roles": {
+      "owner": "Chủ phòng",
+      "administrator": "Đồng chủ phòng",
+      "member": "Người tham dự"
+    }
+  },
+  "speakerChanged": {
+    "granted": "Bạn hiện là người phát biểu. Các giới hạn của chủ phòng không còn áp dụng với bạn.",
+    "removed": "Bạn không còn là người phát biểu."
+  },
+  "openMenu": "Mở trình đơn"
+}

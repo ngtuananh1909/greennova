@@ -101,7 +101,7 @@ const HoproDocsFlowsRoute = lazy(
   () => import('@/features/hopro/pages/DocsFlowsPage')
 )
 
-const roomIdRegex = new RegExp(`^[/](?<roomId>${flexibleRoomIdPattern})$`)
+const roomIdRegex = new RegExp(`^[/](?<roomId>${flexibleRoomIdPattern})/?$`)
 
 export const routes: Record<
   | 'home'

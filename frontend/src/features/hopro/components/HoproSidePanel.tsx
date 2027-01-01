@@ -2,17 +2,32 @@ import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSnapshot } from 'valtio'
 import { Link, useParams } from 'wouter'
+import { useConfig } from '@/api/useConfig'
 import { hoproApi } from '../api/client'
 import { hoproStore } from '../stores/hoproStore'
+import { isHoproRecordingEnabled } from '../utils/featureFlags'
+
+const STATUS_LABELS: Record<string, string> = {
+  scheduled: 'Đã lên lịch',
+  live: 'Đang diễn ra',
+  paused: 'Tạm dừng',
+  processing: 'Đang xử lý',
+  ended: 'Đã kết thúc',
+  cancelled: 'Đã hủy',
+}
 
 /** Compact HopRo tab embedded inside the original Meet SidePanel. */
 export const HoproSidePanel = () => {
   const { roomId } = useParams<{ roomId?: string }>()
   const { currentUser: hoproUser } = useSnapshot(hoproStore)
+  const { data: configData } = useConfig()
   const queryClient = useQueryClient()
   const [tab, setTab] = useState<'transcript' | 'conclusions'>('transcript')
   const [actionBusy, setActionBusy] = useState(false)
+  const [confirmEnd, setConfirmEnd] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
+
+  const recordingEnabled = isHoproRecordingEnabled(configData)
 
   const { data: meeting } = useQuery({
     queryKey: ['hopro-room-meeting', roomId],
@@ -33,7 +48,7 @@ export const HoproSidePanel = () => {
   if (!meeting) {
     return (
       <div style={{ padding: '16px 24px', color: '#626977', fontSize: '0.9rem' }}>
-        Phòng Meet thường — không gắn biên bản HopRo.
+        Phòng họp thường — không gắn biên bản cuộc họp HopRo.
       </div>
     )
   }
@@ -42,15 +57,26 @@ export const HoproSidePanel = () => {
     hoproUser?.role === 'secretary' || hoproUser?.role === 'chair'
   const meetingSlug = meeting.room_code || roomId || meeting.id
   const segments = transcriptData?.segments ?? []
+  const statusLabel = STATUS_LABELS[meeting.status] ?? meeting.status
 
-  const runRecordingAction = async (action: 'start' | 'pause' | 'resume' | 'end') => {
+  const runRecordingAction = async (
+    action: 'start' | 'pause' | 'resume' | 'end'
+  ) => {
+    if (actionBusy) return
     setActionBusy(true)
     setActionError(null)
     try {
       await hoproApi.controlMeetingRecording(meetingSlug, action)
-      await queryClient.invalidateQueries({ queryKey: ['hopro-room-meeting', roomId] })
+      setConfirmEnd(false)
+      await queryClient.invalidateQueries({
+        queryKey: ['hopro-room-meeting', roomId],
+      })
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : 'Không thực hiện được thao tác.')
+      setActionError(
+        err instanceof Error
+          ? err.message
+          : 'Không thực hiện được thao tác. Vui lòng thử lại.'
+      )
     } finally {
       setActionBusy(false)
     }
@@ -95,9 +121,16 @@ export const HoproSidePanel = () => {
         </div>
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '8px',
+        }}
+      >
         <div style={{ fontSize: '0.85rem', color: '#474d5b' }}>
-          Trạng thái: <strong>{meeting.status}</strong>
+          Trạng thái: <strong>{statusLabel}</strong>
         </div>
         <Link
           href={`/meetings/${meetingSlug}`}
@@ -112,29 +145,53 @@ export const HoproSidePanel = () => {
         </Link>
       </div>
 
+      {canControl && !recordingEnabled && (
+        <div
+          role="note"
+          style={{
+            padding: '8px 10px',
+            borderRadius: '8px',
+            background: '#f3f4f6',
+            border: '1px solid #d5d9e2',
+            color: '#474d5b',
+            fontSize: '0.82rem',
+          }}
+        >
+          Tính năng ghi âm và tạo bản chép lời hiện đang tắt theo cấu hình máy
+          chủ.
+        </div>
+      )}
+
       {canControl && (
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
           {meeting.status === 'scheduled' && (
             <button
               type="button"
-              disabled={actionBusy}
+              disabled={actionBusy || !recordingEnabled}
+              title={
+                recordingEnabled
+                  ? 'Bắt đầu ghi âm cuộc họp'
+                  : 'Tính năng ghi âm đang tắt trên máy chủ'
+              }
               onClick={() => runRecordingAction('start')}
               style={{
                 height: '34px',
                 padding: '0 12px',
                 borderRadius: '8px',
                 border: 0,
-                background: '#1f7a3f',
+                background: recordingEnabled ? '#1f7a3f' : '#9aa1ae',
                 color: '#fff',
                 fontWeight: 600,
-                cursor: 'pointer',
+                cursor:
+                  actionBusy || !recordingEnabled ? 'not-allowed' : 'pointer',
                 fontSize: '0.85rem',
+                opacity: actionBusy ? 0.7 : 1,
               }}
             >
-              Bắt đầu ghi âm
+              {actionBusy ? 'Đang xử lý…' : 'Bắt đầu ghi âm'}
             </button>
           )}
-          {meeting.status === 'live' && (
+          {meeting.status === 'live' && !confirmEnd && (
             <>
               <button
                 type="button"
@@ -147,16 +204,16 @@ export const HoproSidePanel = () => {
                   border: '1px solid #c6cbd5',
                   background: '#fff',
                   fontWeight: 600,
-                  cursor: 'pointer',
+                  cursor: actionBusy ? 'not-allowed' : 'pointer',
                   fontSize: '0.85rem',
                 }}
               >
-                Tạm dừng
+                {actionBusy ? 'Đang xử lý…' : 'Tạm dừng'}
               </button>
               <button
                 type="button"
                 disabled={actionBusy}
-                onClick={() => runRecordingAction('end')}
+                onClick={() => setConfirmEnd(true)}
                 style={{
                   height: '34px',
                   padding: '0 12px',
@@ -165,7 +222,7 @@ export const HoproSidePanel = () => {
                   background: '#c4273a',
                   color: '#fff',
                   fontWeight: 600,
-                  cursor: 'pointer',
+                  cursor: actionBusy ? 'not-allowed' : 'pointer',
                   fontSize: '0.85rem',
                 }}
               >
@@ -173,30 +230,31 @@ export const HoproSidePanel = () => {
               </button>
             </>
           )}
-          {meeting.status === 'paused' && (
+          {meeting.status === 'paused' && !confirmEnd && (
             <>
               <button
                 type="button"
-                disabled={actionBusy}
+                disabled={actionBusy || !recordingEnabled}
                 onClick={() => runRecordingAction('resume')}
                 style={{
                   height: '34px',
                   padding: '0 12px',
                   borderRadius: '8px',
                   border: 0,
-                  background: '#1f7a3f',
+                  background: recordingEnabled ? '#1f7a3f' : '#9aa1ae',
                   color: '#fff',
                   fontWeight: 600,
-                  cursor: 'pointer',
+                  cursor:
+                    actionBusy || !recordingEnabled ? 'not-allowed' : 'pointer',
                   fontSize: '0.85rem',
                 }}
               >
-                Tiếp tục ghi
+                {actionBusy ? 'Đang xử lý…' : 'Tiếp tục ghi'}
               </button>
               <button
                 type="button"
                 disabled={actionBusy}
-                onClick={() => runRecordingAction('end')}
+                onClick={() => setConfirmEnd(true)}
                 style={{
                   height: '34px',
                   padding: '0 12px',
@@ -205,13 +263,70 @@ export const HoproSidePanel = () => {
                   background: '#c4273a',
                   color: '#fff',
                   fontWeight: 600,
-                  cursor: 'pointer',
+                  cursor: actionBusy ? 'not-allowed' : 'pointer',
                   fontSize: '0.85rem',
                 }}
               >
                 Kết thúc
               </button>
             </>
+          )}
+          {confirmEnd && (
+            <div
+              role="alertdialog"
+              aria-label="Xác nhận kết thúc cuộc họp"
+              style={{
+                width: '100%',
+                padding: '10px',
+                borderRadius: '8px',
+                background: '#fdedef',
+                border: '1px solid #f0b4bb',
+                display: 'grid',
+                gap: '8px',
+              }}
+            >
+              <div style={{ fontSize: '0.82rem', color: '#8f1b2a', fontWeight: 600 }}>
+                Xác nhận kết thúc ghi âm và chuyển sang tạo biên bản cuộc họp?
+              </div>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  type="button"
+                  disabled={actionBusy}
+                  onClick={() => runRecordingAction('end')}
+                  style={{
+                    height: '32px',
+                    padding: '0 12px',
+                    borderRadius: '6px',
+                    border: 0,
+                    background: '#c4273a',
+                    color: '#fff',
+                    fontWeight: 600,
+                    cursor: actionBusy ? 'not-allowed' : 'pointer',
+                    fontSize: '0.82rem',
+                  }}
+                >
+                  {actionBusy ? 'Đang kết thúc…' : 'Xác nhận kết thúc'}
+                </button>
+                <button
+                  type="button"
+                  disabled={actionBusy}
+                  onClick={() => setConfirmEnd(false)}
+                  style={{
+                    height: '32px',
+                    padding: '0 12px',
+                    borderRadius: '6px',
+                    border: '1px solid #c6cbd5',
+                    background: '#fff',
+                    color: '#1a1d24',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    fontSize: '0.82rem',
+                  }}
+                >
+                  Hủy
+                </button>
+              </div>
+            </div>
           )}
         </div>
       )}
@@ -222,14 +337,23 @@ export const HoproSidePanel = () => {
         </div>
       )}
 
-      <div style={{ display: 'flex', borderBottom: '1px solid #e1e4ea', gap: '4px' }}>
+      <div
+        role="tablist"
+        aria-label="Nội dung cuộc họp HopRo"
+        style={{ display: 'flex', borderBottom: '1px solid #e1e4ea', gap: '4px' }}
+      >
         <button
           type="button"
+          role="tab"
+          aria-selected={tab === 'transcript'}
           onClick={() => setTab('transcript')}
           style={{
             padding: '8px 12px',
             border: 0,
-            borderBottom: tab === 'transcript' ? '2px solid #1f7a3f' : '2px solid transparent',
+            borderBottom:
+              tab === 'transcript'
+                ? '2px solid #1f7a3f'
+                : '2px solid transparent',
             background: 'transparent',
             color: tab === 'transcript' ? '#1f7a3f' : '#474d5b',
             fontWeight: 600,
@@ -237,15 +361,20 @@ export const HoproSidePanel = () => {
             fontSize: '0.88rem',
           }}
         >
-          Lời nói ({segments.length})
+          Bản chép lời ({segments.length})
         </button>
         <button
           type="button"
+          role="tab"
+          aria-selected={tab === 'conclusions'}
           onClick={() => setTab('conclusions')}
           style={{
             padding: '8px 12px',
             border: 0,
-            borderBottom: tab === 'conclusions' ? '2px solid #1f7a3f' : '2px solid transparent',
+            borderBottom:
+              tab === 'conclusions'
+                ? '2px solid #1f7a3f'
+                : '2px solid transparent',
             background: 'transparent',
             color: tab === 'conclusions' ? '#1f7a3f' : '#474d5b',
             fontWeight: 600,
@@ -257,11 +386,19 @@ export const HoproSidePanel = () => {
         </button>
       </div>
 
-      <div style={{ flex: 1, overflowY: 'auto', display: 'grid', gap: '8px', alignContent: 'start' }}>
+      <div
+        style={{
+          flex: 1,
+          overflowY: 'auto',
+          display: 'grid',
+          gap: '8px',
+          alignContent: 'start',
+        }}
+      >
         {tab === 'transcript' ? (
           segments.length === 0 ? (
             <div style={{ color: '#626977', fontSize: '0.85rem', padding: '12px 0' }}>
-              Chưa có lời nói nào được ghi nhận.
+              Chưa có bản chép lời nào được ghi nhận.
             </div>
           ) : (
             segments.map((seg) => (
@@ -285,7 +422,10 @@ export const HoproSidePanel = () => {
         ) : (
           <div style={{ color: '#626977', fontSize: '0.85rem', padding: '12px 0' }}>
             Xem và chỉnh sửa các kết luận chính thức trong trang{' '}
-            <Link href={`/meetings/${meetingSlug}`} style={{ color: '#1f7a3f', fontWeight: 600 }}>
+            <Link
+              href={`/meetings/${meetingSlug}`}
+              style={{ color: '#1f7a3f', fontWeight: 600 }}
+            >
               Chi tiết &amp; biên bản
             </Link>
             .

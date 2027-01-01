@@ -1,0 +1,23 @@
+{
+  "createMeeting": {
+    "createButton": "Tạo",
+    "joinButton": "Tham gia bằng HopRo",
+    "copyLinkTooltip": "Sao chép liên kết",
+    "copyInfoTooltip": "Sao chép thông tin",
+    "resetLabel": "Đặt lại",
+    "participantLimit": "Tối đa 150 người tham dự.",
+    "popupBlocked": "Cửa sổ bật lên đã bị chặn. Vui lòng cho phép cửa sổ bật lên cho trang này.",
+    "settingsTooltip": "Cài đặt cuộc họp",
+    "phone": {
+      "call": "Gọi số:",
+      "pinCode": "Mã PIN:"
+    }
+  },
+  "roomSettings": {
+    "title": "Cài đặt cuộc họp",
+    "description": "Cấu hình cho phòng họp {{roomSlug}}.",
+    "notAllowed": "Bạn không có quyền thay đổi cài đặt của cuộc họp này.",
+    "error": "Không thể tải cài đặt cuộc họp.",
+    "closeButton": "Đóng"
+  }
+}

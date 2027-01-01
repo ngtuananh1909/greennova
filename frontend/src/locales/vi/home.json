@@ -1,21 +1,63 @@
 {
-  "createMeeting": "Tạo cuộc họp",
-  "heading": "Họp trực tuyến & Gỡ băng thông minh HopRo",
-  "intro": "Nhận dạng giọng nói tiếng Việt đa vùng miền, chuẩn hóa thuật ngữ BSR và tạo biên bản cuộc họp tự động.",
-  "joinInputError": "Nhập đường dẫn hoặc mã cuộc họp. Ví dụ:",
-  "joinInputExample": "URL hoặc mã 10 ký tự",
-  "joinInputLabel": "Đường dẫn cuộc họp",
-  "joinInputSubmit": "Tham gia họp",
+  "createMeeting": "Tạo cuộc họp mới",
+  "heading": "Họp trực tuyến đơn giản và bảo mật",
+  "intro": "Trao đổi và cộng tác thuận tiện trên hạ tầng nội bộ an toàn",
+  "joinInputError": "Vui lòng nhập liên kết hoặc mã phòng họp hợp lệ. Ví dụ:",
+  "joinInputExample": "Đường dẫn hoặc mã phòng 10 ký tự",
+  "joinInputLabel": "Liên kết hoặc mã phòng họp",
+  "joinInputSubmit": "Vào phòng họp",
   "joinMeeting": "Tham gia cuộc họp",
-  "joinMeetingTipContent": "Bạn có thể dán toàn bộ đường dẫn cuộc họp vào thanh địa chỉ trình duyệt.",
-  "joinMeetingTipHeading": "Mẹo nhanh",
+  "joinMeetingTipContent": "Bạn có thể vào họp nhanh bằng cách dán toàn bộ đường dẫn vào thanh địa chỉ trình duyệt.",
+  "joinMeetingTipHeading": "Mẹo sử dụng",
   "loginToCreateMeeting": "Đăng nhập để tạo cuộc họp",
-  "moreLinkLabel": "Tìm hiểu thêm về {{appTitle}} - mở tab mới",
+  "moreLinkLabel": "Tìm hiểu thêm về {{appTitle}} - tab mới",
   "moreLink": "Tìm hiểu thêm",
   "moreAbout": "về {{appTitle}}",
   "connectionTestLink": "Kiểm tra kết nối & thiết bị",
   "createMenu": {
-    "laterOption": "Lên lịch cuộc họp mới",
+    "laterOption": "Tạo phòng họp cho lịch sau",
     "instantOption": "Bắt đầu cuộc họp ngay"
+  },
+  "laterMeetingDialog": {
+    "heading": "Thông tin kết nối phòng họp",
+    "description": "Chia sẻ thông tin này cho người tham dự. Phòng họp có thể sử dụng lại nhiều lần.",
+    "permissions": "Người có liên kết này không cần phê duyệt để tham gia cuộc họp.",
+    "copy": "Sao chép thông tin",
+    "copied": "Đã sao chép thông tin vào bộ nhớ tạm",
+    "copyUrl": "Sao chép liên kết cuộc họp",
+    "phone": {
+      "call": "Gọi số:",
+      "pinCode": "Mã PIN:"
+    }
+  },
+  "introSlider": {
+    "previous": {
+      "label": "Trang trước",
+      "labelWithPosition": "Trang trước ({{current}} trên {{total}})",
+      "tooltip": "Trang trước"
+    },
+    "next": {
+      "label": "Trang tiếp theo",
+      "labelWithPosition": "Trang tiếp theo ({{current}} trên {{total}})",
+      "tooltip": "Trang tiếp theo"
+    },
+    "beta": {
+      "text": "Tham gia thử nghiệm",
+      "tooltip": "Điền biểu mẫu"
+    },
+    "slide1": {
+      "title": "Họp trực tuyến đơn giản, bảo mật",
+      "body": "Giải pháp họp trực tuyến trực quan, dễ sử dụng dành cho toàn bộ cán bộ nhân viên."
+    },
+    "slide2": {
+      "title": "Họp nhóm ổn định, chất lượng cao",
+      "body": "Kết nối mượt mà, không giới hạn thời lượng cho các cuộc họp nhóm quy mô linh hoạt."
+    },
+    "slide3": {
+      "title": "Hỗ trợ quản trị cuộc họp thông minh",
+      "body": "Quản lý phòng họp, danh sách thành phần và biên bản cuộc họp tập trung trên một nền tảng."
+    },
+    "carouselLabel": "Trình chiếu giới thiệu",
+    "slidePosition": "Trang {{current}} trên {{total}}"
   }
 }

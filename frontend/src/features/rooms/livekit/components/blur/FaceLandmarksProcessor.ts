@@ -43,6 +43,8 @@ export class FaceLandmarksProcessor implements TrackProcessor<Track.Kind> {
 
   faceLandmarker?: FaceLandmarker
   faceLandmarkerResult?: FaceLandmarkerResult
+  private initPromise: Promise<void> | null = null
+  private destroyed = false
 
   // The resized image of the video source
   sourceImageData?: ImageData
@@ -81,6 +83,19 @@ export class FaceLandmarksProcessor implements TrackProcessor<Track.Kind> {
   }
 
   async init(opts: ProcessorOptions<Track.Kind>) {
+    if (this.initPromise) {
+      return this.initPromise
+    }
+
+    this.destroyed = false
+    this.initPromise = this._doInit(opts).catch(async (err) => {
+      await this.destroy()
+      throw err
+    })
+    return this.initPromise
+  }
+
+  private async _doInit(opts: ProcessorOptions<Track.Kind>) {
     if (!opts.element) {
       throw new Error('Element is required for processing')
     }
@@ -99,6 +114,9 @@ export class FaceLandmarksProcessor implements TrackProcessor<Track.Kind> {
     this.processedTrack = tracks[0]
 
     await this.initFaceLandmarker()
+    if (this.destroyed) {
+      return
+    }
     this._initWorker()
 
     captureEvent('face-landmarks-init', {})
@@ -133,15 +151,32 @@ export class FaceLandmarksProcessor implements TrackProcessor<Track.Kind> {
 
   async initFaceLandmarker() {
     const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_PATH_WASM)
-    this.faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
-      baseOptions: {
-        modelAssetPath: FACE_LANDMARKS_MODEL_PATH,
-        delegate: 'GPU',
-      },
-      runningMode: 'VIDEO',
+    const commonOptions = {
+      runningMode: 'VIDEO' as const,
       outputFaceBlendshapes: true,
       outputFacialTransformationMatrixes: true,
-    })
+    }
+    try {
+      this.faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: FACE_LANDMARKS_MODEL_PATH,
+          delegate: 'GPU',
+        },
+        ...commonOptions,
+      })
+    } catch (gpuError) {
+      console.warn(
+        '[FaceLandmarksProcessor] GPU delegate failed, falling back to CPU:',
+        gpuError
+      )
+      this.faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: FACE_LANDMARKS_MODEL_PATH,
+          delegate: 'CPU',
+        },
+        ...commonOptions,
+      })
+    }
   }
 
   async sizeSource() {
@@ -326,11 +361,24 @@ export class FaceLandmarksProcessor implements TrackProcessor<Track.Kind> {
   }
 
   async destroy() {
+    this.destroyed = true
+    this.initPromise = null
+
+    if (this.videoElement) {
+      this.videoElement.onloadeddata = null
+    }
+
     this.timerWorker?.postMessage({
       id: CLEAR_TIMEOUT,
     })
 
     this.timerWorker?.terminate()
+    this.timerWorker = undefined
+
     this.faceLandmarker?.close()
+    this.faceLandmarker = undefined
+
+    this.processedTrack?.stop()
+    this.processedTrack = undefined
   }
 }

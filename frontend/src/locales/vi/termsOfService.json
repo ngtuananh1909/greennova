@@ -1,0 +1,130 @@
+{
+  "title": "Điều khoản sử dụng HopRo",
+  "articles": {
+    "article1": {
+      "title": "1. Phạm vi áp dụng",
+      "content": "Tài liệu này quy định các điều khoản sử dụng hệ thống họp trực tuyến HopRo (sau đây gọi là “HopRo” hoặc “ứng dụng”) dành cho cán bộ nhân viên và các đơn vị trực thuộc."
+    },
+    "article2": {
+      "title": "2. Mục đích của ứng dụng",
+      "content": "HopRo hỗ trợ cộng tác nhóm, làm việc từ xa và tổ chức các cuộc họp, hội nghị, đào tạo trực tuyến an toàn trên hạ tầng nội bộ.",
+      "paragraphs": [
+        "HopRo được phát triển và vận hành phục vụ nhu cầu họp trực tuyến bảo mật của doanh nghiệp.",
+        "Ứng dụng cung cấp môi trường họp cho cán bộ nhân viên, lãnh đạo và các đối tác được mời theo đúng phân quyền.",
+        "Mọi hoạt động sử dụng ứng dụng phải tuân thủ điều khoản này và quy chế bảo mật thông tin của đơn vị."
+      ]
+    },
+    "article3": {
+      "title": "3. Định nghĩa",
+      "paragraphs": [
+        "HopRo là nền tảng họp trực tuyến được mô tả trong tài liệu này.",
+        "Người dùng HopRo là bất kỳ cá nhân nào sử dụng ứng dụng để tham gia họp trực tuyến, bao gồm cán bộ nhân viên và khách mời được phê duyệt.",
+        "Chủ phòng là người chịu trách nhiệm quản lý phòng họp sau khi đăng nhập tài khoản hợp lệ.",
+        "Đơn vị quản lý là bộ phận quản trị hạ tầng công nghệ thông tin chịu trách nhiệm vận hành ứng dụng."
+      ]
+    },
+    "article4": {
+      "title": "4. Truy cập dịch vụ",
+      "definition": "HopRo được cung cấp thông qua tài khoản nội bộ do đơn vị cấp phát. Chủ phòng có thể mời người tham dự vào phòng họp theo đúng chính sách phân quyền."
+    },
+    "article5": {
+      "title": "5. Tính năng",
+      "sections": {
+        "section1": {
+          "title": "5.1. Tính năng dành cho chủ phòng",
+          "content": "HopRo cho phép chủ tọa, thư ký và chủ phòng tạo và điều phối phòng họp trực tuyến từ trình duyệt máy tính hoặc thiết bị di động.",
+          "paragraph1": "Chủ phòng có thể gửi lời mời tham dự tới các thành viên phù hợp với mục đích cuộc họp.",
+          "paragraph2": "Mỗi chủ phòng có thể:",
+          "capabilities": [
+            "Bảo vệ phòng họp bằng chế độ phòng chờ;",
+            "Phê duyệt hoặc từ chối từng yêu cầu tham gia;",
+            "Quản lý micro và camera của người tham dự;",
+            "Mời người tham dự ra khỏi phòng họp khi cần;",
+            "Quản lý ghi âm/bản chép lời theo chính sách đồng thuận khi tính năng được kích hoạt."
+          ],
+          "paragraph3": "Người dùng cần tuân thủ hướng dẫn bảo mật của đơn vị, đặc biệt với các cuộc họp có nội dung mật.",
+          "paragraph4": "Khi tính năng ghi âm hoặc bản chép lời được bật, chủ phòng có trách nhiệm thông báo rõ tới toàn bộ người tham dự."
+        },
+        "section2": {
+          "title": "5.2. Tính năng dành cho người tham dự",
+          "content": "HopRo cho phép người được mời tham gia cuộc họp và sử dụng các tính năng tương tác tiêu chuẩn.",
+          "paragraph": "Mỗi người tham dự có thể:",
+          "capabilities": [
+            "Nhập hoặc hiển thị tên tham gia phòng họp;",
+            "Trao đổi trực tiếp qua âm thanh và hình ảnh;",
+            "Chia sẻ màn hình trình chiếu;",
+            "Nhắn tin trao đổi trong khung trò chuyện của phòng họp;",
+            "Kiểm tra thông tin kết nối và tùy chỉnh trợ năng;",
+            "Chủ động bật hoặc tắt camera, micro bất cứ lúc nào;",
+            "Làm mờ nền hoặc dùng phông nền ảo để bảo vệ không gian làm việc."
+          ]
+        }
+      }
+    },
+    "article6": {
+      "title": "6. Cam kết và trách nhiệm của người dùng",
+      "sections": {
+        "section1": {
+          "title": "6.1. Sử dụng hợp lệ",
+          "paragraphs": [
+            "HopRo được cung cấp nhằm phục vụ trao đổi công việc chuyên môn trong doanh nghiệp.",
+            "Người dùng chịu trách nhiệm đối với hình ảnh, âm thanh và nội dung chia sẻ trong phòng họp, không để lộ thông tin bảo mật cho bên thứ ba không có thẩm quyền.",
+            "Người dùng chịu trách nhiệm về nội dung gửi vào khung trò chuyện và đảm bảo tính chuẩn mực, chuyên nghiệp."
+          ]
+        },
+        "section2": {
+          "title": "6.2. Hành vi bị nghiêm cấm",
+          "paragraphs": [
+            "Nghiêm cấm chia sẻ nội dung, hình ảnh hoặc âm thanh vi phạm pháp luật hoặc quy chế bảo mật thông tin của doanh nghiệp."
+          ]
+        }
+      }
+    },
+    "article7": {
+      "title": "7. Cam kết và trách nhiệm của đơn vị vận hành",
+      "sections": {
+        "section1": {
+          "title": "7.1. An toàn và bảo mật ứng dụng",
+          "paragraphs": [
+            "Đơn vị vận hành áp dụng các biện pháp kỹ thuật phù hợp để đảm bảo an toàn và bảo mật cho các cuộc họp.",
+            "Dữ liệu được kiểm soát trên hạ tầng nội bộ theo chính sách lưu trữ hiện hành."
+          ]
+        },
+        "section2": {
+          "title": "7.2. Tính sẵn sàng của dịch vụ",
+          "paragraphs": [
+            "Đơn vị vận hành nỗ lực duy trì dịch vụ hoạt động ổn định, liên tục.",
+            "Ứng dụng hoạt động 24/7 ngoại trừ thời gian bảo trì định kỳ.",
+            "Mục tiêu mức độ sẵn sàng được duy trì theo tiêu chuẩn vận hành hệ thống nội bộ.",
+            "Khi cần bảo trì hoặc nâng cấp, quản trị viên sẽ thông báo trước khi điều kiện cho phép; trong trường hợp khẩn cấp hệ thống có thể tạm ngưng mà không báo trước.",
+            "Việc gián đoạn tạm thời có thể phát sinh khi cập nhật phiên bản, bảo trì dữ liệu hoặc nâng cấp kiến trúc.",
+            "Việc tạm ngừng dịch vụ để bảo trì không làm phát sinh nghĩa vụ bồi thường."
+          ]
+        },
+        "section3": {
+          "title": "7.3. Hỗ trợ kỹ thuật",
+          "paragraphs": [
+            "Bộ phận CNTT cung cấp hỗ trợ kỹ thuật tuyến đầu cho người dùng ứng dụng.",
+            "Người dùng có thể gửi yêu cầu hỗ trợ qua kênh nội bộ của đơn vị.",
+            "Thời gian phản hồi phụ thuộc vào mức độ ưu tiên và tính phức tạp của sự cố."
+          ]
+        },
+        "section4": {
+          "title": "7.4. Giám sát sử dụng",
+          "paragraphs": [
+            "Quản trị viên có quyền tạm khóa tài khoản vi phạm quy chế sử dụng hoặc quy định an toàn thông tin.",
+            "Việc khóa tài khoản vi phạm không làm phát sinh nghĩa vụ bồi thường."
+          ]
+        },
+        "section5": {
+          "title": "7.5. Mã nguồn mở và giấy phép",
+          "content": "Thành phần nền tảng họp trực tuyến kế thừa từ dự án mã nguồn mở LaSuite Meet (https://github.com/suitenumerique/meet) và tuân thủ các điều khoản giấy phép tương ứng."
+        }
+      }
+    },
+    "article8": {
+      "title": "8. Thay đổi điều khoản sử dụng",
+      "content": "Các điều khoản sử dụng này có thể được cập nhật theo yêu cầu vận hành, pháp lý hoặc kỹ thuật của đơn vị.\nNgười dùng nên theo dõi định kỳ để nắm rõ phiên bản mới nhất."
+    }
+  }
+}

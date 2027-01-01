@@ -1,0 +1,233 @@
+{
+  "account": {
+    "currentlyLoggedAs": "Bạn đang đăng nhập với tài khoản <0>{{user}}</0>",
+    "heading": "Tài khoản",
+    "youAreNotLoggedIn": "Bạn chưa đăng nhập.",
+    "nameLabel": "Tên hiển thị",
+    "authentication": "Xác thực",
+    "nameError": "Tên hiển thị không được để trống"
+  },
+  "preferences": {
+    "title": "Tùy chọn",
+    "idleDisconnectModal": {
+      "label": "Rời cuộc họp khi không có người tham dự",
+      "description": "Tự động rời cuộc họp sau vài phút nếu không có người tham dự nào khác vào phòng"
+    },
+    "autoMuteLargeRoom": {
+      "label": "Tự động tắt micro khi vào họp đông người",
+      "description": "Tự động tắt micro của bạn khi tham gia cuộc họp có nhiều người."
+    },
+    "autoPictureInPicture": {
+      "label": "Tự động mở cửa sổ hình trong hình (PiP)",
+      "description": "Tự động mở cửa sổ thu nhỏ khi bạn chuyển tab hoặc chia sẻ màn hình"
+    }
+  },
+  "audio": {
+    "microphone": {
+      "heading": "Micro",
+      "label": "Chọn thiết bị thu âm",
+      "disabled": "Micro đang tắt"
+    },
+    "noiseReduction": {
+      "label": "Lọc tạp âm giọng nói nâng cao",
+      "heading": "Bộ lọc âm thanh",
+      "ariaLabel": {
+        "enable": "Bật lọc tạp âm",
+        "disable": "Tắt lọc tạp âm"
+      }
+    },
+    "speakers": {
+      "heading": "Loa",
+      "label": "Chọn thiết bị phát âm thanh",
+      "test": "Kiểm tra",
+      "ongoingTest": "Đang phát âm thanh thử…",
+      "safariWarning": "Tính năng chọn loa hiện chưa khả dụng trên Safari do giới hạn của trình duyệt."
+    },
+    "permissionsRequired": "Cần cấp quyền truy cập"
+  },
+  "video": {
+    "camera": {
+      "heading": "Camera",
+      "label": "Chọn thiết bị camera",
+      "disabled": "Camera đang tắt",
+      "previewAriaLabel": {
+        "enabled": "Đang bật xem trước camera",
+        "disabled": "Đang tắt xem trước camera"
+      }
+    },
+    "resolution": {
+      "heading": "Độ phân giải",
+      "publish": {
+        "label": "Chọn độ phân giải phát đi (tối đa)",
+        "items": {
+          "veryHigh": "Rất cao",
+          "high": "Cao (HD)",
+          "medium": "Tiêu chuẩn",
+          "low": "Thấp"
+        }
+      },
+      "subscribe": {
+        "label": "Chọn độ phân giải nhận về (tối đa)",
+        "items": {
+          "high": "Cao (tự động)",
+          "medium": "Tiêu chuẩn",
+          "low": "Thấp"
+        }
+      }
+    },
+    "permissionsRequired": "Cần cấp quyền truy cập"
+  },
+  "transcription": {
+    "heading": "Bản chép lời",
+    "language": {
+      "label": "Ngôn ngữ cuộc họp",
+      "options": {
+        "french": "Tiếng Pháp (fr)",
+        "english": "Tiếng Anh (en)",
+        "dutch": "Tiếng Hà Lan (nl)",
+        "german": "Tiếng Đức (de)",
+        "auto": "Tự động"
+      }
+    }
+  },
+  "notifications": {
+    "heading": "Âm báo thông báo",
+    "label": "âm báo cho",
+    "actions": {
+      "disable": "Tắt",
+      "enable": "Bật"
+    },
+    "items": {
+      "participantJoined": {
+        "label": "Có người tham dự vào phòng"
+      },
+      "handRaised": {
+        "label": "Có người giơ tay"
+      },
+      "messageReceived": {
+        "label": "Có tin nhắn mới"
+      },
+      "participantWaiting": {
+        "label": "Có người đang chờ vào phòng"
+      }
+    }
+  },
+  "shortcuts": {
+    "listLabel": "Phím tắt",
+    "columnAction": "Thao tác",
+    "columnShortcut": "Phím tắt"
+  },
+  "dialog": {
+    "heading": "Cài đặt",
+    "version": "Phiên bản {{version}}"
+  },
+  "language": {
+    "heading": "Ngôn ngữ",
+    "label": "Ngôn ngữ"
+  },
+  "accessibility": {
+    "announceReactions": {
+      "label": "Đọc to biểu cảm"
+    },
+    "font": {
+      "label": "Phông chữ hiển thị",
+      "description": "Tùy chỉnh phông chữ giao diện để dễ đọc hơn.",
+      "options": {
+        "default": "Mặc định",
+        "lexend": "Lexend (dễ đọc hơn)",
+        "atkinson-hyperlegible": "Atkinson Hyperlegible (hỗ trợ thị lực kém)",
+        "opendyslexic": "OpenDyslexic (hỗ trợ chứng khó đọc)"
+      }
+    },
+    "captions": {
+      "heading": "Phụ đề",
+      "textSize": {
+        "label": "Cỡ chữ phụ đề",
+        "options": {
+          "small": "Nhỏ",
+          "medium": "Vừa",
+          "large": "Lớn"
+        }
+      },
+      "fontColor": {
+        "label": "Màu chữ",
+        "options": {
+          "default": "Mặc định",
+          "white": "Trắng",
+          "black": "Đen",
+          "blue": "Xanh dương",
+          "green": "Xanh lá",
+          "red": "Đỏ",
+          "yellow": "Vàng",
+          "cyan": "Xanh lơ",
+          "magenta": "Tím đỏ"
+        }
+      },
+      "backgroundColor": {
+        "label": "Màu nền",
+        "options": {
+          "default": "Mặc định",
+          "white": "Trắng",
+          "black": "Đen",
+          "blue": "Xanh dương",
+          "green": "Xanh lá",
+          "red": "Đỏ",
+          "yellow": "Vàng",
+          "cyan": "Xanh lơ",
+          "magenta": "Tím đỏ"
+        }
+      }
+    }
+  },
+  "tabs": {
+    "account": "Hồ sơ",
+    "audio": "Âm thanh",
+    "video": "Video",
+    "general": "Chung",
+    "notifications": "Thông báo",
+    "accessibility": "Trợ năng",
+    "transcription": "Bản chép lời",
+    "shortcuts": "Phím tắt",
+    "rooms": "Phòng họp",
+    "recording": "Ghi hình"
+  },
+  "roomDefaults": {
+    "heading": "Cài đặt phòng họp mặc định",
+    "description": "Chọn cấu hình áp dụng mặc định cho các phòng họp mới bạn tạo. Bạn vẫn có thể điều chỉnh lại trong cài đặt chủ phòng."
+  },
+  "recording": {
+    "heading": "Chất lượng ghi hình",
+    "locked": "Không thể thay đổi cài đặt này khi đang bắt đầu hoặc đang ghi hình.",
+    "profile": {
+      "label": "Loại nội dung",
+      "options": {
+        "talking_heads": {
+          "label": "Họp trao đổi",
+          "description": "Tối ưu cho người phát biểu qua camera và thỉnh thoảng chia sẻ slide. Dung lượng nhỏ nhất."
+        },
+        "text": {
+          "label": "Trình chiếu và văn bản",
+          "description": "Giữ chữ sắc nét khi chia sẻ slide, tài liệu hoặc mã nguồn."
+        },
+        "mixed": {
+          "label": "Nội dung kết hợp",
+          "description": "Cân bằng giữa camera, chia sẻ màn hình và chuyển động vừa phải."
+        },
+        "full": {
+          "label": "Chất lượng tối đa",
+          "description": "Độ nét và độ mượt cao nhất. Dung lượng tệp lớn nhất."
+        }
+      }
+    },
+    "resolution": {
+      "label": "Độ phân giải",
+      "description": "Độ phân giải cao hơn sẽ tạo tệp lớn hơn.",
+      "options": {
+        "540p": "540p (qHD)",
+        "720p": "720p (HD)",
+        "1080p": "1080p (Full HD)"
+      }
+    },
+    "defaultOption": "Mặc định"
+  }
+}

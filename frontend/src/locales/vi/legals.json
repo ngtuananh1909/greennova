@@ -1,0 +1,37 @@
+{
+  "title": "Thông báo pháp lý",
+  "creator": {
+    "title": "Đơn vị phát hành",
+    "body": "Dịch vụ họp trực tuyến HopRo được vận hành nội bộ cho doanh nghiệp, xây dựng trên nền tảng mã nguồn mở LaSuite Meet:",
+    "contact": {
+      "title": "Thông tin liên hệ",
+      "address": "Khu Kinh tế Dung Quất",
+      "city": "Quảng Ngãi, Việt Nam",
+      "phone": "Bộ phận hỗ trợ kỹ thuật nội bộ",
+      "siret": "Đơn vị: Công ty Cổ phần Lọc hóa dầu Bình Sơn (BSR)",
+      "siren": "Nền tảng: HopRo / GreenNova"
+    }
+  },
+  "director": {
+    "title": "Đơn vị quản lý vận hành",
+    "body": "Ban Công nghệ Thông tin và An toàn Thông tin phụ trách quản trị vận hành hệ thống."
+  },
+  "hosting": {
+    "title": "Hạ tầng lưu trữ",
+    "body": "Hệ thống được triển khai và lưu trữ dữ liệu trên hạ tầng máy chủ nội bộ (on-premises)."
+  },
+  "accessibility": {
+    "title": "Khả năng tiếp cận",
+    "body": "Hệ thống liên tục được hoàn thiện để đảm bảo khả năng tiếp cận thuận tiện cho mọi cán bộ nhân viên.",
+    "more": "Xem thêm thông tin tại: ",
+    "link": "trang khả năng tiếp cận",
+    "status": "Trạng thái tiếp cận: đang hoàn thiện"
+  },
+  "reuse": {
+    "title": "Tái sử dụng nội dung và liên kết",
+    "body1": "Ngoại trừ các tài sản thuộc quyền sở hữu trí tuệ của bên thứ ba, thành phần mã nguồn mở tuân theo ",
+    "license": "giấy phép mở Etalab 2.0",
+    "body2": "Việc sử dụng, trích xuất và phân phối lại thành phần mã nguồn mở phải ghi rõ nguồn và tuân thủ quy định bảo mật thông tin nội bộ.",
+    "body3": "Các hệ thống nội bộ được phép liên kết trực tiếp tới phòng họp theo đúng phân quyền truy cập."
+  }
+}

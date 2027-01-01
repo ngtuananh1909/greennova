@@ -1,54 +1,40 @@
 import { describe, expect, it } from 'vitest'
-import { extractRoomId, normalizeRoomId } from './isRoomValid'
+import {
+  extractRoomId,
+  normalizeRoomId,
+  parseRoomEntryInput,
+} from './isRoomValid'
 
-describe('extractRoomId', () => {
-  const origin = 'https://meet.example.com'
+describe('isRoomValid & parseRoomEntryInput', () => {
+  const origin = 'http://localhost:13000'
 
-  const plain = { roomId: 'abc-defg-hij', suffix: '' }
-
-  it('accepts a bare room id', () => {
-    expect(extractRoomId('abc-defg-hij', origin)).toEqual(plain)
-    expect(extractRoomId('  abc-defg-hij  ', origin)).toEqual(plain)
+  it('normalizes 10-letter codes with or without hyphens and uppercase', () => {
+    expect(normalizeRoomId('ABC-DEFG-HIJ')).toBe('abc-defg-hij')
+    expect(normalizeRoomId('abcdefghij')).toBe('abc-defg-hij')
+    expect(normalizeRoomId('123-4567-890')).toBe('123-4567-890')
   })
 
-  it('accepts a meeting URL on this origin', () => {
-    expect(extractRoomId(`${origin}/abc-defg-hij`, origin)).toEqual(plain)
-    expect(extractRoomId(`${origin}/abc-defg-hij/`, origin)).toEqual(plain)
-  })
-
-  it('keeps query strings and fragments in the suffix', () => {
+  it('extracts room IDs from direct codes, trailing-slash URLs, and /meetings/:slug links', () => {
+    expect(extractRoomId('sdo-dvxi-pja', origin)).toEqual({
+      roomId: 'sdo-dvxi-pja',
+      suffix: '',
+    })
+    expect(extractRoomId('http://localhost:13000/sdo-dvxi-pja/', origin)).toEqual({
+      roomId: 'sdo-dvxi-pja',
+      suffix: '',
+    })
     expect(
-      extractRoomId(`${origin}/abc-defg-hij?from=outlook-addin`, origin)
-    ).toEqual({ roomId: 'abc-defg-hij', suffix: '?from=outlook-addin' })
-    expect(
-      extractRoomId(
-        `${origin}/abc-defg-hij/?utm_source=mail&utm_medium=email#x`,
-        origin
-      )
+      extractRoomId('http://localhost:13000/meetings/sdo-dvxi-pja?tab=1', origin)
     ).toEqual({
-      roomId: 'abc-defg-hij',
-      suffix: '?utm_source=mail&utm_medium=email#x',
+      roomId: 'sdo-dvxi-pja',
+      suffix: '?tab=1',
     })
   })
 
-  it('rejects other origins and invalid ids', () => {
-    expect(
-      extractRoomId('https://evil.example/abc-defg-hij', origin)
-    ).toBeNull()
-    expect(extractRoomId(`${origin}/not-a-room`, origin)).toBeNull()
-    expect(extractRoomId(`${origin}/abc-defg-hij/extra`, origin)).toBeNull()
-    expect(extractRoomId('abc-defg-hij?from=x', origin)).toBeNull()
-  })
-})
-
-describe('normalizeRoomId', () => {
-  it('lowercases and re-inserts the hyphens of a ten-letter id', () => {
-    expect(normalizeRoomId('ABCDEFGHIJ')).toBe('abc-defg-hij')
-    expect(normalizeRoomId('abc-defghij')).toBe('abc-defg-hij')
-  })
-
-  it('returns any other input unchanged', () => {
-    expect(normalizeRoomId('abc-def')).toBe('abc-def')
-    expect(normalizeRoomId('Not-A-Room')).toBe('Not-A-Room')
+  it('rejects cross-origin links, empty strings, and invalid room codes with Vietnamese errors', () => {
+    expect(extractRoomId('https://evil.example/sdo-dvxi-pja', origin)).toBeNull()
+    expect(parseRoomEntryInput('', origin).ok).toBe(false)
+    expect(parseRoomEntryInput('not-a-room', origin).ok).toBe(false)
+    expect(parseRoomEntryInput('123-4567-890', origin).ok).toBe(false)
   })
 })

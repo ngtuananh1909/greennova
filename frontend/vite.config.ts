@@ -125,10 +125,36 @@ export default defineConfig(({ mode }) => {
       port: parseInt(env.VITE_PORT) || 3000,
       host: env.VITE_HOST ?? 'localhost',
       allowedHosts: ['.nip.io'],
-      // In a local dev setup, we proxy the media server ourselves to avoid CORS issues
+      // In a local dev setup, proxy API/WS/LiveKit/media same-origin to preserve cookies & CSRF
       proxy: {
+        ...(env.VITE_API_PROXY_TARGET
+          ? {
+              '/api': {
+                target: env.VITE_API_PROXY_TARGET,
+                changeOrigin: false,
+                secure: false,
+              },
+              '/ws': {
+                target: env.VITE_WS_PROXY_TARGET || env.VITE_API_PROXY_TARGET,
+                changeOrigin: false,
+                secure: false,
+                ws: true,
+              },
+            }
+          : {}),
+        ...(env.VITE_LIVEKIT_PROXY_TARGET
+          ? {
+              '/livekit': {
+                target: env.VITE_LIVEKIT_PROXY_TARGET,
+                changeOrigin: false,
+                secure: false,
+                ws: true,
+                rewrite: (path) => path.replace(/^\/livekit/, ''),
+              },
+            }
+          : {}),
         '/media': {
-          target: 'http://localhost:8083',
+          target: env.VITE_MEDIA_PROXY_TARGET || 'http://localhost:8083',
           changeOrigin: true,
           secure: false,
         },

@@ -1,0 +1,34 @@
+{
+  "accessibility": {
+    "title": "Khả năng tiếp cận",
+    "introduction": "<i>HopRo</i> cam kết xây dựng dịch vụ số dễ tiếp cận cho mọi người dùng theo tiêu chuẩn trợ năng hiện hành.",
+    "declaration": {
+      "title": "Tuyên bố về khả năng tiếp cận",
+      "date": "Cập nhật gần nhất: 04/12/2024."
+    },
+    "scope": "Tuyên bố này áp dụng cho nền tảng họp trực tuyến HopRo.",
+    "complianceStatus": {
+      "title": "Trạng thái tuân thủ",
+      "body": "Hệ thống đang tiếp tục được hoàn thiện để đáp ứng đầy đủ các khuyến nghị về khả năng tiếp cận cho mọi đối tượng người dùng."
+    },
+    "improvement": {
+      "title": "Cải thiện và Liên hệ",
+      "body": "Nếu bạn không thể truy cập nội dung hoặc dịch vụ, vui lòng liên hệ quản trị viên hệ thống để được hỗ trợ phương án thay thế phù hợp.",
+      "contact": {
+        "email": "Email hỗ trợ: support@hopro.local",
+        "address": "Đơn vị vận hành: Ban CNTT BSR"
+      },
+      "response": "Chúng tôi cố gắng phản hồi trong vòng 2 ngày làm việc."
+    },
+    "recourse": {
+      "title": "Kênh phản hồi nâng cao",
+      "introduction": "Nếu bạn đã báo cáo sự cố về khả năng tiếp cận nhưng chưa nhận được phản hồi thỏa đáng, bạn có thể gửi khiếu nại qua các kênh sau:",
+      "options": {
+        "intro": "Bạn có thể:",
+        "option1": "Gửi phản hồi trực tiếp tới quản trị viên hệ thống",
+        "option2": "Liên hệ đầu mối hỗ trợ CNTT tại đơn vị",
+        "option3": "Gửi yêu cầu bằng văn bản tới bộ phận phụ trách </br> Ban Công nghệ Thông tin BSR"
+      }
+    }
+  }
+}

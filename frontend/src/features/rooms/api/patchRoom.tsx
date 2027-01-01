@@ -20,22 +20,36 @@ export const patchRoom = ({ roomId, room }: PatchRoomParams) => {
 export const patchRoomMutationKey = ['patchRoom']
 
 export function usePatchRoom(
-  options?: UseMutationOptions<ApiRoom, ApiError, PatchRoomParams>
+  options?: UseMutationOptions<
+    ApiRoom,
+    ApiError,
+    PatchRoomParams,
+    { previous?: ApiRoom }
+  >
 ) {
-  return useMutation<ApiRoom, ApiError, PatchRoomParams>({
-    mutationKey: patchRoomMutationKey,
-    mutationFn: patchRoom,
-    onMutate: async ({ roomId, room: partialRoom }) => {
-      await queryClient.cancelQueries({ queryKey: [keys.room, roomId] })
-      queryClient.setQueryData<ApiRoom>([keys.room, roomId], (previous) =>
-        previous ? { ...previous, ...partialRoom } : previous
-      )
-    },
-    onSettled: (_data, _error, { roomId }) => {
-      if (queryClient.isMutating({ mutationKey: patchRoomMutationKey }) === 1) {
-        queryClient.invalidateQueries({ queryKey: [keys.room, roomId] })
-      }
-    },
-    ...options,
-  })
+  return useMutation<ApiRoom, ApiError, PatchRoomParams, { previous?: ApiRoom }>(
+    {
+      mutationKey: patchRoomMutationKey,
+      mutationFn: patchRoom,
+      onMutate: async ({ roomId, room: partialRoom }) => {
+        await queryClient.cancelQueries({ queryKey: [keys.room, roomId] })
+        const previous = queryClient.getQueryData<ApiRoom>([keys.room, roomId])
+        queryClient.setQueryData<ApiRoom>([keys.room, roomId], (prev) =>
+          prev ? { ...prev, ...partialRoom } : prev
+        )
+        return { previous }
+      },
+      onError: (_error, { roomId }, context) => {
+        if (context?.previous) {
+          queryClient.setQueryData<ApiRoom>([keys.room, roomId], context.previous)
+        }
+      },
+      onSettled: (_data, _error, { roomId }) => {
+        if (queryClient.isMutating({ mutationKey: patchRoomMutationKey }) === 1) {
+          queryClient.invalidateQueries({ queryKey: [keys.room, roomId] })
+        }
+      },
+      ...options,
+    }
+  )
 }

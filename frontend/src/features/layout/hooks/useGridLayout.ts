@@ -1,22 +1,20 @@
-import { GRID_LAYOUTS, selectGridLayout } from '@livekit/components-core'
 import type {
   GridLayoutDefinition,
   GridLayoutInfo,
 } from '@livekit/components-core'
 import * as React from 'react'
 import { useSize } from '@/features/rooms/livekit/hooks/useResizeObserver'
+import {
+  computeAdaptiveGrid,
+  type AdaptiveGridResult,
+} from '../utils/adaptiveGrid'
 
 /**
- * The `useGridLayout` hook tries to select the best layout to fit all tiles.
- * If the available screen space is not enough, it will reduce the number of maximum visible
- * tiles and select a layout that still works visually within the given limitations.
- * As the order of tiles changes over time, the hook tries to keep visual updates to a minimum
- * while trying to display important tiles such as speaking participants or screen shares.
+ * Computes an adaptive rectangular meeting grid using available stage dimensions,
+ * eliminating empty trailing rows and exposing `cols * 2` CSS sub-columns so
+ * incomplete final rows (such as 3, 5, or 7 participants) are centered with
+ * identical tile widths.
  *
- * @example
- * ```tsx
- * const { layout } = useGridLayout(gridElement, trackCount);
- * ```
  * @public
  */
 export function useGridLayout(
@@ -24,29 +22,54 @@ export function useGridLayout(
   gridElement: React.RefObject<HTMLDivElement>,
   /** Count of tracks that should get laid out */
   trackCount: number,
-  options: {
+  _options: {
     gridLayouts?: GridLayoutDefinition[]
   } = {}
-): { layout: GridLayoutInfo; containerWidth: number; containerHeight: number } {
-  const gridLayouts = options.gridLayouts ?? GRID_LAYOUTS
+): {
+  layout: GridLayoutInfo
+  adaptive: AdaptiveGridResult
+  containerWidth: number
+  containerHeight: number
+} {
   const { width, height } = useSize(gridElement)
-  const layout = selectGridLayout(gridLayouts, trackCount, width, height)
 
-  React.useEffect(() => {
-    if (gridElement.current && layout) {
+  const adaptive = React.useMemo(
+    () => computeAdaptiveGrid(trackCount, width, height),
+    [trackCount, width, height]
+  )
+
+  const layout = React.useMemo<GridLayoutInfo>(
+    () => ({
+      name: `${adaptive.cols}x${adaptive.rows}`,
+      columns: adaptive.cols,
+      rows: adaptive.rows,
+      maxTiles: adaptive.maxTiles,
+      minWidth: 0,
+      minHeight: 0,
+    }),
+    [adaptive.cols, adaptive.rows, adaptive.maxTiles]
+  )
+
+  React.useLayoutEffect(() => {
+    if (gridElement.current) {
       gridElement.current.style.setProperty(
         '--lk-col-count',
-        layout?.columns.toString()
+        adaptive.subColumns.toString()
       )
       gridElement.current.style.setProperty(
         '--lk-row-count',
-        layout?.rows.toString()
+        adaptive.rows.toString()
+      )
+      gridElement.current.style.setProperty(
+        '--hp-logical-cols',
+        adaptive.cols.toString()
       )
     }
-  }, [gridElement, layout])
+  }, [gridElement, adaptive.subColumns, adaptive.rows, adaptive.cols])
 
   return {
     layout,
+    adaptive,
     containerWidth: width,
     containerHeight: height,
   }

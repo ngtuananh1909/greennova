@@ -18,11 +18,8 @@ on:
     branches:
       - main
     paths:
-      - "src/frontend/**"
-      - "src/addons/outlook/**"
-      - "src/addons/thunderbird/**"
-      - "docker/dinum-frontend/**"
-      - "docker/files/**"
+      - "frontend/**"
+      - "infra/docker/files/**"
       - ".dockerignore"
       - ".github/.trivyignore"
       - ".github/workflows/docker-frontend.yml"
@@ -48,28 +45,7 @@ jobs:
     with:
       image_name: lasuite/meet-frontend
       context: .
-      file: ./src/frontend/Dockerfile
-      target: frontend-production
-      docker_user: "1001:127"
-      is_multi_platform: ${{ startsWith(github.ref, 'refs/tags/v') }}
-      should_push: ${{ inputs.publish || false }}
-      trivy_scan: true
-      trivy_ignore_files: ./.github/.trivyignore
-    secrets:
-      DOCKER_HUB_USER: ${{ secrets.DOCKER_HUB_USER }}
-      DOCKER_HUB_PASSWORD: ${{ secrets.DOCKER_HUB_PASSWORD }}
-
-  build-and-push-frontend-dinum:
-    # A pull request from an integration/* branch gets all its images from
-    # the Docker Hub workflow, so that none is missing or stale on staging.
-    if: ${{ inputs.publish || !startsWith(github.head_ref, 'integration/') }}
-    permissions:
-      contents: read
-    uses: suitenumerique/ci/.github/workflows/_docker-publish.yml@79b104fde52a766e4538789e987f5374e2ca7ef8 # v0.0.2
-    with:
-      image_name: lasuite/meet-frontend-dinum
-      context: .
-      file: ./docker/dinum-frontend/Dockerfile
+      file: ./frontend/Dockerfile
       target: frontend-production
       docker_user: "1001:127"
       is_multi_platform: ${{ startsWith(github.ref, 'refs/tags/v') }}

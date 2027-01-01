@@ -18,7 +18,7 @@ on:
     branches:
       - main
     paths:
-      - "src/agents/**"
+      - "services/agents/**"
       - ".github/.trivyignore"
       - ".github/workflows/docker-agents.yml"
       - ".github/workflows/docker-hub.yml"
@@ -42,8 +42,8 @@ jobs:
     uses: suitenumerique/ci/.github/workflows/_docker-publish.yml@79b104fde52a766e4538789e987f5374e2ca7ef8 # v0.0.2
     with:
       image_name: lasuite/meet-agents
-      context: ./src/agents
-      file: ./src/agents/Dockerfile
+      context: ./services/agents
+      file: ./services/agents/Dockerfile
       target: production
       docker_user: "1001:127"
       is_multi_platform: ${{ startsWith(github.ref, 'refs/tags/v') }}

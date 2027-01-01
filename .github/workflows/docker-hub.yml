@@ -45,17 +45,6 @@ jobs:
       DOCKER_HUB_USER: ${{ secrets.DOCKER_HUB_USER }}
       DOCKER_HUB_PASSWORD: ${{ secrets.DOCKER_HUB_PASSWORD }}
 
-  build-and-push-summary:
-    if: ${{ github.event_name != 'pull_request' || startsWith(github.head_ref, 'integration/') }}
-    permissions:
-      contents: read
-    uses: $/.github/workflows/docker-summary.yml
-    with:
-      publish: true
-    secrets:
-      DOCKER_HUB_USER: ${{ secrets.DOCKER_HUB_USER }}
-      DOCKER_HUB_PASSWORD: ${{ secrets.DOCKER_HUB_PASSWORD }}
-
   build-and-push-agents:
     if: ${{ github.event_name != 'pull_request' || startsWith(github.head_ref, 'integration/') }}
     permissions:
@@ -87,7 +76,7 @@ jobs:
       # The maps of the published image are the ones of the chunks browsers load.
       - name: Upload the source maps of the published image
         env:
-          IMAGE: lasuite/meet-frontend-dinum:${{ github.ref_name }}
+          IMAGE: lasuite/meet-frontend:${{ github.ref_name }}
           ASSETS: ${{ runner.temp }}/assets
           HOG_HOST: https://eu.posthog.com
           HOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
@@ -104,7 +93,6 @@ jobs:
     needs:
       - build-and-push-backend
       - build-and-push-frontend
-      - build-and-push-summary
       - build-and-push-agents
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request'

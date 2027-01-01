@@ -44,6 +44,9 @@ venv.bak/
 env.d/development/*
 !env.d/development/*.dist
 env.d/terraform
+infra/env.d/development/*
+!infra/env.d/development/*.dist
+infra/env.d/terraform
 
 # npm
 node_modules
@@ -68,6 +71,7 @@ src/backend/core/templates/mail/
 .pytest_cache
 db.sqlite3
 .mypy_cache
+.ruff_cache
 
 # Site media
 /data/
@@ -80,12 +84,15 @@ db.sqlite3
 
 # Egress output
 docker/livekit/out
+infra/docker/livekit/out
 
 # LiveKit CA configuration
 docker/livekit/rootCA.pem
+infra/docker/livekit/rootCA.pem
 
 # Frontend rollup-plugin-visualizer
 /src/frontend/rollup-plugin-visualizer/*
+/frontend/rollup-plugin-visualizer/*
 
 # NixOS
 .devenv
@@ -98,3 +105,6 @@ docker/livekit/rootCA.pem
 
 # Local MemIR session scratch state
 .memir/
+
+# Local ML benchmark & fine-tune workspace
+ml/

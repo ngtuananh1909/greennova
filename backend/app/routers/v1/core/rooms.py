@@ -105,7 +105,9 @@ def _get_user_role(room: Room, user: User | None) -> str | None:
     return role
 
 
-async def _load_room(db: AsyncSession, room_ref: str) -> Room | None:
+async def _load_room(
+    db: AsyncSession, room_ref: str, *, for_update: bool = False
+) -> Room | None:
     stmt = select(Room).options(
         selectinload(Room.resource)
         .selectinload(Resource.accesses)
@@ -115,11 +117,13 @@ async def _load_room(db: AsyncSession, room_ref: str) -> Room | None:
         stmt = stmt.where(Room.resource_id == UUID(room_ref))
     else:
         stmt = stmt.where(Room.slug == _slugify(room_ref))
+    if for_update:
+        stmt = stmt.with_for_update(of=Room)
     return (await db.execute(stmt)).scalar_one_or_none()
 
 
-async def _require_room(db: AsyncSession, room_ref: str) -> Room:
-    room = await _load_room(db, room_ref)
+async def _require_room(db: AsyncSession, room_ref: str, *, for_update: bool = False) -> Room:
+    room = await _load_room(db, room_ref, for_update=for_update)
     if room is None or room.is_deleted:
         raise HoproAPIException(
             code="NOT_FOUND",
@@ -412,7 +416,7 @@ async def update_room(
     settings: Settings = Depends(get_settings),
 ) -> dict[str, Any]:
     """Update room settings (admin or owner only) and sync metadata to active LiveKit room."""
-    room = await _require_room(db, room_ref)
+    room = await _require_room(db, room_ref, for_update=True)
     role = _get_user_role(room, user)
     if role not in (RoleChoices.OWNER.value, RoleChoices.ADMIN.value):
         raise HoproAPIException(
@@ -850,7 +854,7 @@ async def update_participant(
     db: AsyncSession = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> dict[str, str]:
-    """Update participant permissions, attributes (e.g. lower hand), metadata, or name in LiveKit."""
+    """Update participant permissions, attributes, metadata, or name in LiveKit."""
     room = await _require_room(db, room_ref)
     if _get_user_role(room, user) not in (RoleChoices.OWNER.value, RoleChoices.ADMIN.value):
         raise HoproAPIException(
@@ -967,17 +971,21 @@ async def remove_participant(
             status_code=status.HTTP_403_FORBIDDEN,
         )
 
-    await AsyncLobbyService(redis, settings).clear_participant(
-        room.id, str(payload.participant_identity)
-    )
+    lobby = AsyncLobbyService(redis, settings)
     try:
         await remove_livekit_participant(
             str(room.id),
             str(payload.participant_identity),
             settings=settings,
         )
+    except LiveKitParticipantNotFoundError as exc:
+        # Clean up stale lobby state even if the participant already disconnected
+        await lobby.clear_participant(room.id, str(payload.participant_identity))
+        raise _map_livekit_error(exc) from exc
     except LiveKitServiceError as exc:
         raise _map_livekit_error(exc) from exc
+
+    await lobby.clear_participant(room.id, str(payload.participant_identity))
 
     return {"status": "success"}
 

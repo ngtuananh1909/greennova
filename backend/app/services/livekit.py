@@ -499,7 +499,7 @@ async def mute_livekit_participant_track(
     *,
     settings: Settings | None = None,
 ) -> None:
-    """Mute a participant's active microphone audio publication (never unmute or mute screen audio)."""
+    """Mute a participant's active mic audio track (never unmute or mute screen audio)."""
     async with _livekit_client(settings) as lk:
         try:
             participant = await lk.room.get_participant(

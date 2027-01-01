@@ -10,16 +10,14 @@ export const useLowerHandParticipant = () => {
       throw new Error('Room id is not available')
     }
 
-    const newAttributes = {
-      ...participant.attributes,
-      handRaisedAt: '',
-    }
-
+    // Send only handRaisedAt: '' so LiveKit preserves all unrelated participant attributes
     return await fetchApi(`rooms/${data.id}/update-participant/`, {
       method: 'POST',
       body: JSON.stringify({
         participant_identity: participant.identity,
-        attributes: newAttributes,
+        attributes: {
+          handRaisedAt: '',
+        },
       }),
     })
   }

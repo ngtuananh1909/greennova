@@ -18,7 +18,7 @@ export const HandToggle = ({
   const { t } = useTranslation('rooms', { keyPrefix: 'controls.hand' })
 
   const room = useRoomContext()
-  const { isHandRaised, toggleRaisedHand } = useRaisedHand({
+  const { isHandRaised, isPending, error, toggleRaisedHand } = useRaisedHand({
     participant: room.localParticipant,
   })
 
@@ -41,16 +41,39 @@ export const HandToggle = ({
         square
         variant={variant}
         aria-label={t(tooltipLabel)}
-        tooltip={t(tooltipLabel)}
+        tooltip={error || t(tooltipLabel)}
         isSelected={isHandRaised}
+        isDisabled={isPending || props.isDisabled}
         onPress={(e) => {
-          toggleRaisedHand()
+          void toggleRaisedHand()
           onPress?.(e)
         }}
         data-attr={`controls-hand-${tooltipLabel}`}
       >
         <RiHand />
       </ToggleButton>
+      {error && (
+        <div
+          role="alert"
+          style={{
+            position: 'absolute',
+            bottom: 'calc(100% + 8px)',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            whiteSpace: 'nowrap',
+            padding: '6px 10px',
+            borderRadius: '8px',
+            background: '#a51e2f',
+            color: '#fff',
+            fontSize: '0.78rem',
+            fontWeight: 600,
+            zIndex: 50,
+            boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
+          }}
+        >
+          {error}
+        </div>
+      )}
     </div>
   )
 }

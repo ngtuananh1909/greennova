@@ -39,6 +39,7 @@ from app.schemas.core import (
     ParticipantEntryDecisionIn,
     ParticipantRoleIn,
     RaiseHandIn,
+    RemoveParticipantIn,
     RenameParticipantIn,
     RequestEntryIn,
     ResourceAccessOut,
@@ -52,9 +53,19 @@ from app.schemas.core import (
     UserOut,
 )
 from app.services.livekit import (
+    LiveKitParticipantNotFoundError,
+    LiveKitServiceError,
+    LiveKitTrackNotFoundError,
     delete_livekit_room,
+    extract_livekit_auth_token,
     generate_livekit_config,
+    lower_all_livekit_hands,
+    mute_livekit_participant_track,
+    remove_livekit_participant,
     send_livekit_room_data,
+    sync_livekit_room_metadata,
+    toggle_livekit_hand,
+    update_livekit_participant,
     verify_livekit_bearer_token,
     verify_livekit_webhook,
 )
@@ -158,13 +169,13 @@ def _serialize_room(
 
 def _require_livekit_room_token(request: Request, room: Room, settings: Settings) -> Any:
     auth_header = request.headers.get("Authorization", "")
-    if not auth_header.lower().startswith("bearer "):
+    token = extract_livekit_auth_token(auth_header)
+    if not token:
         raise HoproAPIException(
             code="UNAUTHENTICATED",
             message="LiveKit room token required.",
             status_code=status.HTTP_401_UNAUTHORIZED,
         )
-    token = auth_header[7:].strip()
     try:
         claims = verify_livekit_bearer_token(token, settings)
     except Exception as exc:
@@ -395,11 +406,12 @@ async def retrieve_room(
 async def update_room(
     room_ref: str,
     payload: RoomUpdateIn,
+    response: Response,
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> dict[str, Any]:
-    """Update room settings (admin or owner only)."""
+    """Update room settings (admin or owner only) and sync metadata to active LiveKit room."""
     room = await _require_room(db, room_ref)
     role = _get_user_role(room, user)
     if role not in (RoleChoices.OWNER.value, RoleChoices.ADMIN.value):
@@ -420,8 +432,16 @@ async def update_room(
                 message="Encryption is not enabled on this server.",
                 status_code=status.HTTP_400_BAD_REQUEST,
             )
-    if "configuration" in updates and hasattr(updates["configuration"], "model_dump"):
-        updates["configuration"] = updates["configuration"].model_dump(exclude_none=True)
+    if "configuration" in updates:
+        incoming_cfg = (
+            updates["configuration"].model_dump(exclude_none=True)
+            if hasattr(updates["configuration"], "model_dump")
+            else (updates["configuration"] or {})
+        )
+        # Merge configuration keys to avoid concurrent partial updates wiping unrelated settings
+        merged_cfg = dict(room.configuration or {})
+        merged_cfg.update(incoming_cfg)
+        updates["configuration"] = merged_cfg
     if "name" in updates and updates["name"]:
         room.slug = _slugify(updates["name"])
 
@@ -430,7 +450,24 @@ async def update_room(
 
     await db.commit()
     refreshed = await _require_room(db, str(room.id))
-    return _serialize_room(refreshed, user, settings, role=role)
+
+    realtime_sync: str | None = None
+    if "access_level" in updates or "configuration" in updates:
+        try:
+            realtime_sync = await sync_livekit_room_metadata(
+                str(refreshed.id),
+                access_level=refreshed.access_level,
+                configuration=refreshed.configuration or {},
+                settings=settings,
+            )
+        except LiveKitServiceError:
+            realtime_sync = "failed"
+        response.headers["X-Realtime-Sync"] = realtime_sync
+
+    serialized = _serialize_room(refreshed, user, settings, role=role)
+    if realtime_sync is not None:
+        serialized["realtime_sync"] = realtime_sync
+    return serialized
 
 
 @router.delete(
@@ -785,6 +822,26 @@ async def update_participant_role(
     return {"status": "success", "role": payload.role}
 
 
+def _map_livekit_error(exc: LiveKitServiceError) -> HoproAPIException:
+    if isinstance(exc, LiveKitParticipantNotFoundError):
+        return HoproAPIException(
+            code="PARTICIPANT_NOT_FOUND",
+            message="Participant is not connected to this room.",
+            status_code=status.HTTP_404_NOT_FOUND,
+        )
+    if isinstance(exc, LiveKitTrackNotFoundError):
+        return HoproAPIException(
+            code="TRACK_NOT_FOUND",
+            message=str(exc),
+            status_code=status.HTTP_404_NOT_FOUND,
+        )
+    return HoproAPIException(
+        code="LIVEKIT_UNAVAILABLE",
+        message="LiveKit realtime service is temporarily unavailable.",
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+    )
+
+
 @router.post("/{room_ref}/update-participant/", dependencies=[Depends(verify_csrf)])
 async def update_participant(
     room_ref: str,
@@ -793,7 +850,7 @@ async def update_participant(
     db: AsyncSession = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> dict[str, str]:
-    """Update participant permissions/metadata/name."""
+    """Update participant permissions, attributes (e.g. lower hand), metadata, or name in LiveKit."""
     room = await _require_room(db, room_ref)
     if _get_user_role(room, user) not in (RoleChoices.OWNER.value, RoleChoices.ADMIN.value):
         raise HoproAPIException(
@@ -801,6 +858,7 @@ async def update_participant(
             message="You must have privileges on room to perform this action.",
             status_code=status.HTTP_403_FORBIDDEN,
         )
+    perm_dict: dict[str, Any] | None = None
     if payload.permission is not None:
         forbidden = [
             f
@@ -813,19 +871,60 @@ async def update_participant(
                 message=f"Forbidden participant permissions: {', '.join(forbidden)}.",
                 status_code=status.HTTP_403_FORBIDDEN,
             )
+        perm_dict = payload.permission.model_dump(exclude_unset=True)
+
+    try:
+        await update_livekit_participant(
+            str(room.id),
+            str(payload.participant_identity),
+            metadata=payload.metadata,
+            attributes=payload.attributes,
+            permission=perm_dict,
+            name=payload.name,
+            settings=settings,
+        )
+    except LiveKitServiceError as exc:
+        raise _map_livekit_error(exc) from exc
+
     return {"status": "success"}
+
+
+@router.post("/{room_ref}/lower-all-hands/", dependencies=[Depends(verify_csrf)])
+async def lower_all_hands(
+    room_ref: str,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> dict[str, Any]:
+    """Lower all currently raised hands in an active LiveKit room (moderators only)."""
+    room = await _require_room(db, room_ref)
+    if _get_user_role(room, user) not in (RoleChoices.OWNER.value, RoleChoices.ADMIN.value):
+        raise HoproAPIException(
+            code="FORBIDDEN",
+            message="You must have privileges on room to perform this action.",
+            status_code=status.HTTP_403_FORBIDDEN,
+        )
+    try:
+        result = await lower_all_livekit_hands(str(room.id), settings=settings)
+    except LiveKitServiceError as exc:
+        raise _map_livekit_error(exc) from exc
+
+    return {
+        "status": "partial" if result["failed"] else "success",
+        **result,
+    }
 
 
 @router.post("/{room_ref}/mute-participant/", dependencies=[Depends(verify_csrf)])
 async def mute_participant(
     room_ref: str,
-    _payload: MuteParticipantIn,
+    payload: MuteParticipantIn,
     request: Request,
     user: User | None = Depends(get_optional_user),
     db: AsyncSession = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> dict[str, str]:
-    """Mute a participant track via LiveKit RoomService."""
+    """Mute a participant microphone track via LiveKit RoomService."""
     room = await _require_room(db, room_ref)
     role = _get_user_role(room, user)
     if role not in (RoleChoices.OWNER.value, RoleChoices.ADMIN.value):
@@ -836,17 +935,30 @@ async def mute_participant(
                 status_code=status.HTTP_403_FORBIDDEN,
             )
         _require_livekit_room_token(request, room, settings)
+
+    try:
+        await mute_livekit_participant_track(
+            str(room.id),
+            str(payload.participant_identity),
+            payload.track_sid,
+            settings=settings,
+        )
+    except LiveKitServiceError as exc:
+        raise _map_livekit_error(exc) from exc
+
     return {"status": "success"}
 
 
 @router.post("/{room_ref}/remove-participant/", dependencies=[Depends(verify_csrf)])
 async def remove_participant(
     room_ref: str,
-    _payload: UpdateParticipantIn | dict[str, Any],
+    payload: RemoveParticipantIn,
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
+    redis: Redis = Depends(get_redis),
+    settings: Settings = Depends(get_settings),
 ) -> dict[str, str]:
-    """Remove a participant from the room."""
+    """Remove a participant from the active LiveKit room."""
     room = await _require_room(db, room_ref)
     if _get_user_role(room, user) not in (RoleChoices.OWNER.value, RoleChoices.ADMIN.value):
         raise HoproAPIException(
@@ -854,21 +966,52 @@ async def remove_participant(
             message="You must have privileges on room to perform this action.",
             status_code=status.HTTP_403_FORBIDDEN,
         )
+
+    await AsyncLobbyService(redis, settings).clear_participant(
+        room.id, str(payload.participant_identity)
+    )
+    try:
+        await remove_livekit_participant(
+            str(room.id),
+            str(payload.participant_identity),
+            settings=settings,
+        )
+    except LiveKitServiceError as exc:
+        raise _map_livekit_error(exc) from exc
+
     return {"status": "success"}
 
 
 @router.post("/{room_ref}/toggle-hand/")
 async def toggle_hand(
     room_ref: str,
-    _payload: RaiseHandIn,
+    payload: RaiseHandIn,
     request: Request,
     db: AsyncSession = Depends(get_db),
     settings: Settings = Depends(get_settings),
-) -> dict[str, str]:
+) -> dict[str, Any]:
     """Raise or lower current participant's hand (authenticated by LiveKit room token)."""
     room = await _require_room(db, room_ref)
-    _require_livekit_room_token(request, room, settings)
-    return {"status": "success"}
+    claims = _require_livekit_room_token(request, room, settings)
+    identity = str(getattr(claims, "identity", "") or "")
+    if not identity:
+        raise HoproAPIException(
+            code="UNAUTHENTICATED",
+            message="LiveKit token is missing participant identity.",
+            status_code=status.HTTP_401_UNAUTHORIZED,
+        )
+
+    try:
+        res = await toggle_livekit_hand(
+            str(room.id),
+            identity,
+            raised=payload.raised,
+            settings=settings,
+        )
+    except LiveKitServiceError as exc:
+        raise _map_livekit_error(exc) from exc
+
+    return {"status": "success", **res}
 
 
 @router.post("/{room_ref}/toggle-subtitle/")
@@ -894,7 +1037,7 @@ async def toggle_subtitle(
 @router.post("/{room_ref}/rename/")
 async def rename_participant(
     room_ref: str,
-    _payload: RenameParticipantIn,
+    payload: RenameParticipantIn,
     request: Request,
     user: User | None = Depends(get_optional_user),
     db: AsyncSession = Depends(get_db),
@@ -908,5 +1051,23 @@ async def rename_participant(
             message="Authenticated participants cannot edit their display name.",
             status_code=status.HTTP_403_FORBIDDEN,
         )
-    _require_livekit_room_token(request, room, settings)
+    claims = _require_livekit_room_token(request, room, settings)
+    identity = str(getattr(claims, "identity", "") or "")
+    if not identity:
+        raise HoproAPIException(
+            code="UNAUTHENTICATED",
+            message="LiveKit token is missing participant identity.",
+            status_code=status.HTTP_401_UNAUTHORIZED,
+        )
+
+    try:
+        await update_livekit_participant(
+            str(room.id),
+            identity,
+            name=payload.name,
+            settings=settings,
+        )
+    except LiveKitServiceError as exc:
+        raise _map_livekit_error(exc) from exc
+
     return {"status": "success"}

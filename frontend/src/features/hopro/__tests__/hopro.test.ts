@@ -1,10 +1,12 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import hoproCss from '../../../styles/hopro.css?raw'
-import fontsCss from '../../../styles/fonts.css?raw'
 import { unwrapPaginated } from '../api/client'
 import { buildTranscriptWsUrl } from '../api/useLiveTranscriptWS'
 import { MOCK_MEETINGS, MOCK_PENDING_WORDS, MOCK_VOICE_PROFILE } from '../api/mocks'
 import { getHomeRouteForRole, hoproStore, setHoproFontScale } from '../stores/hoproStore'
+
+const hoproCss = readFileSync(new URL('../../../styles/hopro.css', import.meta.url), 'utf8')
+const fontsCss = readFileSync(new URL('../../../styles/fonts.css', import.meta.url), 'utf8')
 
 describe('HopRo Design System Guardrails', () => {
   it('contains zero #4e61f6 or external Google Fonts CDN URLs in HopRo stylesheets', () => {

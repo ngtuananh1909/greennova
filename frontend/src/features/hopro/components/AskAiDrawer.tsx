@@ -221,14 +221,20 @@ export function AskAiDrawer({
   return (
     <div
       className="hp-drawer-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="ask-ai-drawer-title"
+      role="presentation"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose()
+      }}
     >
-      <aside className="hp-drawer">
+      <aside
+        className="hp-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ask-ai-drawer-title"
+      >
         <header className="hp-drawer-header">
           <div>
             <h2 id="ask-ai-drawer-title" style={{ margin: 0 }}>

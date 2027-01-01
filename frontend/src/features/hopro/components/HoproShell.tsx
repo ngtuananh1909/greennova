@@ -307,6 +307,7 @@ export function HoproShell({
               ref={userMenuRef}
               className="hp-user-menu"
               role="menu"
+              tabIndex={-1}
               aria-label="Menu tài khoản"
               onKeyDown={handleUserMenuKeyDown}
             >

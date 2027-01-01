@@ -24,8 +24,12 @@ function MeetingsDashboardContent() {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | MeetingStatus>('all')
   const [cancelTarget, setCancelTarget] = useState<MeetingSummary | null>(null)
+  const [cancelledIds, setCancelledIds] = useState<string[]>([])
 
-  const filtered = meetings.filter((m) => {
+  const effectiveMeetings = meetings.map((m) =>
+    cancelledIds.includes(m.id) ? { ...m, status: 'cancelled' as MeetingStatus } : m
+  )
+  const filtered = effectiveMeetings.filter((m) => {
     const matchStatus = statusFilter === 'all' || m.status === statusFilter
     const matchSearch = m.title.toLowerCase().includes(search.toLowerCase())
     return matchStatus && matchSearch
@@ -130,8 +134,8 @@ function MeetingsDashboardContent() {
               <button
                 type="button"
                 onClick={() => {
-                  setMeetings((prev) =>
-                    prev.map((m) => (m.id === cancelTarget.id ? { ...m, status: 'cancelled' } : m))
+                  setCancelledIds((prev) =>
+                    prev.includes(cancelTarget.id) ? prev : [...prev, cancelTarget.id]
                   )
                   setCancelTarget(null)
                 }}

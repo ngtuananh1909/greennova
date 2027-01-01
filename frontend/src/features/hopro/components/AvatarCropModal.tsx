@@ -194,9 +194,7 @@ export function AvatarCropModal({
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Đổi ảnh đại diện"
+      role="presentation"
       style={{
         position: 'fixed',
         inset: 0,
@@ -209,8 +207,14 @@ export function AvatarCropModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose()
+      }}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Đổi ảnh đại diện"
         style={{
           width: '100%',
           maxWidth: '400px',

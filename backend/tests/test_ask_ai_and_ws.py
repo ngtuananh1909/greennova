@@ -7,8 +7,8 @@ from fastapi.testclient import TestClient
 from starlette.routing import WebSocketRoute
 
 from app.ai.mock_adapters import MockAskAIAdapter
-from app.main import create_app
 from app.routers.v1.hopro.ask_ai import format_sse_data
+from app.routers.ws import router as ws_router
 from app.routers.ws.live_transcript import WS_CLOSE_UNAUTHORIZED
 
 
@@ -54,8 +54,7 @@ def test_mock_ask_ai_streams_grounded_citations() -> None:
 
 
 def test_ws_route_registered_and_rejects_unauthenticated(client: TestClient) -> None:
-    app = create_app()
-    ws_paths = {r.path for r in app.routes if isinstance(r, WebSocketRoute)}
+    ws_paths = {r.path for r in ws_router.routes if isinstance(r, WebSocketRoute)}
     assert "/ws/hopro/meetings/{meeting_id}/live/" in ws_paths
 
     # Unauthenticated WS connection must close with 4403

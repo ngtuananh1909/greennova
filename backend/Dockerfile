@@ -9,7 +9,8 @@ RUN apt-get update && \
       ca-certificates \
       libpq5 \
       libmagic1 && \
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/* && \
+    python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
 
 FROM base AS builder
 

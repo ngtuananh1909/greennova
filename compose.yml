@@ -1,14 +1,13 @@
-
 services:
   postgresql:
     image: postgres:16
     env_file:
-      - env.d/development/postgresql
+      - infra/env.d/development/postgresql
     ports:
       - "127.0.0.1:15432:5432"
 
   redis:
-    image: redis:5
+    image: redis:7-alpine
     ports:
       - "127.0.0.1:6379:6379"
 
@@ -22,20 +21,20 @@ services:
     image: dxflrs/garage:v2.4.1
     command: /garage server --single-node --default-bucket
     env_file:
-      - env.d/development/garage
+      - infra/env.d/development/garage
     environment:
       - GARAGE_DEFAULT_ACCESS_KEY=meet-access-key
       - GARAGE_DEFAULT_SECRET_KEY=meet-secret-access-key
       - GARAGE_DEFAULT_BUCKET=meet-media-storage
     ports:
-      - '127.0.0.1:9000:9000'
+      - "127.0.0.1:9000:9000"
     healthcheck:
-      test: [ "CMD", "/garage", "health" ]
+      test: ["CMD", "/garage", "health"]
       interval: 1s
       timeout: 20s
       retries: 300
     volumes:
-      - ./docker/files/etc/garage/garage.toml:/etc/garage.toml:ro
+      - ./infra/docker/files/etc/garage/garage.toml:/etc/garage.toml:ro
       - ./data/media:/var/lib/garage
 
   # Garage denies cross-origin requests by default: allow the frontend to upload files
@@ -56,93 +55,87 @@ services:
       - --bucket=meet-media-storage
       - '--cors-configuration={"CORSRules": [{"AllowedOrigins": ["http://localhost:3000"], "AllowedMethods": ["GET", "HEAD", "PUT"], "AllowedHeaders": ["*"], "ExposeHeaders": ["ETag"]}]}'
 
-  app-dev:
+  backend:
     build:
-      context: .
-      target: backend-development
-      args:
-        DOCKER_USER: ${DOCKER_USER:-1000}
-    user: ${DOCKER_USER:-1000}
-    image: meet:backend-development
-    environment:
-      - PYLINTHOME=/app/.pylint.d
-      - DJANGO_CONFIGURATION=Development
+      context: ./backend
+      dockerfile: Dockerfile
+    image: greennova:backend-dev
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
     env_file:
-      - env.d/development/common
-      - env.d/development/postgresql
+      - infra/env.d/development/common
+      - infra/env.d/development/postgresql
     ports:
       - "127.0.0.1:8071:8000"
     volumes:
-      - ./src/backend:/app
+      - ./backend:/app
       - ./data/static:/data/static
       - /app/.venv
     depends_on:
-        - postgresql
-        - mailcatcher
-        - redis
-        - garage-cors
+      - postgresql
+      - mailcatcher
+      - redis
+      - garage-cors
     extra_hosts:
       - "127.0.0.1.nip.io:host-gateway"
     networks:
       - resource-server
       - default
 
-  celery-dev:
-    user: ${DOCKER_USER:-1000}
-    image: meet:backend-development
-    command: ["celery", "-A", "meet.celery_app", "worker", "-l", "DEBUG", "--pool=solo"]
-    environment:
-      - DJANGO_CONFIGURATION=Development
+  celery-worker:
+    image: greennova:backend-dev
+    command:
+      [
+        "celery",
+        "-A",
+        "app.workers.celery_app:celery_app",
+        "worker",
+        "-l",
+        "INFO",
+        "-Q",
+        "backend,post_meeting,retention,summary",
+      ]
     env_file:
-      - env.d/development/common
-      - env.d/development/postgresql
+      - infra/env.d/development/common
+      - infra/env.d/development/postgresql
     volumes:
-      - ./src/backend:/app
-      - ./data/static:/data/static
+      - ./backend:/app
       - /app/.venv
     depends_on:
-      - app-dev
-
-  app:
-    build:
-      context: .
-      target: backend-production
-      args:
-        DOCKER_USER: ${DOCKER_USER:-1000}
-    user: ${DOCKER_USER:-1000}
-    image: meet:backend-production
-    environment:
-      - DJANGO_CONFIGURATION=Demo
-    env_file:
-      - env.d/development/common
-      - env.d/development/postgresql
-    depends_on:
-      - postgresql
+      - backend
       - redis
-      - livekit
-      - garage
+      - postgresql
 
-  celery:
-    user: ${DOCKER_USER:-1000}
-    image: meet:backend-production
-    command: ["celery", "-A", "meet.celery_app", "worker", "-l", "INFO", "--pool=solo"]
-    environment:
-      - DJANGO_CONFIGURATION=Demo
+  celery-beat:
+    image: greennova:backend-dev
+    command:
+      [
+        "celery",
+        "-A",
+        "app.workers.celery_app:celery_app",
+        "beat",
+        "-l",
+        "INFO",
+      ]
     env_file:
-      - env.d/development/common
-      - env.d/development/postgresql
+      - infra/env.d/development/common
+      - infra/env.d/development/postgresql
+    volumes:
+      - ./backend:/app
+      - /app/.venv
     depends_on:
-      - app
+      - backend
+      - redis
+      - postgresql
 
   nginx:
     image: nginx:1.25
     ports:
       - "127.0.0.1:8083:8083"
     volumes:
-      - ./docker/files/etc/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./infra/docker/files/etc/nginx/conf.d:/etc/nginx/conf.d:ro
     depends_on:
       - keycloak
-      - app-dev
+      - backend
     networks:
       - resource-server
       - default
@@ -151,13 +144,13 @@ services:
     user: "${DOCKER_USER:-1000}"
     build:
       context: .
-      dockerfile: ./src/frontend/Dockerfile
+      dockerfile: ./frontend/Dockerfile
       target: frontend-production
       args:
         VITE_API_BASE_URL: ""
         VITE_MEDIA_BASE_URL: "http://localhost:8083"
         VITE_APP_TITLE: "HopRo · BSR"
-    image: meet:frontend-development
+    image: greennova:frontend-dev
     ports:
       - "127.0.0.1:3000:8080"
 
@@ -165,34 +158,17 @@ services:
     image: jwilder/dockerize
     platform: linux/x86_64
 
-  crowdin:
-    image: crowdin/cli:4.0.0
-    volumes:
-      - ".:/app"
-    env_file:
-      - env.d/development/crowdin
-    user: "${DOCKER_USER:-1000}"
-    working_dir: /app
-
-  node:
-    image: node:22.23.4-alpine
-    user: "${DOCKER_USER:-1000}"
-    environment:
-      HOME: /tmp
-    volumes:
-      - ".:/app"
-
   kc_postgresql:
     image: postgres:14.3
     ports:
       - "127.0.0.1:5433:5432"
     env_file:
-      - env.d/development/kc_postgresql
+      - infra/env.d/development/kc_postgresql
 
   keycloak:
     image: quay.io/keycloak/keycloak:20.0.1
     volumes:
-      - ./docker/auth/realm.json:/opt/keycloak/data/import/realm.json
+      - ./infra/docker/auth/realm.json:/opt/keycloak/data/import/realm.json
     command:
       - start-dev
       - --features=preview
@@ -211,7 +187,7 @@ services:
       KC_DB_PASSWORD: pass
       KC_DB_USERNAME: meet
       KC_DB_SCHEMA: public
-      PROXY_ADDRESS_FORWARDING: 'true'
+      PROXY_ADDRESS_FORWARDING: "true"
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
@@ -227,7 +203,7 @@ services:
       - "127.0.0.1:3478:3478/udp"
       - "127.0.0.1:30000-30100:30000-30100/udp"
     volumes:
-      - ./docker/livekit/config/livekit-server.yaml:/config.yaml
+      - ./infra/docker/livekit/config/livekit-server.yaml:/config.yaml
     depends_on:
       - redis
       - livekit-egress
@@ -237,21 +213,21 @@ services:
     environment:
       EGRESS_CONFIG_FILE: ./livekit-egress.yaml
     volumes:
-      - ./docker/livekit/config/livekit-egress.yaml:/livekit-egress.yaml
-      - ./docker/livekit/out:/out
+      - ./infra/docker/livekit/config/livekit-egress.yaml:/livekit-egress.yaml
+      - ./infra/docker/livekit/out:/out
     depends_on:
       - redis
 
   metadata-collector-dev:
     build:
-      context: ./src/agents
+      context: ./services/agents
       target: development
     user: ${DOCKER_USER:-1000}
     command: ["python", "metadata_collector.py", "dev"]
     env_file:
-      - env.d/development/metadata_collector
+      - infra/env.d/development/metadata_collector
     volumes:
-      - ./src/agents:/app
+      - ./services/agents:/app
       - /app/.venv
     depends_on:
       - livekit
@@ -259,78 +235,19 @@ services:
     develop:
       watch:
         - action: rebuild
-          path: ./src/agents
+          path: ./services/agents
 
   multi-user-transcriber-dev:
     build:
-      context: ./src/agents
+      context: ./services/agents
       target: development
     user: ${DOCKER_USER:-1000}
     command: ["python", "multi_user_transcriber.py", "dev"]
     env_file:
-      - env.d/development/multi_user_transcriber
+      - infra/env.d/development/multi_user_transcriber
     volumes:
-      - ./src/agents:/app
+      - ./services/agents:/app
       - /app/.venv
-
-  app-summary-dev:
-    build:
-      context: src/summary
-      target: development
-      args:
-        DOCKER_USER: ${DOCKER_USER:-1000}
-    user: ${DOCKER_USER:-1000}
-    env_file:
-      - env.d/development/summary
-    ports:
-      - "127.0.0.1:8001:8000"
-    volumes:
-      - ./src/summary/summary:/app/summary
-      - ./src/summary/tests:/app/tests
-      - ./src/summary/pyproject.toml:/app/pyproject.toml:ro
-      - ./src/summary/uv.lock:/app/uv.lock:ro
-    depends_on:
-        - redis
-
-  celery-summary-transcribe:
-    container_name: celery-summary-transcribe
-    build:
-      context: ./src/summary
-      dockerfile: Dockerfile
-      target: production
-    command: celery -A summary.core.celery_worker worker --pool=solo --loglevel=debug -Q transcribe-queue-v2
-    env_file:
-      - env.d/development/summary
-    volumes:
-      - ./src/summary/summary:/app/summary
-    depends_on:
-      - redis
-      - app-summary-dev
-      - garage
-    develop:
-      watch:
-        - action: rebuild
-          path: ./src/summary
-
-  celery-summary-summarize:
-    container_name: celery-summary-summarize
-    build:
-      context: ./src/summary
-      dockerfile: Dockerfile
-      target: production
-    command: celery -A summary.core.celery_worker worker --pool=solo --loglevel=debug -Q summarize-queue-v2
-    env_file:
-      - env.d/development/summary
-    volumes:
-      - ./src/summary/summary:/app/summary
-    depends_on:
-      - redis
-      - app-summary-dev
-      - garage
-    develop:
-      watch:
-        - action: rebuild
-          path: ./src/summary
 
 networks:
   default:

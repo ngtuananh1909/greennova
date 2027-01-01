@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "code": "1.01",
+    "round": 1,
+    "text": "Cuối tháng này mình nghỉ hai bữa.",
+    "targets": [
+      {"word": "cuối", "group_id": 1},
+      {"word": "nghỉ", "group_id": 9}
+    ]
+  },
+  {
+    "id": 2,
+    "code": "1.02",
+    "round": 1,
+    "text": "Chiều nay đoàn mới về tới.",
+    "targets": [
+      {"word": "chiều", "group_id": 2},
+      {"word": "về", "group_id": 12}
+    ]
+  },
+  {
+    "id": 3,
+    "code": "1.03",
+    "round": 1,
+    "text": "Điều đó khó khăn lắm.",
+    "targets": [
+      {"word": "điều", "group_id": 2},
+      {"word": "lắm", "group_id": 13}
+    ]
+  },
+  {
+    "id": 4,
+    "code": "1.04",
+    "round": 1,
+    "text": "Ở đây ai muốn hỏi thêm?",
+    "targets": [
+      {"word": "đây", "group_id": 3},
+      {"word": "muốn", "group_id": 10}
+    ]
+  },
+  {
+    "id": 5,
+    "code": "1.05",
+    "round": 1,
+    "text": "Đọc rồi mới biết.",
+    "targets": [
+      {"word": "đọc", "group_id": 4},
+      {"word": "biết", "group_id": 11}
+    ]
+  },
+  {
+    "id": 6,
+    "code": "1.06",
+    "round": 1,
+    "text": "Tập hồ sơ này coi cho kỹ.",
+    "targets": [
+      {"word": "tập", "group_id": 5},
+      {"word": "kỹ", "group_id": 9}
+    ]
+  },
+  {
+    "id": 7,
+    "code": "1.07",
+    "round": 1,
+    "text": "Lên tầng hai với tôi.",
+    "targets": [
+      {"word": "tầng", "group_id": 5},
+      {"word": "với", "group_id": 12}
+    ]
+  },
+  {
+    "id": 8,
+    "code": "1.08",
+    "round": 1,
+    "text": "Giải pháp này sắp xong rồi.",
+    "targets": [
+      {"word": "pháp", "group_id": 6},
+      {"word": "sắp", "group_id": 13}
+    ]
+  },
+  {
+    "id": 9,
+    "code": "1.09",
+    "round": 1,
+    "text": "Nhà ăn luôn có canh mướp.",
+    "targets": [
+      {"word": "luôn", "group_id": 10},
+      {"word": "mướp", "group_id": 8}
+    ]
+  },
+  {
+    "id": 10,
+    "code": "1.10",
+    "round": 1,
+    "text": "Nhuộm xong còn ướt.",
+    "targets": [
+      {"word": "nhuộm", "group_id": 8},
+      {"word": "ướt", "group_id": 11}
+    ]
+  },
+  {
+    "id": 11,
+    "code": "1.11",
+    "round": 1,
+    "text": "Máy nguội rồi thì nhắc tôi.",
+    "targets": [
+      {"word": "nguội", "group_id": 1},
+      {"word": "nhắc", "group_id": 7}
+    ]
+  },
+  {
+    "id": 12,
+    "code": "1.12",
+    "round": 1,
+    "text": "Chắc dầu tới trễ.",
+    "targets": [
+      {"word": "chắc", "group_id": 7},
+      {"word": "dầu", "group_id": 3}
+    ]
+  },
+  {
+    "id": 13,
+    "code": "1.13",
+    "round": 1,
+    "text": "Ai làm ở phòng này?",
+    "targets": [
+      {"word": "làm", "group_id": 6},
+      {"word": "phòng", "group_id": 4}
+    ]
+  },
+  {"id": 14, "code": "2.01a", "round": 2, "group_id": 1, "text": "Nước muối chảy ra suối.", "targets": [{"word": "muối", "group_id": 1}, {"word": "suối", "group_id": 1}]},
+  {"id": 15, "code": "2.01b", "round": 2, "group_id": 1, "text": "Mười người đã tới.", "targets": [{"word": "mười", "group_id": 1}, {"word": "người", "group_id": 1}]},
+  {"id": 16, "code": "2.02a", "round": 2, "group_id": 2, "text": "Phiếu này ghi chỉ tiêu.", "targets": [{"word": "phiếu", "group_id": 2}, {"word": "tiêu", "group_id": 2}]},
+  {"id": 17, "code": "2.02b", "round": 2, "group_id": 2, "text": "Hiếm khi phải tiếp khách.", "targets": [{"word": "hiếm", "group_id": 2}, {"word": "tiếp", "group_id": 2}]},
+  {"id": 18, "code": "2.03a", "round": 2, "group_id": 3, "text": "Xây cầu mới tốn tiền.", "targets": [{"word": "xây", "group_id": 3}, {"word": "cầu", "group_id": 3}]},
+  {"id": 19, "code": "2.03b", "round": 2, "group_id": 3, "text": "Xe đậu ở cổng mấy giờ rồi?", "targets": [{"word": "đậu", "group_id": 3}, {"word": "mấy", "group_id": 3}]},
+  {"id": 20, "code": "2.04a", "round": 2, "group_id": 4, "text": "Lọc rồi đóng van lại.", "targets": [{"word": "lọc", "group_id": 4}, {"word": "đóng", "group_id": 4}]},
+  {"id": 21, "code": "2.04b", "round": 2, "group_id": 4, "text": "Học xong thì về sớm.", "targets": [{"word": "học", "group_id": 4}, {"word": "xong", "group_id": 4}]},
+  {"id": 22, "code": "2.05a", "round": 2, "group_id": 5, "text": "Cấp trên cần gấp.", "targets": [{"word": "cấp", "group_id": 5}, {"word": "gấp", "group_id": 5}]},
+  {"id": 23, "code": "2.05b", "round": 2, "group_id": 5, "text": "Nước chấm hơi đậm.", "targets": [{"word": "chấm", "group_id": 5}, {"word": "đậm", "group_id": 5}]},
+  {"id": 24, "code": "2.06a", "round": 2, "group_id": 6, "text": "Giám đốc tới tham quan.", "targets": [{"word": "giám", "group_id": 6}, {"word": "tham", "group_id": 6}]},
+  {"id": 25, "code": "2.06b", "round": 2, "group_id": 6, "text": "Tháp này giảm áp rồi.", "targets": [{"word": "tháp", "group_id": 6}, {"word": "áp", "group_id": 6}]},
+  {"id": 26, "code": "2.07a", "round": 2, "group_id": 7, "text": "Ống bị tắc, phải mắc lại.", "targets": [{"word": "tắc", "group_id": 7}, {"word": "mắc", "group_id": 7}]},
+  {"id": 27, "code": "2.07b", "round": 2, "group_id": 7, "text": "Giá tăng gần bằng năm ngoái.", "targets": [{"word": "tăng", "group_id": 7}, {"word": "bằng", "group_id": 7}]},
+  {"id": 28, "code": "2.08a", "round": 2, "group_id": 8, "text": "Thuyền buồm chở cá ướp.", "targets": [{"word": "buồm", "group_id": 8}, {"word": "ướp", "group_id": 8}]},
+  {"id": 29, "code": "2.08b", "round": 2, "group_id": 8, "text": "Vườn ươm hơi luộm thuộm.", "targets": [{"word": "ươm", "group_id": 8}, {"word": "luộm", "group_id": 8}]},
+  {"id": 30, "code": "2.09a", "round": 2, "group_id": 9, "text": "Máy cũ sẽ đổi sau.", "targets": [{"word": "cũ", "group_id": 9}, {"word": "sẽ", "group_id": 9}]},
+  {"id": 31, "code": "2.09b", "round": 2, "group_id": 9, "text": "Mở sổ ra coi đủ chưa.", "targets": [{"word": "mở", "group_id": 9}, {"word": "đủ", "group_id": 9}]},
+  {"id": 32, "code": "2.10a", "round": 2, "group_id": 10, "text": "Phiên này gồm ba đơn vị.", "targets": [{"word": "phiên", "group_id": 10}, {"word": "đơn", "group_id": 10}]},
+  {"id": 33, "code": "2.10b", "round": 2, "group_id": 10, "text": "Tuyến ống mượn của đội hai.", "targets": [{"word": "tuyến", "group_id": 10}, {"word": "mượn", "group_id": 10}]},
+  {"id": 34, "code": "2.11a", "round": 2, "group_id": 11, "text": "Chi tiết này bị sót.", "targets": [{"word": "tiết", "group_id": 11}, {"word": "sót", "group_id": 11}]},
+  {"id": 35, "code": "2.11b", "round": 2, "group_id": 11, "text": "Nước chảy suốt, sàn trơn trượt.", "targets": [{"word": "suốt", "group_id": 11}, {"word": "trượt", "group_id": 11}]},
+  {"id": 36, "code": "2.12a", "round": 2, "group_id": 12, "text": "Vô ca nhớ mang vé.", "targets": [{"word": "vô", "group_id": 12}, {"word": "vé", "group_id": 12}]},
+  {"id": 37, "code": "2.12b", "round": 2, "group_id": 12, "text": "Việc này vui lắm.", "targets": [{"word": "việc", "group_id": 12}, {"word": "vui", "group_id": 12}]},
+  {"id": 38, "code": "2.13a", "round": 2, "group_id": 13, "text": "Năm nay gặp khó.", "targets": [{"word": "năm", "group_id": 13}, {"word": "gặp", "group_id": 13}]},
+  {"id": 39, "code": "2.13b", "round": 2, "group_id": 13, "text": "Kẹp này nằm sai chỗ.", "targets": [{"word": "kẹp", "group_id": 13}, {"word": "nằm", "group_id": 13}]}
+]

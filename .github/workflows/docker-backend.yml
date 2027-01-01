@@ -18,10 +18,8 @@ on:
     branches:
       - main
     paths:
-      - "src/backend/**"
-      - "src/mail/**"
-      - "Dockerfile"
-      - "docker/files/**"
+      - "backend/**"
+      - "infra/docker/files/**"
       - ".dockerignore"
       - ".github/.trivyignore"
       - ".github/workflows/docker-backend.yml"
@@ -46,9 +44,9 @@ jobs:
     uses: suitenumerique/ci/.github/workflows/_docker-publish.yml@79b104fde52a766e4538789e987f5374e2ca7ef8 # v0.0.2
     with:
       image_name: lasuite/meet-backend
-      context: .
-      file: ./Dockerfile
-      target: backend-production
+      context: ./backend
+      file: ./backend/Dockerfile
+      target: runtime
       docker_user: "1001:127"
       is_multi_platform: ${{ startsWith(github.ref, 'refs/tags/v') }}
       should_push: ${{ inputs.publish || false }}

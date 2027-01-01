@@ -8,7 +8,7 @@ on:
     branches:
       - "*"
     paths:
-      - "src/frontend/**"
+      - "frontend/**"
       - ".github/workflows/meet-frontend.yml"
 
 permissions:
@@ -30,13 +30,13 @@ jobs:
           persist-credentials: false
 
       - name: Install dependencies
-        run: cd src/frontend/ && npm ci --ignore-scripts
+        run: cd frontend/ && npm ci --ignore-scripts
 
       - name: Check linting
-        run: cd src/frontend/ && npm run lint
+        run: cd frontend/ && npm run lint
 
       - name: Check format
-        run: cd src/frontend/ && npm run check
+        run: cd frontend/ && npm run check
 
   test-front:
     runs-on: ubuntu-latest
@@ -54,7 +54,7 @@ jobs:
           node-version: "26.15.0"
 
       - name: Install dependencies
-        run: cd src/frontend/ && npm ci --ignore-scripts
+        run: cd frontend/ && npm ci --ignore-scripts
 
       - name: Run tests
-        run: cd src/frontend/ && npm test
+        run: cd frontend/ && npm test

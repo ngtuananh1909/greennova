@@ -10,7 +10,8 @@ RUN apt-get update && \
       libpq5 \
       libmagic1 && \
     rm -rf /var/lib/apt/lists/* && \
-    python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
+    python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1" && \
+    rm -rf /usr/local/lib/python3.14/ensurepip
 
 FROM base AS builder
 

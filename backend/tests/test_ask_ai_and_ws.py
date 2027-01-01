@@ -4,11 +4,9 @@ import asyncio
 import json
 
 from fastapi.testclient import TestClient
-from starlette.routing import WebSocketRoute
 
 from app.ai.mock_adapters import MockAskAIAdapter
 from app.routers.v1.hopro.ask_ai import format_sse_data
-from app.routers.ws import router as ws_router
 from app.routers.ws.live_transcript import WS_CLOSE_UNAUTHORIZED
 
 
@@ -54,10 +52,7 @@ def test_mock_ask_ai_streams_grounded_citations() -> None:
 
 
 def test_ws_route_registered_and_rejects_unauthenticated(client: TestClient) -> None:
-    ws_paths = {r.path for r in ws_router.routes if isinstance(r, WebSocketRoute)}
-    assert "/ws/hopro/meetings/{meeting_id}/live/" in ws_paths
-
-    # Unauthenticated WS connection must close with 4403
+    # Unauthenticated WS connection must route cleanly and close with 4403
     ws_url = "/ws/hopro/meetings/00000000-0000-0000-0000-000000000001/live/"
     try:
         with client.websocket_connect(ws_url) as ws:
